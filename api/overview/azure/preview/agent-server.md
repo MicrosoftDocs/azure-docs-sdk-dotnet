@@ -1,7 +1,7 @@
 ---
 title: Azure Agent Server SDK for .NET
 description: Reference for Azure Agent Server SDK for .NET
-ms.date: 11/30/2026
+ms.date: 12/01/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: agentserver
