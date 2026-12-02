@@ -1,7 +1,7 @@
 ---
 title: 
 keywords: Azure, dotnet, SDK, API, Azure.ResourceManager.Search, cognitive-search
-ms.date: 07/29/2025
+ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: cognitive-search
@@ -36,7 +36,7 @@ dotnet add package Azure.ResourceManager.Search
 
 ### Authenticate the Client
 
-To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.3.0/doc/dev/mgmt_quickstart.md).
+To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.4.0/doc/dev/mgmt_quickstart.md).
 
 ## Key concepts
 
@@ -46,14 +46,16 @@ Key concepts of the Microsoft Azure SDK for .NET can be found [here](https://azu
 
 Documentation is available to help you learn how to use this package:
 
-- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.3.0/doc/dev/mgmt_quickstart.md).
+- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.4.0/doc/dev/mgmt_quickstart.md).
 - [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).
-- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.3.0/sdk/identity/Azure.Identity/README.md).
+- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.4.0/sdk/identity/Azure.Identity/README.md).
 
 ## Examples
 
 Code samples for using the management library for .NET can be found in the following locations
 - [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)
+- [Serverless samples](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.4.0/sdk/search/Azure.ResourceManager.Search/tests/Samples/Sample_Serverless.cs): authenticate, create/read/delete a serverless service, and inspect subscription/region quota usage.
+- [Knowledge-retrieval billing samples](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.4.0/sdk/search/Azure.ResourceManager.Search/tests/Samples/Sample_KnowledgeRetrievalBilling.cs): select a billing plan at creation, switch an existing service to Standard or Free billing, and read back the configuration.
 
 ## Troubleshooting
 
@@ -85,6 +87,6 @@ more information, see the [Code of Conduct FAQ][coc_faq] or contact
 <opencode@microsoft.com> with any other questions or comments.
 
 <!-- LINKS -->
-[cg]: https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.3.0/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
+[cg]: https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Search_1.4.0/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
 [coc]: https://opensource.microsoft.com/codeofconduct/
 [coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/
