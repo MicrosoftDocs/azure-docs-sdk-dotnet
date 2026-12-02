@@ -1,10 +1,10 @@
 ---
 title: Azure Health Bot SDK for .NET
 description: Reference for Azure Health Bot SDK for .NET
-ms.date: 12/01/2026
+ms.date: 12/02/2026
 ms.topic: reference
 ms.devlang: dotnet
-ms.service: azure-ai-health-bot
+ms.service: healthbot
 ---
 # Azure Health Bot SDK for .NET - preview
 ## Packages - preview
