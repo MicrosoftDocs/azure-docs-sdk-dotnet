@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.Search.Documents</AssemblyName>
     <AssemblyVersion>12.1.0.0</AssemblyVersion>
+    <AssemblyVersion>12.2.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -23,32 +24,50 @@
     </Interface>
   </Interfaces>
   <Docs>
-    <summary> A hint that identifies a field and representative values the query planner can use when constructing a filter. </summary>
+    <summary> A hint that identifies a field and exhaustive grounding values the query planner can use when constructing a filter. </summary>
     <remarks>To be added.</remarks>
   </Docs>
   <Members>
     <Member MemberName=".ctor">
-      <MemberSignature Language="C#" Value="public SearchIndexKnowledgeSourceFilterHint (string field, System.Collections.Generic.IEnumerable&lt;string&gt; fieldValues);" />
-      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(string field, class System.Collections.Generic.IEnumerable`1&lt;string&gt; fieldValues) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint.#ctor(System.String,System.Collections.Generic.IEnumerable{System.String})" />
-      <MemberSignature Language="VB.NET" Value="Public Sub New (field As String, fieldValues As IEnumerable(Of String))" />
-      <MemberSignature Language="F#" Value="new Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint : string * seq&lt;string&gt; -&gt; Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint" Usage="new Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint (field, fieldValues)" />
+      <MemberSignature Language="C#" Value="public SearchIndexKnowledgeSourceFilterHint (string field);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(string field) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint.#ctor(System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (field As String)" />
+      <MemberSignature Language="F#" Value="new Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint : string -&gt; Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint" Usage="new Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint field" />
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="field" Type="System.String" />
-        <Parameter Name="fieldValues" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
       </Parameters>
       <Docs>
         <param name="field"> The name of the filterable search index field. </param>
-        <param name="fieldValues"> Representative values for the field. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint" />. </summary>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
-          <paramref name="field" /> or <paramref name="fieldValues" /> is null. </exception>
+          <paramref name="field" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="AutoConfiguration">
+      <MemberSignature Language="C#" Value="public Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHintAutoConfiguration AutoConfiguration { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHintAutoConfiguration AutoConfiguration" />
+      <MemberSignature Language="DocId" Value="P:Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint.AutoConfiguration" />
+      <MemberSignature Language="VB.NET" Value="Public Property AutoConfiguration As SearchIndexKnowledgeSourceFilterHintAutoConfiguration" />
+      <MemberSignature Language="F#" Value="member this.AutoConfiguration : Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHintAutoConfiguration with get, set" Usage="Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint.AutoConfiguration" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Search.Documents</AssemblyName>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHintAutoConfiguration</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Configures the service to resolve grounding values from the field's facets. Its presence enables auto-configuration. The field must be filterable and facetable. Not supported when the target index has document-level permissions or Purview sensitivity labels enabled; this restriction is validated at knowledge source create/update and knowledge base retrieval time. Mutually exclusive with `fieldValues`. Supported only in a knowledge source's stored `queryHints`, not in request-time `queryHintOverrides`. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="Field">
@@ -60,7 +79,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -80,13 +99,13 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Collections.Generic.IList&lt;System.String&gt;</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> Representative values for the field. </summary>
+        <summary> The exhaustive set of values for the field. At most 160 values, with a maximum of 128 characters per value and 2048 characters combined. In versions supporting `autoConfiguration`, required unless `autoConfiguration` is specified, and mutually exclusive with it. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -100,7 +119,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -120,7 +139,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint</ReturnType>
@@ -146,7 +165,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -171,7 +190,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint</ReturnType>
@@ -197,7 +216,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>
@@ -224,7 +243,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint</ReturnType>
@@ -253,7 +272,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -281,7 +300,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.SearchIndexKnowledgeSourceFilterHint</ReturnType>
@@ -310,7 +329,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -337,7 +356,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
-        <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>

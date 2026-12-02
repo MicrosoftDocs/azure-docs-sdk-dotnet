@@ -18,6 +18,7 @@
     <AssemblyVersion>11.8.0.0</AssemblyVersion>
     <AssemblyVersion>12.0.0.0</AssemblyVersion>
     <AssemblyVersion>12.1.0.0</AssemblyVersion>
+    <AssemblyVersion>12.2.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -36,11 +37,33 @@
   <Docs>
     <summary>
             Base type for functions that can modify document scores during ranking.
-            Please note this is the base class. The derived classes available for instantiation are: <see cref="T:Azure.Search.Documents.Indexes.Models.DistanceScoringFunction" />, <see cref="T:Azure.Search.Documents.Indexes.Models.FreshnessScoringFunction" />, <see cref="T:Azure.Search.Documents.Indexes.Models.MagnitudeScoringFunction" />, and <see cref="T:Azure.Search.Documents.Indexes.Models.TagScoringFunction" />.
+            Please note this is the base class. The derived classes available for instantiation are: <see cref="T:Azure.Search.Documents.Indexes.Models.DistanceScoringFunction" />, <see cref="T:Azure.Search.Documents.Indexes.Models.FreshnessScoringFunction" />, <see cref="T:Azure.Search.Documents.Indexes.Models.MagnitudeScoringFunction" />, <see cref="T:Azure.Search.Documents.Indexes.Models.RandomScoringFunction" />, and <see cref="T:Azure.Search.Documents.Indexes.Models.TagScoringFunction" />.
             </summary>
     <remarks>To be added.</remarks>
   </Docs>
   <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public ScoringFunction (string type);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(string type) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Search.Documents.Indexes.Models.ScoringFunction.#ctor(System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (type As String)" />
+      <MemberSignature Language="F#" Value="new Azure.Search.Documents.Indexes.Models.ScoringFunction : string -&gt; Azure.Search.Documents.Indexes.Models.ScoringFunction" Usage="new Azure.Search.Documents.Indexes.Models.ScoringFunction type" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Search.Documents</AssemblyName>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="type" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+      </Parameters>
+      <Docs>
+        <param name="type"> Type of ScoringFunction. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.Search.Documents.Indexes.Models.ScoringFunction" />. </summary>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="type" /> is null. </exception>
+      </Docs>
+    </Member>
     <Member MemberName=".ctor">
       <MemberSignature Language="C#" Value="public ScoringFunction (string fieldName, double boost, string type);" />
       <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(string fieldName, float64 boost, string type) cil managed" />
@@ -51,6 +74,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="fieldName" Type="System.String" />
@@ -58,51 +82,57 @@
         <Parameter Name="type" Type="System.String" />
       </Parameters>
       <Docs>
-        <param name="fieldName"> The name of the field used as input to the scoring function. </param>
-        <param name="boost"> A multiplier for the raw score. Must be a positive number not equal to 1.0. </param>
-        <param name="type"> Type of ScoringFunction. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.Search.Documents.Indexes.Models.ScoringFunction" />. </summary>
+        <param name="fieldName"> The input field name. </param>
+        <param name="boost"> The score multiplier. </param>
+        <param name="type"> The scoring function type. </param>
+        <summary> Initializes a scoring function for a field. </summary>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
           <paramref name="fieldName" /> or <paramref name="type" /> is null. </exception>
       </Docs>
     </Member>
     <Member MemberName="Boost">
-      <MemberSignature Language="C#" Value="public double Boost { get; set; }" />
+      <MemberSignature Language="C#" Value="public double Boost { get; set; }" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="ILAsm" Value=".property instance float64 Boost" />
       <MemberSignature Language="DocId" Value="P:Azure.Search.Documents.Indexes.Models.ScoringFunction.Boost" />
-      <MemberSignature Language="VB.NET" Value="Public Property Boost As Double" />
+      <MemberSignature Language="VB.NET" Value="Public Property Boost As Double" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="F#" Value="member this.Boost : double with get, set" Usage="Azure.Search.Documents.Indexes.Models.ScoringFunction.Boost" />
+      <MemberSignature Language="C#" Value="public virtual double Boost { get; set; }" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Property Boost As Double" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Double</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> A multiplier for the raw score. Must be a positive number not equal to 1.0. </summary>
+        <summary> Gets or sets a multiplier for the raw score. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="FieldName">
-      <MemberSignature Language="C#" Value="public string FieldName { get; set; }" />
+      <MemberSignature Language="C#" Value="public string FieldName { get; set; }" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="ILAsm" Value=".property instance string FieldName" />
       <MemberSignature Language="DocId" Value="P:Azure.Search.Documents.Indexes.Models.ScoringFunction.FieldName" />
-      <MemberSignature Language="VB.NET" Value="Public Property FieldName As String" />
+      <MemberSignature Language="VB.NET" Value="Public Property FieldName As String" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="F#" Value="member this.FieldName : string with get, set" Usage="Azure.Search.Documents.Indexes.Models.ScoringFunction.FieldName" />
+      <MemberSignature Language="C#" Value="public virtual string FieldName { get; set; }" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Property FieldName As String" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> The name of the field used as input to the scoring function. </summary>
+        <summary> Gets or sets the name of the field used as input to the scoring function. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -117,6 +147,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;Azure.Search.Documents.Indexes.Models.ScoringFunctionInterpolation&gt;</ReturnType>
@@ -137,6 +168,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.ScoringFunction</ReturnType>
@@ -163,6 +195,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -173,8 +206,8 @@
       </Parameters>
       <Docs>
         <param name="writer"> The JSON writer. </param>
-        <param name="options"> The client options for reading and writing models. </param>
-        <summary>To be added.</summary>
+        <param name="options"> The serialization options. </param>
+        <summary> Writes the common scoring function properties. </summary>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -188,6 +221,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.ScoringFunction</ReturnType>
@@ -214,6 +248,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>
@@ -241,6 +276,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.ScoringFunction</ReturnType>
@@ -273,6 +309,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -304,6 +341,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Search.Documents.Indexes.Models.ScoringFunction</ReturnType>
@@ -336,6 +374,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -365,6 +404,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.Search.Documents</AssemblyName>
         <AssemblyVersion>12.1.0.0</AssemblyVersion>
+        <AssemblyVersion>12.2.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>
