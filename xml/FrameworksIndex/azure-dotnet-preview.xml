@@ -53,7 +53,7 @@
     <Assembly Name="Azure.Communication.Identity" Version="1.4.0.0" />
     <Assembly Name="Azure.Communication.JobRouter" Version="1.1.0.0" />
     <Assembly Name="Azure.Communication.Messages" Version="1.3.0.0" />
-    <Assembly Name="Azure.Communication.PhoneNumbers" Version="1.5.0.0" />
+    <Assembly Name="Azure.Communication.PhoneNumbers" Version="1.6.0.0" />
     <Assembly Name="Azure.Communication.Rooms" Version="1.1.0.0" />
     <Assembly Name="Azure.Communication.Sms" Version="1.1.0.0" />
     <Assembly Name="Azure.Compute.Batch" Version="1.0.0.0" />
@@ -67126,7 +67126,7 @@
       <Member Id="P:Azure.Communication.PhoneNumbers.AvailablePhoneNumber.Status" />
     </Type>
     <Type Name="Azure.Communication.PhoneNumbers.AzureCommunicationPhoneNumbersContext" Id="T:Azure.Communication.PhoneNumbers.AzureCommunicationPhoneNumbersContext">
-      <Member Id="M:Azure.Communication.PhoneNumbers.AzureCommunicationPhoneNumbersContext.TryGetTypeBuilderCore(System.Type,System.ClientModel.Primitives.ModelReaderWriterTypeBuilder@)" />
+      <Member Id="M:Azure.Communication.PhoneNumbers.AzureCommunicationPhoneNumbersContext.#ctor" />
       <Member Id="P:Azure.Communication.PhoneNumbers.AzureCommunicationPhoneNumbersContext.Default" />
     </Type>
     <Type Name="Azure.Communication.PhoneNumbers.BillingFrequency" Id="T:Azure.Communication.PhoneNumbers.BillingFrequency">
@@ -67494,95 +67494,20 @@
     </Type>
   </Namespace>
   <Namespace Name="Azure.Communication.PhoneNumbers.SipRouting">
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion" Id="T:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.#ctor(System.String)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.Equals(Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.Equals(System.Object)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.GetHashCode" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.op_Equality(Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion,Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.op_Implicit(System.String)~Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.op_Inequality(Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion,Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.ToString" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.Ipv4" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.IpAddressVersion.Ipv6" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.OverallHealth" Id="T:Azure.Communication.PhoneNumbers.SipRouting.OverallHealth">
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.OverallHealth.Reason" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.OverallHealth.Status" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus" Id="T:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.#ctor(System.String)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.Equals(Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.Equals(System.Object)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.GetHashCode" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.op_Equality(Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus,Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.op_Implicit(System.String)~Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.op_Inequality(Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus,Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.ToString" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.Active" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.Inactive" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.OverallHealthStatus.Unknown" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.PingHealth" Id="T:Azure.Communication.PhoneNumbers.SipRouting.PingHealth">
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PingHealth.Status" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.PingStatus" Id="T:Azure.Communication.PhoneNumbers.SipRouting.PingStatus">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.#ctor(System.String)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.Equals(Azure.Communication.PhoneNumbers.SipRouting.PingStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.Equals(System.Object)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.GetHashCode" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.op_Equality(Azure.Communication.PhoneNumbers.SipRouting.PingStatus,Azure.Communication.PhoneNumbers.SipRouting.PingStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.op_Implicit(System.String)~Azure.Communication.PhoneNumbers.SipRouting.PingStatus" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.op_Inequality(Azure.Communication.PhoneNumbers.SipRouting.PingStatus,Azure.Communication.PhoneNumbers.SipRouting.PingStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.ToString" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.Error" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.Expired" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.Ok" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PingStatus.Unknown" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader" Id="T:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.#ctor(System.String)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.Equals(Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.Equals(System.Object)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.GetHashCode" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.op_Equality(Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader,Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.op_Implicit(System.String)~Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.op_Inequality(Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader,Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.ToString" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.Id" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.PrivacyHeader.None" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.SipDomain" Id="T:Azure.Communication.PhoneNumbers.SipRouting.SipDomain">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipDomain.#ctor(System.String,System.Boolean)" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipDomain.Enabled" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipDomain.Fqdn" />
-    </Type>
     <Type Name="Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient" Id="T:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient">
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.#ctor" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.#ctor(System.String)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.#ctor(System.String,Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.#ctor(System.Uri,Azure.AzureKeyCredential,Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.#ctor(System.Uri,Azure.Core.TokenCredential,Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.DeleteDomain(System.String,System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.DeleteDomainAsync(System.String,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.DeleteTrunk(System.String,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.DeleteTrunkAsync(System.String,System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetDomain(System.String,System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetDomainAsync(System.String,System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetDomains(System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetDomainsAsync(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetRoutes(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetRoutesAsync(System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetRoutesForNumber(System.String,System.Collections.Generic.IEnumerable{Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute},System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetRoutesForNumberAsync(System.String,System.Collections.Generic.IEnumerable{Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute},System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetTrunk(System.String,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetTrunkAsync(System.String,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetTrunks(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.GetTrunksAsync(System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetDomain(Azure.Communication.PhoneNumbers.SipRouting.SipDomain,System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetDomainAsync(Azure.Communication.PhoneNumbers.SipRouting.SipDomain,System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetDomains(System.Collections.Generic.IEnumerable{Azure.Communication.PhoneNumbers.SipRouting.SipDomain},System.Threading.CancellationToken)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetDomainsAsync(System.Collections.Generic.IEnumerable{Azure.Communication.PhoneNumbers.SipRouting.SipDomain},System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetRoutes(System.Collections.Generic.IReadOnlyList{Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute},System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetRoutesAsync(System.Collections.Generic.IReadOnlyList{Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute},System.Threading.CancellationToken)" />
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClient.SetTrunk(Azure.Communication.PhoneNumbers.SipRouting.SipTrunk,System.Threading.CancellationToken)" />
@@ -67595,61 +67520,18 @@
     </Type>
     <Type Name="Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions/ServiceVersion" Id="T:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions.ServiceVersion">
       <Member Id="F:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions.ServiceVersion.V2023_03_01" />
-      <Member Id="F:Azure.Communication.PhoneNumbers.SipRouting.SipRoutingClientOptions.ServiceVersion.V2024_11_15_Preview" />
     </Type>
     <Type Name="Azure.Communication.PhoneNumbers.SipRouting.SipTrunk" Id="T:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk">
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.#ctor(System.String,System.Int32)" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.DirectTransfer" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.Enabled" />
       <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.Fqdn" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.Health" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.IpAddressVersion" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.PrivacyHeader" />
       <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunk.SipSignalingPort" />
     </Type>
     <Type Name="Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute" Id="T:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute">
       <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.#ctor(System.String,System.String,System.String,System.Collections.Generic.IEnumerable{System.String})" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.#ctor(System.String,System.String,System.String,System.Collections.Generic.IEnumerable{System.String},System.String)" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.CallerIdOverride" />
       <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.Description" />
       <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.Name" />
       <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.NumberPattern" />
       <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.SipTrunkRoute.Trunks" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.TlsHealth" Id="T:Azure.Communication.PhoneNumbers.SipRouting.TlsHealth">
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TlsHealth.Status" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.TlsStatus" Id="T:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.#ctor(System.String)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.Equals(Azure.Communication.PhoneNumbers.SipRouting.TlsStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.Equals(System.Object)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.GetHashCode" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.op_Equality(Azure.Communication.PhoneNumbers.SipRouting.TlsStatus,Azure.Communication.PhoneNumbers.SipRouting.TlsStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.op_Implicit(System.String)~Azure.Communication.PhoneNumbers.SipRouting.TlsStatus" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.op_Inequality(Azure.Communication.PhoneNumbers.SipRouting.TlsStatus,Azure.Communication.PhoneNumbers.SipRouting.TlsStatus)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.ToString" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.CertExpired" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.CertExpiring" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.Ok" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TlsStatus.Unknown" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.TrunkHealth" Id="T:Azure.Communication.PhoneNumbers.SipRouting.TrunkHealth">
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TrunkHealth.Overall" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TrunkHealth.Ping" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.TrunkHealth.Tls" />
-    </Type>
-    <Type Name="Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason" Id="T:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason">
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.#ctor(System.String)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.Equals(Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.Equals(System.Object)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.GetHashCode" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.op_Equality(Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason,Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.op_Implicit(System.String)~Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.op_Inequality(Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason,Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason)" />
-      <Member Id="M:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.ToString" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.NoRecentCalls" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.NoRecentCallsAndPings" />
-      <Member Id="P:Azure.Communication.PhoneNumbers.SipRouting.UnhealthyStatusReason.NoRecentPings" />
     </Type>
   </Namespace>
   <Namespace Name="Azure.Communication.Rooms">
