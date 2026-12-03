@@ -1,12 +1,12 @@
 ---
 title: Azure Batch client library for .NET
 keywords: Azure, dotnet, SDK, API, Azure.Compute.Batch, batch
-ms.date: 05/01/2026
+ms.date: 12/03/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: batch
 ---
-# Azure Batch client library for .NET - version 1.0.0 
+# Azure Batch client library for .NET - version 1.1.0 
 
 
 `Azure.Compute.Batch` allows users to run large-scale parallel and high-performance computing (HPC) batch jobs efficiently in Azure.  
@@ -16,9 +16,9 @@ Use the client library for to:
 * Create and manage Batch jobs and tasks
 * View and perform operations on nodes in a Batch pool
 
-  [Source code](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/batch/Azure.Compute.Batch/src) | [Package (NuGet)](https://www.nuget.org/packages) | [API reference documentation](https://learn.microsoft.com/dotnet/api/overview/azure/batch?view=azure-dotnet) | [Product documentation](https://learn.microsoft.com/azure/batch/)
+  [Source code](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/src) | [Package (NuGet)](https://www.nuget.org/packages) | [API reference documentation](https://learn.microsoft.com/dotnet/api/overview/azure/batch?view=azure-dotnet) | [Product documentation](https://learn.microsoft.com/azure/batch/)
 
->Note: `Azure.Compute.Batch` replaces 'Microsoft.Azure.Batch`, see the [Migration Guide](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/batch/Azure.Compute.Batch/MigrationGuide.md) for migration guidance.
+>Note: `Azure.Compute.Batch` replaces 'Microsoft.Azure.Batch`, see the [Migration Guide](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/MigrationGuide.md) for migration guidance.
 
 ## Getting started
 
@@ -46,7 +46,7 @@ We strongly recommend using Microsoft Entra ID for Batch account authentication.
 
 #### Authenticate using Microsoft Entra ID
 
-Azure Batch provides integration with Microsoft Entra ID for identity-based authentication of requests. With Azure AD, you can use role-based access control (RBAC) to grant access to your Azure Batch resources to users, groups, or applications. The [Azure Identity library](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Compute.Batch_1.0.0/sdk/identity/Azure.Identity/README.md) provides easy Microsoft Entra ID support for authentication.
+Azure Batch provides integration with Microsoft Entra ID for identity-based authentication of requests. With Azure AD, you can use role-based access control (RBAC) to grant access to your Azure Batch resources to users, groups, or applications. The [Azure Identity library](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Compute.Batch_1.1.0/sdk/identity/Azure.Identity/README.md) provides easy Microsoft Entra ID support for authentication.
 
 
 ```C# Snippet:Batch_Readme_EntraIDCredential
@@ -54,6 +54,31 @@ var credential = new DefaultAzureCredential();
 BatchClient batchClient = new BatchClient(
 new Uri("https://<your account>.eastus.batch.azure.com"), credential);
 ```
+
+#### Authenticate in a sovereign cloud
+
+Set both the Batch audience and the credential's authority host for the cloud containing your Batch account.
+The audience defaults to `BatchAudience.AzurePublicCloud` and is not inferred from the endpoint.
+
+```C# Snippet:Batch_Readme_SovereignCloudCredential
+var credential = new DefaultAzureCredential(new DefaultAzureCredentialOptions
+{
+    AuthorityHost = AzureAuthorityHosts.AzureGovernment
+});
+var options = new BatchClientOptions
+{
+    Audience = BatchAudience.AzureGovernment
+};
+var batchClient = new BatchClient(
+    new Uri("https://<your account>.usgovvirginia.batch.usgovcloudapi.net"),
+    credential,
+    options);
+```
+
+For Azure China, use `BatchAudience.AzureChina`, `AzureAuthorityHosts.AzureChina`, and your account's Azure China endpoint.
+For a custom cloud, construct a `BatchAudience` using the cloud's Microsoft Entra resource URI.
+The URI must preserve any trailing slash required by the service; the client appends `/.default` to form the token scope.
+Changing the audience does not change the credential's authority host. The audience option is ignored when using Shared Key authentication.
 
 #### Authenticate using Shared Key
 
@@ -80,11 +105,11 @@ We guarantee that all client instance methods are thread-safe and independent of
 
 ### Additional concepts
 <!-- CLIENT COMMON BAR -->
-[Client options](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
-[Accessing the response](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/core/Azure.Core/README.md#accessing-http-response-details-using-responset) |
-[Long-running operations](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/core/Azure.Core/README.md#consuming-long-running-operations-using-operationt) |
-[Handling failures](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/core/Azure.Core/README.md#reporting-errors-requestfailedexception) |
-[Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/core/Azure.Core/samples/Diagnostics.md) |
+[Client options](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
+[Accessing the response](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/core/Azure.Core/README.md#accessing-http-response-details-using-responset) |
+[Long-running operations](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/core/Azure.Core/README.md#consuming-long-running-operations-using-operationt) |
+[Handling failures](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/core/Azure.Core/README.md#reporting-errors-requestfailedexception) |
+[Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/core/Azure.Core/samples/Diagnostics.md) |
 [Mocking](https://learn.microsoft.com/dotnet/azure/sdk/unit-testing-mocking?tabs=csharp) |
 [Client lifetime](https://devblogs.microsoft.com/azure-sdk/lifetime-management-and-thread-safety-guarantees-of-azure-sdk-net-clients/)
 <!-- CLIENT COMMON BAR -->
@@ -423,17 +448,12 @@ foreach (BatchPoolNodeCounts item in batchClient.GetPoolNodeCounts())
 
 #### List PoolUsageMetrics
 
-`GetPoolUsageMetricsAsync` can be used to list pool usage metrics.
-
-```C# Snippet:Batch_Migration_GetPoolUsageMetrics
-BatchClient batchClient = new BatchClient(
-new Uri("https://<your account>.eastus.batch.azure.com"), new DefaultAzureCredential());
-
-foreach (BatchPoolUsageMetrics item in batchClient.GetPoolUsageMetrics())
-{
-    // do something
-}
-```
+Pool usage metrics are no longer supported by service API version `2026-10-01`.
+`Azure.Compute.Batch` version `1.1.0` retains the usage-metrics APIs for compatibility.
+Construct the client with `BatchClientOptions.ServiceVersion.V2025_06_01` to use
+`GetPoolUsageMetrics` or `GetPoolUsageMetricsAsync`. These methods and the legacy
+usage-statistics models are hidden from IntelliSense. Calling the usage-metrics
+methods with the default service version throws `NotSupportedException`.
 
 #### Get Supported Images
 
@@ -812,7 +832,7 @@ BatchTaskGroup taskCollection = new BatchTaskGroup(
 
 BatchCreateTaskCollectionResult batchCreateTaskCollectionResult = batchClient.CreateTaskCollection("jobID", taskCollection);
 ```
-Lastly you can call `CreateTasks` which has no limit to the number of tasks.  This method will package up the list of `BatchTaskCreateOptions` tasks passed in and repeatly call the `batchClient.CreateTaskCollection()` with groups of tasks bundled into `BatchTaskGroup` objects.  This utility method allows you to select the number of parallel calls to `batchClient.CreateTaskCollection()`. See [Creating multiple Task](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/batch/Azure.Compute.Batch/samples/Sample2_Creating_Multiple_Tasks.md)
+Lastly you can call `CreateTasks` which has no limit to the number of tasks.  This method will package up the list of `BatchTaskCreateOptions` tasks passed in and repeatly call the `batchClient.CreateTaskCollection()` with groups of tasks bundled into `BatchTaskGroup` objects.  This utility method allows you to select the number of parallel calls to `batchClient.CreateTaskCollection()`. See [Creating multiple Task](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/samples/Sample2_Creating_Multiple_Tasks.md)
 
 ```C# Snippet:Batch_Sample02_CreateTasks_Default
 int tasksCount = 1000;
@@ -1213,7 +1233,7 @@ Please see [Troubleshooting common batch issues](https://learn.microsoft.com/tro
 
 ## Next steps
 
-View more https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/batch/Azure.Compute.Batch/samples here for common usages of the Batch client library: [Batch Samples](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.0.0/sdk/batch/Azure.Compute.Batch/samples).
+View more https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/samples here for common usages of the Batch client library: [Batch Samples](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/batch/Azure.Compute.Batch/samples).
 
 ## Contributing
 
@@ -1227,4 +1247,46 @@ You will only need to do this once across all repos using our CLA.
 
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
 For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+
+### Recording integration tests
+
+The `Batch2026FeaturesIntegrationTests` cover Instance Mix, automatic zone placement
+and resiliency, and hardware-profile configuration using zero-node pools. Instance Mix
+and automatic zone placement require those features to be enabled on the test account.
+These scenarios verify accepted configuration and preservation across updates, not
+successful compute-node allocation. Instance Mix, zone/resiliency, and hardware-profile coverage uses
+metadata-only PATCH updates to verify that omitted settings are preserved. The tested
+service rejects PATCH requests that change `vmSkuProfile` or `virtualMachineConfiguration`.
+
+For local recording with an existing Azure CLI login, set `BATCH_USE_AZURE_CLI_CREDENTIAL=true`
+and `BATCH_TENANT_ID` to the tenant containing the test accounts. This explicitly selects
+`AzureCliCredential` for developer authentication; when unset, the normal test-framework
+credential selection is unchanged. Service-principal and pipeline credentials still take precedence.
+
+Configure `batch_account_name` and `batch_account_uri` for the Batch service allocation account.
+`BatchSharedKeyIntegrationTests` also requires `batch_account_key` and an account that
+allows Shared Key authentication. The tests explicitly use `TestAuthMethods.NamedKey`
+to verify a JSON-body pool-creation POST and an empty-body `EnableJob` POST in both
+synchronous and asynchronous modes. They create zero-node pools and jobs and wait for
+cleanup to complete. The account key and authorization headers are sanitized in recordings;
+Playback verifies the recorded interactions, while Record and Live modes validate
+shared-key authentication against the service.
+For user-subscription tests, also configure `batch_usersub_account_name`,
+`batch_usersub_account_uri`, and `diskencryptionset_id`. Account endpoints must omit `https://`.
+Keep credentials out of source control.
+
+Set `AZURE_TEST_MODE=Record` and use a test-name filter to record only the intended tests.
+Start with `BatchApplicationsIntegrationTests.GetandListApplication`, which only lists and
+reads applications. Other integration tests create and delete billable resources and should
+use dedicated accounts. Run the same tests with `AZURE_TEST_MODE=Playback` afterward.
+Ordinary Windows pool fixtures use `Standard_D2_v2` with the
+`windowsserver2022:2022-datacenter-smalldisk` image. Pool cleanup waits for deletion
+before the next test can reuse the same pool name.
+The security-profile test uses a confidential-capable Ubuntu VM in the Batch service
+allocation account. The disk-encryption test independently uses an ordinary Windows VM
+with the configured Disk Encryption Set in the user-subscription account; it does not
+require confidential-VM capacity. These tests verify pool configuration, not successful
+node allocation.
+Review sanitized recordings before publishing them and updating `assets.json` as described
+in the [recording instructions](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Compute.Batch_1.1.0/sdk/core/Azure.Core.TestFramework/README.md#recording).
 
