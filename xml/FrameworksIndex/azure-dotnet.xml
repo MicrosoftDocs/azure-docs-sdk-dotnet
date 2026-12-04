@@ -30,7 +30,7 @@
     <Assembly Name="Azure.Communication.PhoneNumbers" Version="1.5.0.0" />
     <Assembly Name="Azure.Communication.Rooms" Version="1.2.0.0" />
     <Assembly Name="Azure.Communication.Sms" Version="1.0.2.0" />
-    <Assembly Name="Azure.Compute.Batch" Version="1.0.0.0" />
+    <Assembly Name="Azure.Compute.Batch" Version="1.1.0.0" />
     <Assembly Name="Azure.Containers.ContainerRegistry" Version="1.4.0.0" />
     <Assembly Name="Azure.Core.Amqp" Version="1.3.1.0" />
     <Assembly Name="Azure.Core" Version="1.65.0.0" />
@@ -100,7 +100,7 @@
     <Assembly Name="Azure.ResourceManager.Automanage" Version="1.1.2.0" />
     <Assembly Name="Azure.ResourceManager.Automation" Version="1.1.2.0" />
     <Assembly Name="Azure.ResourceManager.Avs" Version="1.7.0.0" />
-    <Assembly Name="Azure.ResourceManager.Batch" Version="1.7.0.0" />
+    <Assembly Name="Azure.ResourceManager.Batch" Version="1.8.0.0" />
     <Assembly Name="Azure.ResourceManager.Billing" Version="1.2.2.0" />
     <Assembly Name="Azure.ResourceManager.BotService" Version="1.1.1.0" />
     <Assembly Name="Azure.ResourceManager.CarbonOptimization" Version="1.0.1.0" />
@@ -371,7 +371,7 @@
     <Assembly Name="Microsoft.Azure.WebJobs.Extensions.Storage.Queues" Version="5.3.10.0" />
     <Assembly Name="Microsoft.Azure.WebJobs.Extensions.Tables" Version="1.4.0.0" />
     <Assembly Name="Microsoft.Azure.WebJobs.Extensions.WebPubSub" Version="1.10.2.0" />
-    <Assembly Name="Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO" Version="1.0.0.0" />
+    <Assembly Name="Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO" Version="1.1.0.0" />
     <Assembly Name="Microsoft.Azure.WebPubSub.AspNetCore" Version="1.6.0.0" />
     <Assembly Name="Microsoft.Azure.WebPubSub.Common" Version="1.6.0.0" />
     <Assembly Name="Microsoft.CognitiveServices.Speech.csharp" Version="1.53.0.28" />
@@ -34781,7 +34781,21 @@
       <Member Id="P:Azure.Compute.Batch.BatchApplicationPackageReference.ApplicationId" />
       <Member Id="P:Azure.Compute.Batch.BatchApplicationPackageReference.Version" />
     </Type>
+    <Type Name="Azure.Compute.Batch.BatchAudience" Id="T:Azure.Compute.Batch.BatchAudience">
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.#ctor(System.String)" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.Equals(Azure.Compute.Batch.BatchAudience)" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.Equals(System.Object)" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.GetHashCode" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.op_Equality(Azure.Compute.Batch.BatchAudience,Azure.Compute.Batch.BatchAudience)" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.op_Implicit(System.String)~Azure.Compute.Batch.BatchAudience" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.op_Inequality(Azure.Compute.Batch.BatchAudience,Azure.Compute.Batch.BatchAudience)" />
+      <Member Id="M:Azure.Compute.Batch.BatchAudience.ToString" />
+      <Member Id="P:Azure.Compute.Batch.BatchAudience.AzureChina" />
+      <Member Id="P:Azure.Compute.Batch.BatchAudience.AzureGovernment" />
+      <Member Id="P:Azure.Compute.Batch.BatchAudience.AzurePublicCloud" />
+    </Type>
     <Type Name="Azure.Compute.Batch.BatchAutoPoolSpecification" Id="T:Azure.Compute.Batch.BatchAutoPoolSpecification">
+      <Member Id="M:Azure.Compute.Batch.BatchAutoPoolSpecification.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchAutoPoolSpecification.#ctor(Azure.Compute.Batch.BatchPoolLifetimeOption)" />
       <Member Id="M:Azure.Compute.Batch.BatchAutoPoolSpecification.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchAutoPoolSpecification.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35060,11 +35074,19 @@
       <Member Id="M:Azure.Compute.Batch.BatchClient.UploadNodeLogsAsync(System.String,System.String,Azure.Core.RequestContent,System.Nullable{System.TimeSpan},System.Nullable{System.DateTimeOffset},Azure.RequestContext)" />
       <Member Id="P:Azure.Compute.Batch.BatchClient.Pipeline" />
     </Type>
+    <Type Name="Azure.Compute.Batch.BatchClientHostExtensions" Id="T:Azure.Compute.Batch.BatchClientHostExtensions">
+      <Member Id="M:Azure.Compute.Batch.BatchClientHostExtensions.AddBatchClient(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String)" />
+      <Member Id="M:Azure.Compute.Batch.BatchClientHostExtensions.AddBatchClient(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.Action{Azure.Compute.Batch.BatchClientSettings})" />
+      <Member Id="M:Azure.Compute.Batch.BatchClientHostExtensions.AddKeyedBatchClient(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.String)" />
+      <Member Id="M:Azure.Compute.Batch.BatchClientHostExtensions.AddKeyedBatchClient(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.String,System.Action{Azure.Compute.Batch.BatchClientSettings})" />
+    </Type>
     <Type Name="Azure.Compute.Batch.BatchClientOptions" Id="T:Azure.Compute.Batch.BatchClientOptions">
       <Member Id="M:Azure.Compute.Batch.BatchClientOptions.#ctor(Azure.Compute.Batch.BatchClientOptions.ServiceVersion)" />
+      <Member Id="P:Azure.Compute.Batch.BatchClientOptions.Audience" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchClientOptions/ServiceVersion" Id="T:Azure.Compute.Batch.BatchClientOptions.ServiceVersion">
       <Member Id="F:Azure.Compute.Batch.BatchClientOptions.ServiceVersion.V2025_06_01" />
+      <Member Id="F:Azure.Compute.Batch.BatchClientOptions.ServiceVersion.V2026_10_01" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchClientSettings" Id="T:Azure.Compute.Batch.BatchClientSettings">
       <Member Id="M:Azure.Compute.Batch.BatchClientSettings.#ctor" />
@@ -35073,6 +35095,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchClientSettings.Options" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchContainerConfiguration" Id="T:Azure.Compute.Batch.BatchContainerConfiguration">
+      <Member Id="M:Azure.Compute.Batch.BatchContainerConfiguration.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchContainerConfiguration.#ctor(Azure.Compute.Batch.ContainerType)" />
       <Member Id="M:Azure.Compute.Batch.BatchContainerConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchContainerConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35462,6 +35485,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchJobExecutionInfo.TerminationReason" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchJobManagerTask" Id="T:Azure.Compute.Batch.BatchJobManagerTask">
+      <Member Id="M:Azure.Compute.Batch.BatchJobManagerTask.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchJobManagerTask.#ctor(System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobManagerTask.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobManagerTask.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35488,6 +35512,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchJobManagerTask.UserIdentity" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchJobNetworkConfiguration" Id="T:Azure.Compute.Batch.BatchJobNetworkConfiguration">
+      <Member Id="M:Azure.Compute.Batch.BatchJobNetworkConfiguration.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchJobNetworkConfiguration.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobNetworkConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobNetworkConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35518,6 +35543,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchJobPreparationAndReleaseTaskStatus.PoolId" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchJobPreparationTask" Id="T:Azure.Compute.Batch.BatchJobPreparationTask">
+      <Member Id="M:Azure.Compute.Batch.BatchJobPreparationTask.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchJobPreparationTask.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobPreparationTask.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobPreparationTask.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35574,6 +35600,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchJobPreparationTaskState.Running" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchJobReleaseTask" Id="T:Azure.Compute.Batch.BatchJobReleaseTask">
+      <Member Id="M:Azure.Compute.Batch.BatchJobReleaseTask.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchJobReleaseTask.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobReleaseTask.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobReleaseTask.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35776,6 +35803,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchJobSchedulingError.Message" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchJobSpecification" Id="T:Azure.Compute.Batch.BatchJobSpecification">
+      <Member Id="M:Azure.Compute.Batch.BatchJobSpecification.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchJobSpecification.#ctor(Azure.Compute.Batch.BatchPoolInfo)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobSpecification.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchJobSpecification.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -35928,6 +35956,8 @@
       <Member Id="P:Azure.Compute.Batch.BatchNode.IsDedicated" />
       <Member Id="P:Azure.Compute.Batch.BatchNode.LastBootTime" />
       <Member Id="P:Azure.Compute.Batch.BatchNode.NodeAgentInfo" />
+      <Member Id="P:Azure.Compute.Batch.BatchNode.PublicIPAddress" />
+      <Member Id="P:Azure.Compute.Batch.BatchNode.PublicIPv6Address" />
       <Member Id="P:Azure.Compute.Batch.BatchNode.RecentTasks" />
       <Member Id="P:Azure.Compute.Batch.BatchNode.RunningTasksCount" />
       <Member Id="P:Azure.Compute.Batch.BatchNode.RunningTaskSlotsCount" />
@@ -36393,6 +36423,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchPool.UserAccounts" />
       <Member Id="P:Azure.Compute.Batch.BatchPool.VirtualMachineConfiguration" />
       <Member Id="P:Azure.Compute.Batch.BatchPool.VmSize" />
+      <Member Id="P:Azure.Compute.Batch.BatchPool.VmSkuProfile" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchPoolCreateOptions" Id="T:Azure.Compute.Batch.BatchPoolCreateOptions">
       <Member Id="M:Azure.Compute.Batch.BatchPoolCreateOptions.#ctor(System.String,System.String)" />
@@ -36426,6 +36457,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchPoolCreateOptions.UserAccounts" />
       <Member Id="P:Azure.Compute.Batch.BatchPoolCreateOptions.VirtualMachineConfiguration" />
       <Member Id="P:Azure.Compute.Batch.BatchPoolCreateOptions.VmSize" />
+      <Member Id="P:Azure.Compute.Batch.BatchPoolCreateOptions.VmSkuProfile" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchPoolEnableAutoScaleOptions" Id="T:Azure.Compute.Batch.BatchPoolEnableAutoScaleOptions">
       <Member Id="M:Azure.Compute.Batch.BatchPoolEnableAutoScaleOptions.#ctor" />
@@ -36443,6 +36475,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchPoolEnableAutoScaleOptions.AutoScaleFormula" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchPoolEndpointConfiguration" Id="T:Azure.Compute.Batch.BatchPoolEndpointConfiguration">
+      <Member Id="M:Azure.Compute.Batch.BatchPoolEndpointConfiguration.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchPoolEndpointConfiguration.#ctor(System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchInboundNatPool})" />
       <Member Id="M:Azure.Compute.Batch.BatchPoolEndpointConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchPoolEndpointConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -36607,6 +36640,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchPoolResourceStatistics.StartTime" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchPoolSpecification" Id="T:Azure.Compute.Batch.BatchPoolSpecification">
+      <Member Id="M:Azure.Compute.Batch.BatchPoolSpecification.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchPoolSpecification.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchPoolSpecification.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchPoolSpecification.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -36691,6 +36725,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchPoolUpdateOptions.UserAccounts" />
       <Member Id="P:Azure.Compute.Batch.BatchPoolUpdateOptions.VirtualMachineConfiguration" />
       <Member Id="P:Azure.Compute.Batch.BatchPoolUpdateOptions.VmSize" />
+      <Member Id="P:Azure.Compute.Batch.BatchPoolUpdateOptions.VmSkuProfile" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchPoolUsageMetrics" Id="T:Azure.Compute.Batch.BatchPoolUsageMetrics">
       <Member Id="M:Azure.Compute.Batch.BatchPoolUsageMetrics.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -36739,6 +36774,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchPublicIpAddressConfiguration.IpTags" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchStartTask" Id="T:Azure.Compute.Batch.BatchStartTask">
+      <Member Id="M:Azure.Compute.Batch.BatchStartTask.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchStartTask.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchStartTask.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchStartTask.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -36928,6 +36964,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchTaskContainerExecutionInfo.State" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchTaskContainerSettings" Id="T:Azure.Compute.Batch.BatchTaskContainerSettings">
+      <Member Id="M:Azure.Compute.Batch.BatchTaskContainerSettings.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchTaskContainerSettings.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.BatchTaskContainerSettings.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchTaskContainerSettings.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -37141,6 +37178,7 @@
       <Member Id="P:Azure.Compute.Batch.BatchTaskInfo.TaskUri" />
     </Type>
     <Type Name="Azure.Compute.Batch.BatchTaskSchedulingPolicy" Id="T:Azure.Compute.Batch.BatchTaskSchedulingPolicy">
+      <Member Id="M:Azure.Compute.Batch.BatchTaskSchedulingPolicy.#ctor" />
       <Member Id="M:Azure.Compute.Batch.BatchTaskSchedulingPolicy.#ctor(Azure.Compute.Batch.BatchNodeFillType)" />
       <Member Id="M:Azure.Compute.Batch.BatchTaskSchedulingPolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.BatchTaskSchedulingPolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -37316,6 +37354,7 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchError(System.String,Azure.Compute.Batch.BatchErrorMessage,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchErrorDetail})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchErrorDetail(System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchErrorMessage(System.String,System.String)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchFileProperties(System.Boolean,System.String,System.Uri,System.DateTime)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchInboundNatPool(System.String,Azure.Compute.Batch.InboundEndpointProtocol,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.NetworkSecurityGroupRule})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchJob(System.String,System.String,System.Nullable{System.Boolean},System.Uri,Azure.ETag,System.DateTimeOffset,System.DateTimeOffset,Azure.Compute.Batch.BatchJobState,System.DateTimeOffset,System.Nullable{Azure.Compute.Batch.BatchJobState},System.Nullable{System.DateTimeOffset},System.Nullable{System.Int32},System.Nullable{System.Boolean},System.Nullable{System.Int32},Azure.Compute.Batch.BatchJobConstraints,Azure.Compute.Batch.BatchJobManagerTask,Azure.Compute.Batch.BatchJobPreparationTask,Azure.Compute.Batch.BatchJobReleaseTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.EnvironmentSetting},Azure.Compute.Batch.BatchPoolInfo,System.Nullable{Azure.Compute.Batch.BatchAllTasksCompleteMode},System.Nullable{Azure.Compute.Batch.BatchTaskFailureMode},Azure.Compute.Batch.BatchJobNetworkConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},Azure.Compute.Batch.BatchJobExecutionInfo,Azure.Compute.Batch.BatchJobStatistics)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchJobConstraints(System.Nullable{System.TimeSpan},System.Nullable{System.Int32})" />
@@ -37343,6 +37382,7 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchMetadataItem(System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNameValuePair(System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNode(System.String,System.Uri,Azure.Compute.Batch.BatchNodeState,System.Nullable{Azure.Compute.Batch.SchedulingState},System.DateTimeOffset,System.DateTimeOffset,System.DateTimeOffset,System.Net.IPAddress,System.Net.IPAddress,System.String,System.String,System.Int32,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchTaskInfo},Azure.Compute.Batch.BatchStartTask,Azure.Compute.Batch.BatchStartTaskInfo,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchNodeError},System.Nullable{System.Boolean},Azure.Compute.Batch.BatchNodeEndpointConfiguration,Azure.Compute.Batch.BatchNodeAgentInfo,Azure.Compute.Batch.VirtualMachineInfo)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNode(System.String,System.Uri,Azure.Compute.Batch.BatchNodeState,System.Nullable{Azure.Compute.Batch.SchedulingState},System.DateTimeOffset,System.DateTimeOffset,System.DateTimeOffset,System.Net.IPAddress,System.Net.IPAddress,System.String,System.String,System.Int32,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchTaskInfo},Azure.Compute.Batch.BatchStartTask,Azure.Compute.Batch.BatchStartTaskInfo,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchNodeError},System.Nullable{System.Boolean},Azure.Compute.Batch.BatchNodeEndpointConfiguration,Azure.Compute.Batch.BatchNodeAgentInfo,Azure.Compute.Batch.VirtualMachineInfo,System.Net.IPAddress,System.Net.IPAddress)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNodeAgentInfo(System.String,System.DateTimeOffset)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNodeCounts(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNodeDeallocateOptions(System.Nullable{Azure.Compute.Batch.BatchNodeDeallocateOption})" />
@@ -37362,7 +37402,9 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchNodeVMExtension(System.String,Azure.Compute.Batch.VMExtension,Azure.Compute.Batch.VMExtensionInstanceView)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchOsDisk(Azure.Compute.Batch.BatchDiffDiskSettings,System.Nullable{Azure.Compute.Batch.CachingType},System.Nullable{System.Int32},Azure.Compute.Batch.ManagedDisk,System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPool(System.String,System.String,System.Uri,Azure.ETag,System.DateTimeOffset,System.DateTimeOffset,Azure.Compute.Batch.BatchPoolState,System.DateTimeOffset,System.Nullable{Azure.Compute.Batch.AllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.TimeSpan},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.ResizeError},System.Int32,System.Int32,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Boolean},System.String,System.Nullable{System.TimeSpan},Azure.Compute.Batch.AutoScaleRun,System.Nullable{System.Boolean},Azure.Compute.Batch.NetworkConfiguration,Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},Azure.Compute.Batch.BatchPoolStatistics,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.BatchPoolIdentity,Azure.Compute.Batch.UpgradePolicy)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPool(System.String,System.String,System.Uri,Azure.ETag,System.DateTimeOffset,System.DateTimeOffset,Azure.Compute.Batch.BatchPoolState,System.DateTimeOffset,System.Nullable{Azure.Compute.Batch.AllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.TimeSpan},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.ResizeError},System.Int32,System.Int32,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Boolean},System.String,System.Nullable{System.TimeSpan},Azure.Compute.Batch.AutoScaleRun,System.Nullable{System.Boolean},Azure.Compute.Batch.NetworkConfiguration,Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},Azure.Compute.Batch.BatchPoolStatistics,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.BatchPoolIdentity,Azure.Compute.Batch.UpgradePolicy,Azure.Compute.Batch.VirtualMachineSkuProfile)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolCreateOptions(System.String,System.String,System.String,Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.TimeSpan},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Boolean},System.String,System.Nullable{System.TimeSpan},System.Nullable{System.Boolean},Azure.Compute.Batch.NetworkConfiguration,Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.UpgradePolicy)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolCreateOptions(System.String,System.String,System.String,Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.TimeSpan},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Boolean},System.String,System.Nullable{System.TimeSpan},System.Nullable{System.Boolean},Azure.Compute.Batch.NetworkConfiguration,Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.UpgradePolicy,Azure.Compute.Batch.VirtualMachineSkuProfile)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolEnableAutoScaleOptions(System.String,System.Nullable{System.TimeSpan})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolEndpointConfiguration(System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchInboundNatPool})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolEvaluateAutoScaleOptions(System.String)" />
@@ -37376,6 +37418,7 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolSpecification(System.String,System.String,Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,System.Nullable{System.TimeSpan},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Boolean},System.String,System.Nullable{System.TimeSpan},System.Nullable{System.Boolean},Azure.Compute.Batch.NetworkConfiguration,Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.UpgradePolicy)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolStatistics(System.Uri,System.DateTimeOffset,System.DateTimeOffset,Azure.Compute.Batch.BatchPoolUsageStatistics,Azure.Compute.Batch.BatchPoolResourceStatistics)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolUpdateOptions(System.String,System.String,System.Nullable{System.Boolean},Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,Azure.Compute.Batch.NetworkConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.UpgradePolicy)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolUpdateOptions(System.String,System.String,System.Nullable{System.Boolean},Azure.Compute.Batch.BatchStartTask,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchApplicationPackageReference},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchMetadataItem},Azure.Compute.Batch.VirtualMachineConfiguration,System.Nullable{System.Int32},Azure.Compute.Batch.BatchTaskSchedulingPolicy,Azure.Compute.Batch.NetworkConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.UserAccount},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.MountConfiguration},Azure.Compute.Batch.UpgradePolicy,Azure.Compute.Batch.VirtualMachineSkuProfile)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolUsageMetrics(System.String,System.DateTimeOffset,System.DateTimeOffset,System.String,System.Single)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPoolUsageStatistics(System.DateTimeOffset,System.DateTimeOffset,System.TimeSpan)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.BatchPublicIpAddressConfiguration(System.Nullable{Azure.Compute.Batch.IpAddressProvisioningType},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.IPFamily},System.Collections.Generic.IEnumerable{Azure.Core.ResourceIdentifier},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.IPTag})" />
@@ -37407,6 +37450,7 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.CifsMountConfiguration(System.String,System.String,System.String,System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ContainerHostBatchBindMountEntry(System.Nullable{Azure.Compute.Batch.ContainerHostDataPath},System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ContainerRegistryReference(System.String,System.String,System.Uri,Azure.Compute.Batch.BatchNodeIdentityReference)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ContainerRegistryReference(System.String,System.String,System.Uri,Azure.Compute.Batch.BatchNodeIdentityReference,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.DataDisk(System.Int32,System.Nullable{Azure.Compute.Batch.CachingType},System.Int32,Azure.Compute.Batch.ManagedDisk)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.DiskCustomerManagedKey(Azure.Compute.Batch.BatchPoolIdentityReference,System.Uri,System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.DiskEncryptionConfiguration(Azure.Compute.Batch.DiskCustomerManagedKey,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.DiskEncryptionTarget})" />
@@ -37417,12 +37461,14 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ExitConditions(System.Collections.Generic.IEnumerable{Azure.Compute.Batch.ExitCodeMapping},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.ExitCodeRangeMapping},Azure.Compute.Batch.ExitOptions,Azure.Compute.Batch.ExitOptions,Azure.Compute.Batch.ExitOptions)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ExitOptions(System.Nullable{Azure.Compute.Batch.BatchJobActionKind},System.Nullable{Azure.Compute.Batch.DependencyAction})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.FileProperties(System.Nullable{System.DateTimeOffset},System.DateTimeOffset,System.Int64,System.String,System.String)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.HardwareProfile(Azure.Compute.Batch.VirtualMachineSizeProperties)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.HostEndpointSettings(System.String,System.Nullable{Azure.Compute.Batch.HostEndpointSettingsModeType})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.InboundEndpoint(System.String,Azure.Compute.Batch.InboundEndpointProtocol,System.Net.IPAddress,System.String,System.Int32,System.Int32)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.InstanceViewStatus(System.String,System.String,System.Nullable{Azure.Compute.Batch.StatusLevelTypes},System.String,System.Nullable{System.DateTimeOffset})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.IPTag(System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.LinuxUserConfiguration(System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ManagedDisk(Azure.Compute.Batch.DiskEncryptionSetParameters,System.Nullable{Azure.Compute.Batch.StorageAccountType},Azure.Compute.Batch.BatchVmDiskSecurityProfile)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.MaxInstancePercentPerZonePolicy(System.Nullable{System.Boolean},System.Int32)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.MountConfiguration(Azure.Compute.Batch.AzureBlobFileSystemConfiguration,Azure.Compute.Batch.NfsMountConfiguration,Azure.Compute.Batch.CifsMountConfiguration,Azure.Compute.Batch.AzureFileShareConfiguration)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.MultiInstanceSettings(System.Nullable{System.Int32},System.String,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.ResourceFile})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.NetworkConfiguration(System.String,System.Nullable{Azure.Compute.Batch.DynamicVNetAssignmentScope},Azure.Compute.Batch.BatchPoolEndpointConfiguration,Azure.Compute.Batch.BatchPublicIpAddressConfiguration,System.Nullable{System.Boolean})" />
@@ -37435,6 +37481,7 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.OutputFileUploadHeader(System.String,System.String)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ProxyAgentSettings(System.Nullable{System.Boolean},Azure.Compute.Batch.HostEndpointSettings,Azure.Compute.Batch.HostEndpointSettings)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.RecentBatchJob(System.String,System.Uri)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ResiliencyPolicy(Azure.Compute.Batch.ZoneAllocationPolicy)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ResizeError(System.String,System.String,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.BatchNameValuePair})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ResourceFile(System.String,System.Uri,System.Uri,System.String,System.String,System.String,Azure.Compute.Batch.BatchNodeIdentityReference)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.RollingUpgradePolicy(System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.TimeSpan},System.Nullable{System.Boolean},System.Nullable{System.Boolean})" />
@@ -37446,11 +37493,17 @@
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.UserAccount(System.String,System.String,System.Nullable{Azure.Compute.Batch.ElevationLevel},Azure.Compute.Batch.LinuxUserConfiguration,Azure.Compute.Batch.WindowsUserConfiguration)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.UserIdentity(System.String,Azure.Compute.Batch.AutoUserSpecification)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VirtualMachineConfiguration(Azure.Compute.Batch.BatchVmImageReference,System.String,Azure.Compute.Batch.WindowsConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.DataDisk},System.String,Azure.Compute.Batch.BatchContainerConfiguration,Azure.Compute.Batch.DiskEncryptionConfiguration,Azure.Compute.Batch.BatchNodePlacementConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.VMExtension},Azure.Compute.Batch.BatchOsDisk,Azure.Compute.Batch.SecurityProfile,Azure.Compute.Batch.ServiceArtifactReference)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VirtualMachineConfiguration(Azure.Compute.Batch.BatchVmImageReference,System.String,Azure.Compute.Batch.WindowsConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.DataDisk},System.String,Azure.Compute.Batch.BatchContainerConfiguration,Azure.Compute.Batch.DiskEncryptionConfiguration,Azure.Compute.Batch.BatchNodePlacementConfiguration,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.VMExtension},Azure.Compute.Batch.BatchOsDisk,Azure.Compute.Batch.SecurityProfile,Azure.Compute.Batch.ServiceArtifactReference,Azure.Compute.Batch.HardwareProfile,Azure.Compute.Batch.ZonePlacement,Azure.Compute.Batch.ResiliencyPolicy)" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VirtualMachineInfo(Azure.Compute.Batch.BatchVmImageReference,System.String)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VirtualMachineSizeProperties(System.Nullable{System.Int32},System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VirtualMachineSkuProfile(System.Collections.Generic.IEnumerable{Azure.Compute.Batch.VirtualMachineSkuProfileVmSize},System.Nullable{Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy})" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VirtualMachineSkuProfileVmSize(System.String,System.Nullable{System.Int32})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VMExtension(System.String,System.String,System.String,System.String,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Collections.Generic.IDictionary{System.String,System.String},System.Collections.Generic.IDictionary{System.String,System.String},System.Collections.Generic.IEnumerable{System.String})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.VMExtensionInstanceView(System.String,System.Collections.Generic.IEnumerable{Azure.Compute.Batch.InstanceViewStatus},System.Collections.Generic.IEnumerable{Azure.Compute.Batch.InstanceViewStatus})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.WindowsConfiguration(System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.WindowsUserConfiguration(System.Nullable{Azure.Compute.Batch.LoginMode})" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ZoneAllocationPolicy(System.Nullable{System.Int32},Azure.Compute.Batch.MaxInstancePercentPerZonePolicy)" />
+      <Member Id="M:Azure.Compute.Batch.ComputeBatchModelFactory.ZonePlacement(Azure.Compute.Batch.ZonePlacementPolicyType)" />
     </Type>
     <Type Name="Azure.Compute.Batch.ContainerHostBatchBindMountEntry" Id="T:Azure.Compute.Batch.ContainerHostBatchBindMountEntry">
       <Member Id="M:Azure.Compute.Batch.ContainerHostBatchBindMountEntry.#ctor" />
@@ -37496,6 +37549,7 @@
       <Member Id="M:Azure.Compute.Batch.ContainerRegistryReference.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ContainerRegistryReference&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.Compute.Batch.ContainerRegistryReference.IdentityReference" />
       <Member Id="P:Azure.Compute.Batch.ContainerRegistryReference.Password" />
+      <Member Id="P:Azure.Compute.Batch.ContainerRegistryReference.RegistryServer" />
       <Member Id="P:Azure.Compute.Batch.ContainerRegistryReference.RegistryServerUri" />
       <Member Id="P:Azure.Compute.Batch.ContainerRegistryReference.Username" />
     </Type>
@@ -37847,6 +37901,19 @@
       <Member Id="P:Azure.Compute.Batch.FileProperties.FileMode" />
       <Member Id="P:Azure.Compute.Batch.FileProperties.LastModified" />
     </Type>
+    <Type Name="Azure.Compute.Batch.HardwareProfile" Id="T:Azure.Compute.Batch.HardwareProfile">
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#HardwareProfile&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#HardwareProfile&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#HardwareProfile&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#HardwareProfile&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.HardwareProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#HardwareProfile&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.HardwareProfile.VmSizeProperties" />
+    </Type>
     <Type Name="Azure.Compute.Batch.HostEndpointSettings" Id="T:Azure.Compute.Batch.HostEndpointSettings">
       <Member Id="M:Azure.Compute.Batch.HostEndpointSettings.#ctor" />
       <Member Id="M:Azure.Compute.Batch.HostEndpointSettings.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -38016,6 +38083,20 @@
       <Member Id="P:Azure.Compute.Batch.ManagedDisk.DiskEncryptionSet" />
       <Member Id="P:Azure.Compute.Batch.ManagedDisk.SecurityProfile" />
       <Member Id="P:Azure.Compute.Batch.ManagedDisk.StorageAccountType" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.MaxInstancePercentPerZonePolicy" Id="T:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy">
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#MaxInstancePercentPerZonePolicy&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#MaxInstancePercentPerZonePolicy&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#MaxInstancePercentPerZonePolicy&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#MaxInstancePercentPerZonePolicy&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#MaxInstancePercentPerZonePolicy&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.Enabled" />
+      <Member Id="P:Azure.Compute.Batch.MaxInstancePercentPerZonePolicy.Value" />
     </Type>
     <Type Name="Azure.Compute.Batch.MountConfiguration" Id="T:Azure.Compute.Batch.MountConfiguration">
       <Member Id="M:Azure.Compute.Batch.MountConfiguration.#ctor" />
@@ -38280,6 +38361,19 @@
       <Member Id="P:Azure.Compute.Batch.RequestInformation.RetryAfter" />
       <Member Id="P:Azure.Compute.Batch.RequestInformation.ServiceRequestId" />
     </Type>
+    <Type Name="Azure.Compute.Batch.ResiliencyPolicy" Id="T:Azure.Compute.Batch.ResiliencyPolicy">
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#ResiliencyPolicy&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#ResiliencyPolicy&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ResiliencyPolicy&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ResiliencyPolicy&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ResiliencyPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ResiliencyPolicy&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.ResiliencyPolicy.ZoneAllocationPolicy" />
+    </Type>
     <Type Name="Azure.Compute.Batch.ResizeError" Id="T:Azure.Compute.Batch.ResizeError">
       <Member Id="M:Azure.Compute.Batch.ResizeError.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.ResizeError.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -38400,6 +38494,7 @@
       <Member Id="P:Azure.Compute.Batch.SecurityTypes.TrustedLaunch" />
     </Type>
     <Type Name="Azure.Compute.Batch.ServiceArtifactReference" Id="T:Azure.Compute.Batch.ServiceArtifactReference">
+      <Member Id="M:Azure.Compute.Batch.ServiceArtifactReference.#ctor" />
       <Member Id="M:Azure.Compute.Batch.ServiceArtifactReference.#ctor(System.String)" />
       <Member Id="M:Azure.Compute.Batch.ServiceArtifactReference.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.ServiceArtifactReference.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -38503,6 +38598,7 @@
       <Member Id="P:Azure.Compute.Batch.UpgradeMode.Rolling" />
     </Type>
     <Type Name="Azure.Compute.Batch.UpgradePolicy" Id="T:Azure.Compute.Batch.UpgradePolicy">
+      <Member Id="M:Azure.Compute.Batch.UpgradePolicy.#ctor" />
       <Member Id="M:Azure.Compute.Batch.UpgradePolicy.#ctor(Azure.Compute.Batch.UpgradeMode)" />
       <Member Id="M:Azure.Compute.Batch.UpgradePolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.UpgradePolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -38580,6 +38676,7 @@
       <Member Id="P:Azure.Compute.Batch.UserIdentity.Username" />
     </Type>
     <Type Name="Azure.Compute.Batch.VirtualMachineConfiguration" Id="T:Azure.Compute.Batch.VirtualMachineConfiguration">
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineConfiguration.#ctor" />
       <Member Id="M:Azure.Compute.Batch.VirtualMachineConfiguration.#ctor(Azure.Compute.Batch.BatchVmImageReference,System.String)" />
       <Member Id="M:Azure.Compute.Batch.VirtualMachineConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.VirtualMachineConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -38594,11 +38691,14 @@
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.DataDisks" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.DiskEncryptionConfiguration" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.Extensions" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.HardwareProfile" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.ImageReference" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.LicenseType" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.NodeAgentSkuId" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.NodePlacementConfiguration" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.OsDisk" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.Placement" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.ResiliencyPolicy" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.SecurityProfile" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.ServiceArtifactReference" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineConfiguration.WindowsConfiguration" />
@@ -38615,6 +38715,62 @@
       <Member Id="M:Azure.Compute.Batch.VirtualMachineInfo.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineInfo&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineInfo.ImageReference" />
       <Member Id="P:Azure.Compute.Batch.VirtualMachineInfo.ScaleSetVmResourceId" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.VirtualMachineSizeProperties" Id="T:Azure.Compute.Batch.VirtualMachineSizeProperties">
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#VirtualMachineSizeProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#VirtualMachineSizeProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSizeProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSizeProperties&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSizeProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSizeProperties&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSizeProperties.VCpusAvailable" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSizeProperties.VCpusPerCore" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy" Id="T:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy">
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.#ctor(System.String)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.Equals(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.Equals(System.Object)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.GetHashCode" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.op_Equality(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy,Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.op_Implicit(System.String)~Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.op_Implicit(System.String)~System.Nullable{Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy}" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.op_Inequality(Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy,Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.ToString" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.CapacityOptimized" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.LowestPrice" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuAllocationStrategy.Prioritized" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.VirtualMachineSkuProfile" Id="T:Azure.Compute.Batch.VirtualMachineSkuProfile">
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfile&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfile&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfile&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfile&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfile&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuProfile.AllocationStrategy" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuProfile.VmSizes" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.VirtualMachineSkuProfileVmSize" Id="T:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize">
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.#ctor(System.String)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfileVmSize&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfileVmSize&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfileVmSize&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfileVmSize&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#VirtualMachineSkuProfileVmSize&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.Name" />
+      <Member Id="P:Azure.Compute.Batch.VirtualMachineSkuProfileVmSize.Rank" />
     </Type>
     <Type Name="Azure.Compute.Batch.VMExtension" Id="T:Azure.Compute.Batch.VMExtension">
       <Member Id="M:Azure.Compute.Batch.VMExtension.#ctor(System.String,System.String,System.String)" />
@@ -38676,6 +38832,45 @@
       <Member Id="M:Azure.Compute.Batch.WindowsUserConfiguration.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#WindowsUserConfiguration&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.Compute.Batch.WindowsUserConfiguration.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#WindowsUserConfiguration&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.Compute.Batch.WindowsUserConfiguration.LoginMode" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.ZoneAllocationPolicy" Id="T:Azure.Compute.Batch.ZoneAllocationPolicy">
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#ZoneAllocationPolicy&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#ZoneAllocationPolicy&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ZoneAllocationPolicy&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ZoneAllocationPolicy&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZoneAllocationPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ZoneAllocationPolicy&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.ZoneAllocationPolicy.MaxInstancePercentPerZonePolicy" />
+      <Member Id="P:Azure.Compute.Batch.ZoneAllocationPolicy.MaxZoneCount" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.ZonePlacement" Id="T:Azure.Compute.Batch.ZonePlacement">
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.#ctor" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#ZonePlacement&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.System#ClientModel#Primitives#IJsonModel&lt;Azure#Compute#Batch#ZonePlacement&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ZonePlacement&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ZonePlacement&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacement.System#ClientModel#Primitives#IPersistableModel&lt;Azure#Compute#Batch#ZonePlacement&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.Compute.Batch.ZonePlacement.ZonePlacementPolicy" />
+    </Type>
+    <Type Name="Azure.Compute.Batch.ZonePlacementPolicyType" Id="T:Azure.Compute.Batch.ZonePlacementPolicyType">
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.#ctor(System.String)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.Equals(Azure.Compute.Batch.ZonePlacementPolicyType)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.Equals(System.Object)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.GetHashCode" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.op_Equality(Azure.Compute.Batch.ZonePlacementPolicyType,Azure.Compute.Batch.ZonePlacementPolicyType)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.op_Implicit(System.String)~Azure.Compute.Batch.ZonePlacementPolicyType" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.op_Implicit(System.String)~System.Nullable{Azure.Compute.Batch.ZonePlacementPolicyType}" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.op_Inequality(Azure.Compute.Batch.ZonePlacementPolicyType,Azure.Compute.Batch.ZonePlacementPolicyType)" />
+      <Member Id="M:Azure.Compute.Batch.ZonePlacementPolicyType.ToString" />
+      <Member Id="P:Azure.Compute.Batch.ZonePlacementPolicyType.Auto" />
     </Type>
   </Namespace>
   <Namespace Name="Azure.Containers.ContainerRegistry">
@@ -124317,6 +124512,7 @@
     </Type>
     <Type Name="Azure.ResourceManager.Batch.BatchAccountData" Id="T:Azure.ResourceManager.Batch.BatchAccountData">
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountData.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.BatchAccountData.#ctor(System.Nullable{Azure.Core.AzureLocation})" />
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountData.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountData.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountData.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -124453,6 +124649,7 @@
       <Member Id="P:Azure.ResourceManager.Batch.BatchAccountPoolData.UpgradePolicy" />
       <Member Id="P:Azure.ResourceManager.Batch.BatchAccountPoolData.UserAccounts" />
       <Member Id="P:Azure.ResourceManager.Batch.BatchAccountPoolData.VmSize" />
+      <Member Id="P:Azure.ResourceManager.Batch.BatchAccountPoolData.VmSkuProfile" />
     </Type>
     <Type Name="Azure.ResourceManager.Batch.BatchAccountPoolResource" Id="T:Azure.ResourceManager.Batch.BatchAccountPoolResource">
       <Member Id="F:Azure.ResourceManager.Batch.BatchAccountPoolResource.ResourceType" />
@@ -124479,6 +124676,8 @@
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountPoolResource.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#BatchAccountPoolData&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountPoolResource.Update(Azure.ResourceManager.Batch.BatchAccountPoolData,System.Nullable{Azure.ETag},System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.Batch.BatchAccountPoolResource.UpdateAsync(Azure.ResourceManager.Batch.BatchAccountPoolData,System.Nullable{Azure.ETag},System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.ResourceManager.Batch.BatchAccountPoolResource.UpdateSettings(Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch,System.Nullable{Azure.ETag},System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.ResourceManager.Batch.BatchAccountPoolResource.UpdateSettingsAsync(Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch,System.Nullable{Azure.ETag},System.Threading.CancellationToken)" />
       <Member Id="P:Azure.ResourceManager.Batch.BatchAccountPoolResource.Data" />
       <Member Id="P:Azure.ResourceManager.Batch.BatchAccountPoolResource.HasData" />
     </Type>
@@ -124856,15 +125055,23 @@
   </Namespace>
   <Namespace Name="Azure.ResourceManager.Batch.Models">
     <Type Name="Azure.ResourceManager.Batch.Models.ArmBatchModelFactory" Id="T:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.AutomaticOSUpgradePolicy(System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccessRule(System.String,Azure.ResourceManager.Batch.Models.BatchAccessRuleProperties)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccessRuleProperties(System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccessRuleDirection},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Resources.Models.SubResource},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeter},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountAutoScaleSettings(System.String,System.Nullable{System.TimeSpan})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountAutoStorageBaseConfiguration(Azure.Core.ResourceIdentifier,System.Nullable{Azure.ResourceManager.Batch.Models.BatchAutoStorageAuthenticationMode},Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountAutoStorageConfiguration(Azure.Core.ResourceIdentifier,System.Nullable{Azure.ResourceManager.Batch.Models.BatchAutoStorageAuthenticationMode},Azure.Core.ResourceIdentifier,System.DateTimeOffset)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountCertificateCreateOrUpdateContent(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.String,System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountCertificateFormat},System.BinaryData,System.String,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountCertificateData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.String,System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountCertificateFormat},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountCertificateProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountCertificateProvisioningState},System.Nullable{System.DateTimeOffset},System.String,Azure.ResponseError,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountCreateOrUpdateContent(Azure.Core.AzureLocation,System.Collections.Generic.IDictionary{System.String,System.String},Azure.ResourceManager.Batch.Models.BatchAccountAutoStorageBaseConfiguration,System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationMode},Azure.ResourceManager.Batch.Models.BatchKeyVaultReference,System.Nullable{Azure.ResourceManager.Batch.Models.BatchPublicNetworkAccess},Azure.ResourceManager.Batch.Models.BatchNetworkProfile,Azure.ResourceManager.Batch.Models.BatchAccountEncryptionConfiguration,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAuthenticationMode},Azure.ResourceManager.Models.ManagedServiceIdentity)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountCreateOrUpdateContent(Azure.Core.AzureLocation,System.Collections.Generic.IDictionary{System.String,System.String},Azure.ResourceManager.Models.ManagedServiceIdentity,Azure.ResourceManager.Batch.Models.BatchAccountAutoStorageBaseConfiguration,System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationMode},Azure.ResourceManager.Batch.Models.BatchKeyVaultReference,System.Nullable{Azure.ResourceManager.Batch.Models.BatchPublicNetworkAccess},Azure.ResourceManager.Batch.Models.BatchNetworkProfile,Azure.ResourceManager.Batch.Models.BatchAccountEncryptionConfiguration,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAuthenticationMode})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Models.ManagedServiceIdentity,System.String,System.String,System.Nullable{Azure.ResourceManager.Batch.Models.BatchProvisioningState},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationMode},Azure.ResourceManager.Batch.Models.BatchKeyVaultReference,System.Nullable{Azure.ResourceManager.Batch.Models.BatchPublicNetworkAccess},Azure.ResourceManager.Batch.Models.BatchNetworkProfile,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.BatchPrivateEndpointConnectionData},Azure.ResourceManager.Batch.Models.BatchAccountAutoStorageConfiguration,Azure.ResourceManager.Batch.Models.BatchAccountEncryptionConfiguration,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmFamilyCoreQuota},System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAuthenticationMode},System.Nullable{Azure.Core.AzureLocation},System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.String,System.Nullable{Azure.ResourceManager.Batch.Models.BatchProvisioningState},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationMode},Azure.ResourceManager.Batch.Models.BatchKeyVaultReference,System.Nullable{Azure.ResourceManager.Batch.Models.BatchPublicNetworkAccess},Azure.ResourceManager.Batch.Models.BatchNetworkProfile,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.BatchPrivateEndpointConnectionData},Azure.ResourceManager.Batch.Models.BatchAccountAutoStorageConfiguration,Azure.ResourceManager.Batch.Models.BatchAccountEncryptionConfiguration,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmFamilyCoreQuota},System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAuthenticationMode},Azure.ResourceManager.Models.ManagedServiceIdentity,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Nullable{Azure.Core.AzureLocation})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountDetectorData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String},System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountDetectorData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountEncryptionConfiguration(System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountKeySource},System.Uri)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountEndpointDependency(System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchEndpointDetail})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountFixedScaleSettings(System.Nullable{System.TimeSpan},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodeDeallocationOption})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountKeys(System.String,System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountOutboundEnvironmentEndpoint(System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountEndpointDependency})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPatch(System.Collections.Generic.IDictionary{System.String,System.String},Azure.ResourceManager.Batch.Models.BatchAccountAutoStorageBaseConfiguration,Azure.ResourceManager.Batch.Models.BatchAccountEncryptionConfiguration,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAuthenticationMode},System.Nullable{Azure.ResourceManager.Batch.Models.BatchPublicNetworkAccess},Azure.ResourceManager.Batch.Models.BatchNetworkProfile,Azure.ResourceManager.Models.ManagedServiceIdentity)" />
@@ -124872,7 +125079,11 @@
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Models.ManagedServiceIdentity,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String},System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.ResourceManager.Batch.Models.BatchVmConfiguration,System.Nullable{System.Int32},System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchAccountPoolScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountPoolAutoScaleRun,System.Nullable{Azure.ResourceManager.Batch.Models.InterNodeCommunicationState},Azure.ResourceManager.Batch.Models.BatchNetworkConfiguration,System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchUserAccount},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem},Azure.ResourceManager.Batch.Models.BatchAccountPoolStartTask,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageReference},Azure.ResourceManager.Batch.Models.BatchResizeOperationStatus,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchMountConfiguration},Azure.ResourceManager.Batch.Models.UpgradePolicy)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Models.ManagedServiceIdentity,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.ResourceManager.Batch.Models.BatchDeploymentConfiguration,System.Nullable{System.Int32},System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchAccountPoolScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountPoolAutoScaleRun,System.Nullable{Azure.ResourceManager.Batch.Models.InterNodeCommunicationState},Azure.ResourceManager.Batch.Models.BatchNetworkConfiguration,System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodeFillType},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchUserAccount},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem},Azure.ResourceManager.Batch.Models.BatchAccountPoolStartTask,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchCertificateReference},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageReference},System.Collections.Generic.IEnumerable{System.String},Azure.ResourceManager.Batch.Models.BatchResizeOperationStatus,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchMountConfiguration},System.Nullable{Azure.ResourceManager.Batch.Models.NodeCommunicationMode},System.Nullable{Azure.ResourceManager.Batch.Models.NodeCommunicationMode},System.Nullable{Azure.ETag})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Models.ManagedServiceIdentity,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.ResourceManager.Batch.Models.BatchVmConfiguration,System.Nullable{System.Int32},System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchAccountPoolScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountPoolAutoScaleRun,System.Nullable{Azure.ResourceManager.Batch.Models.InterNodeCommunicationState},Azure.ResourceManager.Batch.Models.BatchNetworkConfiguration,System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodeFillType},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchUserAccount},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem},Azure.ResourceManager.Batch.Models.BatchAccountPoolStartTask,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchCertificateReference},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageReference},System.Collections.Generic.IEnumerable{System.String},Azure.ResourceManager.Batch.Models.BatchResizeOperationStatus,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchMountConfiguration},System.Nullable{Azure.ResourceManager.Batch.Models.NodeCommunicationMode},System.Nullable{Azure.ResourceManager.Batch.Models.NodeCommunicationMode},Azure.ResourceManager.Batch.Models.UpgradePolicy,System.Collections.Generic.IDictionary{System.String,System.String},System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile,System.Nullable{System.Int32},System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchAccountPoolScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountPoolAutoScaleRun,System.Nullable{Azure.ResourceManager.Batch.Models.InterNodeCommunicationState},Azure.ResourceManager.Batch.Models.BatchNetworkConfiguration,System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchUserAccount},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem},Azure.ResourceManager.Batch.Models.BatchAccountPoolStartTask,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageReference},Azure.ResourceManager.Batch.Models.BatchResizeOperationStatus,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchMountConfiguration},Azure.ResourceManager.Batch.Models.UpgradePolicy,Azure.ResourceManager.Batch.Models.BatchVmConfiguration,Azure.ResourceManager.Models.ManagedServiceIdentity,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationState},System.Nullable{System.DateTimeOffset},System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchAccountPoolScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountPoolAutoScaleRun,System.Nullable{Azure.ResourceManager.Batch.Models.InterNodeCommunicationState},Azure.ResourceManager.Batch.Models.BatchNetworkConfiguration,System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchUserAccount},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem},Azure.ResourceManager.Batch.Models.BatchAccountPoolStartTask,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageReference},Azure.ResourceManager.Batch.Models.BatchResizeOperationStatus,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchMountConfiguration},Azure.ResourceManager.Batch.Models.UpgradePolicy,Azure.ResourceManager.Batch.Models.BatchVmConfiguration,Azure.ResourceManager.Models.ManagedServiceIdentity,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolMetadataItem(System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolPatch(Azure.ResourceManager.Models.ManagedServiceIdentity,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.ResourceIdentifier,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Batch.Models.PoolPatchProperties)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolScaleSettings(Azure.ResourceManager.Batch.Models.BatchAccountFixedScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountAutoScaleSettings)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountPoolStartTask(System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchResourceFile},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchEnvironmentSetting},Azure.ResourceManager.Batch.Models.BatchUserIdentity,System.Nullable{System.Int32},System.Nullable{System.Boolean},Azure.ResourceManager.Batch.Models.BatchTaskContainerSettings)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAccountRegenerateKeyContent(Azure.ResourceManager.Batch.Models.BatchAccountKeyType)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchApplicationData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String},System.String,System.Nullable{System.Boolean},System.String)" />
@@ -124880,15 +125091,33 @@
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchApplicationPackageActivateContent(System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchApplicationPackageData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String},System.Nullable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageState},System.String,System.Uri,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchApplicationPackageData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageState},System.String,System.Uri,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchApplicationPackageReference(Azure.Core.ResourceIdentifier,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchAutoUserSpecification(System.Nullable{Azure.ResourceManager.Batch.Models.BatchAutoUserScope},System.Nullable{Azure.ResourceManager.Batch.Models.BatchUserAccountElevationLevel})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchBlobFileSystemConfiguration(System.String,System.String,System.String,System.String,System.String,System.String,Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchCifsMountConfiguration(System.String,System.String,System.String,System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchDeploymentConfiguration(Azure.ResourceManager.Batch.Models.BatchVmConfiguration)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchDiskCustomerManagedKey(System.Uri,System.Nullable{System.Boolean},Azure.Core.ResourceIdentifier)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchDiskEncryptionConfiguration(System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchDiskEncryptionTarget},Azure.ResourceManager.Batch.Models.BatchDiskCustomerManagedKey)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchEndpointAccessProfile(Azure.ResourceManager.Batch.Models.BatchEndpointAccessDefaultAction,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchIPRule})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchEndpointDetail(System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchEnvironmentSetting(System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchFileShareConfiguration(System.String,System.Uri,System.String,System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchHostEndpointSettings(System.Nullable{Azure.ResourceManager.Batch.Models.BatchHostEndpointSettingsModeType},Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchImageReference(System.String,System.String,System.String,System.String,Azure.Core.ResourceIdentifier,System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchInboundNatPool(System.String,Azure.ResourceManager.Batch.Models.BatchInboundEndpointProtocol,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchNetworkSecurityGroupRule})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchIPRule(Azure.ResourceManager.Batch.Models.BatchIPRuleAction,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchIPTag(System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchKeyVaultReference(Azure.Core.ResourceIdentifier,System.Uri)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchLinuxUserConfiguration(System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchLocationQuota(System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchMountConfiguration(Azure.ResourceManager.Batch.Models.BatchBlobFileSystemConfiguration,Azure.ResourceManager.Batch.Models.BatchNfsMountConfiguration,Azure.ResourceManager.Batch.Models.BatchCifsMountConfiguration,Azure.ResourceManager.Batch.Models.BatchFileShareConfiguration)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchNameAvailabilityContent(System.String,Azure.Core.ResourceType)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchNameAvailabilityResult(System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.Batch.Models.BatchNameUnavailableReason},System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchNetworkConfiguration(Azure.Core.ResourceIdentifier,System.Nullable{Azure.ResourceManager.Batch.Models.DynamicVNetAssignmentScope},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchInboundNatPool},Azure.ResourceManager.Batch.Models.BatchPublicIPAddressConfiguration,System.Nullable{System.Boolean})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchNetworkProfile(Azure.ResourceManager.Batch.Models.BatchEndpointAccessProfile,Azure.ResourceManager.Batch.Models.BatchEndpointAccessProfile)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchNetworkSecurityGroupRule(System.Int32,Azure.ResourceManager.Batch.Models.BatchNetworkSecurityGroupRuleAccess,System.String,System.Collections.Generic.IEnumerable{System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchNfsMountConfiguration(System.String,System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchOSDisk(System.Nullable{Azure.ResourceManager.Batch.Models.BatchDiffDiskPlacement},System.Nullable{Azure.ResourceManager.Batch.Models.BatchDiskCachingType},Azure.ResourceManager.Batch.Models.ManagedDisk,System.Nullable{System.Int32},System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String},System.Nullable{Azure.ResourceManager.Batch.Models.BatchPrivateEndpointConnectionProvisioningState},Azure.Core.ResourceIdentifier,System.Collections.Generic.IEnumerable{System.String},Azure.ResourceManager.Batch.Models.BatchPrivateLinkServiceConnectionState)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ResourceManager.Batch.Models.BatchPrivateEndpointConnectionProvisioningState},Azure.Core.ResourceIdentifier,System.Collections.Generic.IEnumerable{System.String},Azure.ResourceManager.Batch.Models.BatchPrivateLinkServiceConnectionState,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchPrivateEndpointConnectionData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ResourceManager.Batch.Models.BatchPrivateEndpointConnectionProvisioningState},System.Collections.Generic.IEnumerable{System.String},Azure.ResourceManager.Batch.Models.BatchPrivateLinkServiceConnectionState,Azure.Core.ResourceIdentifier,System.Nullable{Azure.ETag},System.Collections.Generic.IDictionary{System.String,System.String})" />
@@ -124897,20 +125126,44 @@
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchPrivateLinkServiceConnectionState(Azure.ResourceManager.Batch.Models.BatchPrivateLinkServiceConnectionStatus,System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchProvisioningIssue(System.String,Azure.ResourceManager.Batch.Models.BatchProvisioningIssueProperties)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchProvisioningIssueProperties(System.Nullable{Azure.ResourceManager.Batch.Models.BatchIssueType},System.Nullable{Azure.ResourceManager.Batch.Models.BatchSeverity},System.String,System.Collections.Generic.IEnumerable{Azure.Core.ResourceIdentifier},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccessRule})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchProxyAgentSettings(System.Nullable{System.Boolean},Azure.ResourceManager.Batch.Models.BatchHostEndpointSettings,Azure.ResourceManager.Batch.Models.BatchHostEndpointSettings)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchPublicIPAddressConfiguration(System.Nullable{Azure.ResourceManager.Batch.Models.BatchIPAddressProvisioningType},System.Collections.Generic.IEnumerable{Azure.Core.ResourceIdentifier},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchIPFamily},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchIPTag})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchResizeOperationStatus(System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.TimeSpan},System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodeDeallocationOption},System.Nullable{System.DateTimeOffset},System.Collections.Generic.IEnumerable{Azure.ResponseError})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchResourceAssociation(System.String,System.Nullable{Azure.ResourceManager.Batch.Models.ResourceAssociationAccessMode})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchResourceFile(System.String,System.Uri,System.Uri,System.String,System.String,System.String,Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchSecurityProfile(System.Nullable{Azure.ResourceManager.Batch.Models.BatchSecurityType},System.Nullable{System.Boolean},Azure.ResourceManager.Batch.Models.BatchUefiSettings,Azure.ResourceManager.Batch.Models.BatchProxyAgentSettings)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchSkuCapability(System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchSupportedSku(System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchSkuCapability},System.Nullable{System.DateTimeOffset})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchTaskContainerSettings(System.String,System.String,Azure.ResourceManager.Batch.Models.BatchVmContainerRegistry,System.Nullable{Azure.ResourceManager.Batch.Models.BatchContainerWorkingDirectory},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.ContainerHostBatchBindMountEntry})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchTaskSchedulingPolicy(System.Nullable{Azure.ResourceManager.Batch.Models.BatchJobDefaultOrder},Azure.ResourceManager.Batch.Models.BatchNodeFillType)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchUefiSettings(System.Nullable{System.Boolean},System.Nullable{System.Boolean})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchUserAccount(System.String,System.String,System.Nullable{Azure.ResourceManager.Batch.Models.BatchUserAccountElevationLevel},Azure.ResourceManager.Batch.Models.BatchLinuxUserConfiguration,System.Nullable{Azure.ResourceManager.Batch.Models.BatchWindowsLoginMode})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchUserIdentity(System.String,Azure.ResourceManager.Batch.Models.BatchAutoUserSpecification)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmConfiguration(Azure.ResourceManager.Batch.Models.BatchImageReference,System.String,System.Nullable{System.Boolean},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmDataDisk},System.String,Azure.ResourceManager.Batch.Models.BatchVmContainerConfiguration,Azure.ResourceManager.Batch.Models.BatchDiskEncryptionConfiguration,System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodePlacementPolicyType},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmExtension},Azure.ResourceManager.Batch.Models.BatchOSDisk,Azure.ResourceManager.Batch.Models.BatchSecurityProfile,Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmConfiguration(Azure.ResourceManager.Batch.Models.BatchImageReference,System.String,System.Nullable{System.Boolean},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmDataDisk},System.String,Azure.ResourceManager.Batch.Models.BatchVmContainerConfiguration,Azure.ResourceManager.Batch.Models.BatchDiskEncryptionConfiguration,System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodePlacementPolicyType},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmExtension},Azure.ResourceManager.Batch.Models.BatchOSDisk,Azure.ResourceManager.Batch.Models.BatchSecurityProfile,Azure.Core.ResourceIdentifier,Azure.ResourceManager.Batch.Models.VmSizeProperties,System.Nullable{Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType},Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmContainerConfiguration(Azure.ResourceManager.Batch.Models.BatchVmContainerType,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmContainerRegistry})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmContainerRegistry(System.String,System.String,System.String,Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmDataDisk(System.Int32,System.Nullable{Azure.ResourceManager.Batch.Models.BatchDiskCachingType},System.Int32,Azure.ResourceManager.Batch.Models.ManagedDisk)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmExtension(System.String,System.String,System.String,System.String,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.BinaryData,System.BinaryData,System.Collections.Generic.IEnumerable{System.String})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.BatchVmFamilyCoreQuota(System.String,System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.ContainerHostBatchBindMountEntry(System.Nullable{Azure.ResourceManager.Batch.Models.ContainerHostDataPath},System.Nullable{System.Boolean})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.ManagedDisk(System.Nullable{Azure.ResourceManager.Batch.Models.BatchStorageAccountType},Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile,Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.MaxInstancePercentPerZonePolicy(System.Nullable{System.Boolean},System.Int32)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.MaxInstancePercentPerZonePolicyPatch(System.Nullable{System.Boolean},System.Nullable{System.Int32})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.NetworkSecurityPerimeter(Azure.Core.ResourceIdentifier,System.Nullable{System.Guid},System.Nullable{Azure.Core.AzureLocation})" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.NetworkSecurityPerimeterConfigurationData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeterConfigurationProperties)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.NetworkSecurityPerimeterConfigurationProperties(System.Nullable{Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeterConfigurationProvisioningState},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchProvisioningIssue},Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeter,Azure.ResourceManager.Batch.Models.BatchResourceAssociation,Azure.ResourceManager.Batch.Models.NetworkSecurityProfile)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.NetworkSecurityProfile(System.String,System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccessRule},System.Nullable{System.Int32},System.Collections.Generic.IEnumerable{System.String})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.PoolPatchProperties(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Batch.Models.BatchAccountPoolAllocationState},System.Nullable{System.DateTimeOffset},System.String,Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile,System.Nullable{System.Int32},System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.BatchAccountPoolScaleSettings,Azure.ResourceManager.Batch.Models.BatchAccountPoolAutoScaleRun,System.Nullable{Azure.ResourceManager.Batch.Models.InterNodeCommunicationState},Azure.ResourceManager.Batch.Models.BatchNetworkConfiguration,Azure.ResourceManager.Batch.Models.BatchTaskSchedulingPolicy,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchUserAccount},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem},Azure.ResourceManager.Batch.Models.BatchAccountPoolStartTask,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchApplicationPackageReference},Azure.ResourceManager.Batch.Models.BatchResizeOperationStatus,System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchMountConfiguration},Azure.ResourceManager.Batch.Models.UpgradePolicy,Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch,System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.RollingUpgradePolicy(System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.Nullable{System.Boolean},System.Nullable{System.Boolean})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.UpgradePolicy(Azure.ResourceManager.Batch.Models.UpgradeMode,Azure.ResourceManager.Batch.Models.AutomaticOSUpgradePolicy,Azure.ResourceManager.Batch.Models.RollingUpgradePolicy)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.VirtualMachineConfigurationPatch(Azure.ResourceManager.Batch.Models.BatchImageReference,System.String,System.Nullable{System.Boolean},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmDataDisk},System.String,Azure.ResourceManager.Batch.Models.BatchVmContainerConfiguration,Azure.ResourceManager.Batch.Models.BatchDiskEncryptionConfiguration,System.Nullable{Azure.ResourceManager.Batch.Models.BatchNodePlacementPolicyType},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.BatchVmExtension},Azure.ResourceManager.Batch.Models.BatchOSDisk,Azure.ResourceManager.Batch.Models.BatchSecurityProfile,Azure.Core.ResourceIdentifier,Azure.ResourceManager.Batch.Models.VmSizeProperties,System.Nullable{Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType},Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.VirtualMachineSkuProfile(System.Collections.Generic.IEnumerable{Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize},System.Nullable{Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.VirtualMachineSkuProfileVmSize(System.String,System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.VmDiskSecurityProfile(System.Nullable{Azure.ResourceManager.Batch.Models.BatchSecurityEncryptionType},Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.VmSizeProperties(System.Nullable{System.Int32},System.Nullable{System.Int32})" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.ZoneAllocationPolicy(System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ArmBatchModelFactory.ZoneAllocationPolicyPatch(System.Nullable{System.Int32},Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch)" />
     </Type>
     <Type Name="Azure.ResourceManager.Batch.Models.AutomaticOSUpgradePolicy" Id="T:Azure.ResourceManager.Batch.Models.AutomaticOSUpgradePolicy">
       <Member Id="M:Azure.ResourceManager.Batch.Models.AutomaticOSUpgradePolicy.#ctor" />
@@ -125207,6 +125460,24 @@
       <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#BatchAccountPoolMetadataItem&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem.Name" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolMetadataItem.Value" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch" Id="T:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#BatchAccountPoolPatch&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#BatchAccountPoolPatch&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#BatchAccountPoolPatch&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#BatchAccountPoolPatch&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#BatchAccountPoolPatch&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.ETag" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.Id" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.Identity" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.Properties" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.SystemData" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchAccountPoolPatch.Tags" />
     </Type>
     <Type Name="Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState" Id="T:Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState">
       <Member Id="M:Azure.ResourceManager.Batch.Models.BatchAccountPoolProvisioningState.#ctor(System.String)" />
@@ -126199,14 +126470,17 @@
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.DiskEncryptionTargets" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.EphemeralOSDiskPlacement" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.Extensions" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.HardwareVmSizeProperties" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.ImageReference" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.IsAutomaticUpdateEnabled" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.LicenseType" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.NodeAgentSkuId" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.NodePlacementPolicy" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.OSDisk" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.ResiliencyZoneAllocationPolicy" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.SecurityProfile" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.ServiceArtifactReferenceId" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.BatchVmConfiguration.ZonePlacementPolicy" />
     </Type>
     <Type Name="Azure.ResourceManager.Batch.Models.BatchVmContainerConfiguration" Id="T:Azure.ResourceManager.Batch.Models.BatchVmContainerConfiguration">
       <Member Id="M:Azure.ResourceManager.Batch.Models.BatchVmContainerConfiguration.#ctor" />
@@ -126363,6 +126637,34 @@
       <Member Id="P:Azure.ResourceManager.Batch.Models.ManagedDisk.SecurityProfile" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.ManagedDisk.StorageAccountType" />
     </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy" Id="T:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.#ctor(System.Int32)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicy&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicy&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicy&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicy&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicy&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.Enabled" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicy.Value" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch" Id="T:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicyPatch&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicyPatch&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicyPatch&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicyPatch&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#MaxInstancePercentPerZonePolicyPatch&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.Enabled" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.MaxInstancePercentPerZonePolicyPatch.Value" />
+    </Type>
     <Type Name="Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeter" Id="T:Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeter">
       <Member Id="M:Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeter.#ctor" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.NetworkSecurityPerimeter.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -126435,6 +126737,43 @@
       <Member Id="F:Azure.ResourceManager.Batch.Models.NodeCommunicationMode.Default" />
       <Member Id="F:Azure.ResourceManager.Batch.Models.NodeCommunicationMode.Simplified" />
     </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.PoolPatchProperties" Id="T:Azure.ResourceManager.Batch.Models.PoolPatchProperties">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#PoolPatchProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#PoolPatchProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#PoolPatchProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#PoolPatchProperties&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.PoolPatchProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#PoolPatchProperties&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.AllocationState" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.AllocationStateTransitionOn" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.ApplicationPackages" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.AutoScaleRun" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.CreatedOn" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.CurrentDedicatedNodes" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.CurrentLowPriorityNodes" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.DeploymentVirtualMachineConfiguration" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.DisplayName" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.InterNodeCommunication" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.LastModifiedOn" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.Metadata" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.MountConfiguration" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.NetworkConfiguration" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.ProvisioningState" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.ProvisioningStateTransitOn" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.ResizeOperationStatus" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.ScaleSettings" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.StartTask" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.TaskSchedulingPolicy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.TaskSlotsPerNode" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.UpgradePolicy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.UserAccounts" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.VmSize" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.PoolPatchProperties.VmSkuProfile" />
+    </Type>
     <Type Name="Azure.ResourceManager.Batch.Models.ResourceAssociationAccessMode" Id="T:Azure.ResourceManager.Batch.Models.ResourceAssociationAccessMode">
       <Member Id="M:Azure.ResourceManager.Batch.Models.ResourceAssociationAccessMode.#ctor(System.String)" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.ResourceAssociationAccessMode.Equals(Azure.ResourceManager.Batch.Models.ResourceAssociationAccessMode)" />
@@ -126488,6 +126827,75 @@
       <Member Id="P:Azure.ResourceManager.Batch.Models.UpgradePolicy.Mode" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.UpgradePolicy.RollingUpgradePolicy" />
     </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch" Id="T:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.#ctor(Azure.ResourceManager.Batch.Models.BatchImageReference,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineConfigurationPatch&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineConfigurationPatch&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineConfigurationPatch&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineConfigurationPatch&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineConfigurationPatch&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.ContainerConfiguration" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.DataDisks" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.DiskEncryptionConfiguration" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.Extensions" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.HardwareVmSizeProperties" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.ImageReference" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.IsAutomaticUpdateEnabled" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.LicenseType" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.NodeAgentSkuId" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.NodePlacementPolicy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.OSDisk" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.ResiliencyZoneAllocationPolicy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.SecurityProfile" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.ServiceArtifactReferenceId" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineConfigurationPatch.ZonePlacementPolicy" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy" Id="T:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.#ctor(System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.Equals(Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.Equals(System.Object)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.GetHashCode" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.op_Equality(Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy,Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.op_Implicit(System.String)~Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy}" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.op_Inequality(Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy,Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.ToString" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.CapacityOptimized" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.LowestPrice" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuAllocationStrategy.Prioritized" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile" Id="T:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfile&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfile&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfile&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfile&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfile&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.AllocationStrategy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfile.VmSizes" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize" Id="T:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.#ctor(System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfileVmSize&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfileVmSize&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfileVmSize&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfileVmSize&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VirtualMachineSkuProfileVmSize&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.Name" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VirtualMachineSkuProfileVmSize.Rank" />
+    </Type>
     <Type Name="Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile" Id="T:Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile">
       <Member Id="M:Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile.#ctor" />
       <Member Id="M:Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -126501,6 +126909,60 @@
       <Member Id="M:Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VmDiskSecurityProfile&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile.DiskEncryptionSetId" />
       <Member Id="P:Azure.ResourceManager.Batch.Models.VmDiskSecurityProfile.SecurityEncryptionType" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.VmSizeProperties" Id="T:Azure.ResourceManager.Batch.Models.VmSizeProperties">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VmSizeProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#VmSizeProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VmSizeProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VmSizeProperties&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.VmSizeProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#VmSizeProperties&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VmSizeProperties.VcpusAvailable" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.VmSizeProperties.VcpusPerCore" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy" Id="T:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicy&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicy&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicy&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicy&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicy&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.MaxInstancePercentPerZonePolicy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicy.MaxZoneCount" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch" Id="T:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicyPatch&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicyPatch&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicyPatch&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicyPatch&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Batch#Models#ZoneAllocationPolicyPatch&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.MaxInstancePercentPerZonePolicy" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.ZoneAllocationPolicyPatch.MaxZoneCount" />
+    </Type>
+    <Type Name="Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType" Id="T:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType">
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.#ctor(System.String)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.Equals(Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.Equals(System.Object)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.GetHashCode" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.op_Equality(Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType,Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.op_Implicit(System.String)~Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType}" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.op_Inequality(Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType,Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType)" />
+      <Member Id="M:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.ToString" />
+      <Member Id="P:Azure.ResourceManager.Batch.Models.ZonePlacementPolicyType.Auto" />
     </Type>
   </Namespace>
   <Namespace Name="Azure.ResourceManager.Billing">
