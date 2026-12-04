@@ -6,6 +6,6 @@ ms.topic: reference
 ms.devlang: dotnet
 ms.service: connector-namespace
 ---
-# Azure Connector Namespace SDK for .NET - preview
-## Packages - preview
+# Azure Connector Namespace SDK for .NET - latest
+## Packages - latest
 [!INCLUDE [packages](connector-namespace-index.md)]
