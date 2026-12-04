@@ -1,7 +1,7 @@
 ---
 title: Azure Workloads SAP Virtual Instance SDK for .NET
 description: Reference for Azure Workloads SAP Virtual Instance SDK for .NET
-ms.date: 12/03/2026
+ms.date: 12/04/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: workloadssapvirtualinstance
