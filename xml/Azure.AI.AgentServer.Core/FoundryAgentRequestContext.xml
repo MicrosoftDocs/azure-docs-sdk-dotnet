@@ -63,6 +63,39 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="BeginScope">
+      <MemberSignature Language="C#" Value="public static IDisposable BeginScope (Azure.AI.AgentServer.Core.FoundryAgentRequestContext context);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class System.IDisposable BeginScope(class Azure.AI.AgentServer.Core.FoundryAgentRequestContext context) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.BeginScope(Azure.AI.AgentServer.Core.FoundryAgentRequestContext)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function BeginScope (context As FoundryAgentRequestContext) As IDisposable" />
+      <MemberSignature Language="F#" Value="static member BeginScope : Azure.AI.AgentServer.Core.FoundryAgentRequestContext -&gt; IDisposable" Usage="Azure.AI.AgentServer.Core.FoundryAgentRequestContext.BeginScope context" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.AgentServer.Core</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.Diagnostics.CodeAnalysis.Experimental("AAAS005")]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.Diagnostics.CodeAnalysis.Experimental("AAAS005")&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
+      <ReturnValue>
+        <ReturnType>System.IDisposable</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="context" Type="Azure.AI.AgentServer.Core.FoundryAgentRequestContext" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="context">The context to bind.</param>
+        <summary>
+            Binds a context to the current asynchronous execution until the returned
+            scope is disposed. Dispose nested scopes in reverse order.
+            </summary>
+        <returns>A scope that restores the prior context.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="CallId">
       <MemberSignature Language="C#" Value="public string? CallId { get; init; }" />
       <MemberSignature Language="ILAsm" Value=".property instance string CallId" />
@@ -145,6 +178,79 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="ModelAttributionHeaders">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IDictionary&lt;string,string&gt; ModelAttributionHeaders (System.Collections.Generic.IEnumerable&lt;System.Collections.Generic.KeyValuePair&lt;string,string&gt;&gt;? headers = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class System.Collections.Generic.IDictionary`2&lt;string, string&gt; ModelAttributionHeaders(class System.Collections.Generic.IEnumerable`1&lt;valuetype System.Collections.Generic.KeyValuePair`2&lt;string, string&gt;&gt; headers) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.ModelAttributionHeaders(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.String}})" />
+      <MemberSignature Language="VB.NET" Value="Public Function ModelAttributionHeaders (Optional headers As IEnumerable(Of KeyValuePair(Of String, String)) = Nothing) As IDictionary(Of String, String)" />
+      <MemberSignature Language="F#" Value="member this.ModelAttributionHeaders : seq&lt;System.Collections.Generic.KeyValuePair&lt;string, string&gt;&gt; -&gt; System.Collections.Generic.IDictionary&lt;string, string&gt;" Usage="foundryAgentRequestContext.ModelAttributionHeaders headers" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.AgentServer.Core</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.Diagnostics.CodeAnalysis.Experimental("AAAS005")]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.Diagnostics.CodeAnalysis.Experimental("AAAS005")&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="headers" Type="System.Collections.Generic.IEnumerable&lt;System.Collections.Generic.KeyValuePair&lt;System.String,System.String&gt;&gt;" Index="0" FrameworkAlternate="azure-dotnet">
+          <Attributes>
+            <Attribute>
+              <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 0, 1, 1 })]</AttributeName>
+              <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 0, 1, 1 })&gt;]</AttributeName>
+            </Attribute>
+          </Attributes>
+        </Parameter>
+      </Parameters>
+      <Docs>
+        <param name="headers">Existing per-call headers to copy and merge.</param>
+        <summary>
+            Creates per-call headers for a model endpoint that explicitly supports
+            original-subject attribution. Never use these as shared client defaults
+            or send them to arbitrary endpoints, storage, or tools.
+            </summary>
+        <returns>A new header dictionary; the input and model credentials are unchanged.</returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.InvalidOperationException">
+            The subject is incomplete, unsafe, or exceeds the attribution transport limits.
+            </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="OriginalSubject">
+      <MemberSignature Language="C#" Value="public Azure.AI.AgentServer.Core.FoundryOriginalSubject? OriginalSubject { get; init; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.AI.AgentServer.Core.FoundryOriginalSubject OriginalSubject" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.OriginalSubject" />
+      <MemberSignature Language="VB.NET" Value="Public Property OriginalSubject As FoundryOriginalSubject" />
+      <MemberSignature Language="F#" Value="member this.OriginalSubject : Azure.AI.AgentServer.Core.FoundryOriginalSubject with get, set" Usage="Azure.AI.AgentServer.Core.FoundryAgentRequestContext.OriginalSubject" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.AgentServer.Core</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.Diagnostics.CodeAnalysis.Experimental("AAAS005")]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.Diagnostics.CodeAnalysis.Experimental("AAAS005")&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
+      <ReturnValue>
+        <ReturnType>Azure.AI.AgentServer.Core.FoundryOriginalSubject</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the invocation-local original-subject assertions, if supplied.
+            These assertions are not proof of identity.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="PlatformHeaders">
       <MemberSignature Language="C#" Value="public System.Collections.Generic.IEnumerable&lt;System.Collections.Generic.KeyValuePair&lt;string,string&gt;&gt; PlatformHeaders ();" />
       <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class System.Collections.Generic.IEnumerable`1&lt;valuetype System.Collections.Generic.KeyValuePair`2&lt;string, string&gt;&gt; PlatformHeaders() cil managed" />
@@ -157,7 +263,11 @@
         <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.Runtime.CompilerServices.IteratorStateMachine(typeof(Azure.AI.AgentServer.Core.FoundryAgentRequestContext+&lt;PlatformHeaders&gt;d__25))]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.IteratorStateMachine(typeof(Azure.AI.AgentServer.Core.FoundryAgentRequestContext+&lt;PlatformHeaders&gt;d__25))&gt;]</AttributeName>
+        </Attribute>
+        <Attribute FrameworkAlternate="azure-dotnet-preview">
           <AttributeName Language="C#">[System.Runtime.CompilerServices.IteratorStateMachine(typeof(Azure.AI.AgentServer.Core.FoundryAgentRequestContext+&lt;PlatformHeaders&gt;d__19))]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.IteratorStateMachine(typeof(Azure.AI.AgentServer.Core.FoundryAgentRequestContext+&lt;PlatformHeaders&gt;d__19))&gt;]</AttributeName>
         </Attribute>
@@ -165,7 +275,7 @@
       <ReturnValue>
         <ReturnType>System.Collections.Generic.IEnumerable&lt;System.Collections.Generic.KeyValuePair&lt;System.String,System.String&gt;&gt;</ReturnType>
         <Attributes>
-          <Attribute>
+          <Attribute FrameworkAlternate="azure-dotnet">
             <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 0, 1, 1 })]</AttributeName>
             <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 0, 1, 1 })&gt;]</AttributeName>
           </Attribute>

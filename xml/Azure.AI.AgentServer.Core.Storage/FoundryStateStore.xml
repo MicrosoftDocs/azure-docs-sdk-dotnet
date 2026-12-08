@@ -13,6 +13,10 @@
   </Base>
   <Interfaces />
   <Attributes>
+    <Attribute FrameworkAlternate="azure-dotnet">
+      <AttributeName Language="C#">[System.Diagnostics.CodeAnalysis.Experimental("AAAS004")]</AttributeName>
+      <AttributeName Language="F#">[&lt;System.Diagnostics.CodeAnalysis.Experimental("AAAS004")&gt;]</AttributeName>
+    </Attribute>
     <Attribute>
       <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(0)]</AttributeName>
       <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(0)&gt;]</AttributeName>
@@ -253,7 +257,7 @@
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStore&gt;</ReturnType>
         <Attributes>
-          <Attribute>
+          <Attribute FrameworkAlternate="azure-dotnet">
             <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 2 })]</AttributeName>
             <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 2 })&gt;]</AttributeName>
           </Attribute>
@@ -283,7 +287,7 @@
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItem&gt;</ReturnType>
         <Attributes>
-          <Attribute>
+          <Attribute FrameworkAlternate="azure-dotnet">
             <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 2 })]</AttributeName>
             <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 2 })&gt;]</AttributeName>
           </Attribute>
@@ -315,7 +319,7 @@
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItem&gt;</ReturnType>
         <Attributes>
-          <Attribute>
+          <Attribute FrameworkAlternate="azure-dotnet">
             <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 2 })]</AttributeName>
             <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 1, 2 })&gt;]</AttributeName>
           </Attribute>
@@ -356,7 +360,7 @@
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.FoundryStateStore&gt;</ReturnType>
         <Attributes>
-          <Attribute>
+          <Attribute FrameworkAlternate="azure-dotnet">
             <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(1)]</AttributeName>
             <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(1)&gt;]</AttributeName>
           </Attribute>
@@ -434,7 +438,7 @@
         </Attributes>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="tags" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;">
+        <Parameter Name="tags" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview">
           <Attributes>
             <Attribute>
               <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 1, 1 })]</AttributeName>
@@ -442,11 +446,11 @@
             </Attribute>
           </Attributes>
         </Parameter>
-        <Parameter Name="limit" Type="System.Nullable&lt;System.Int32&gt;" />
-        <Parameter Name="after" Type="System.String" />
-        <Parameter Name="before" Type="System.String" />
-        <Parameter Name="order" Type="Azure.AI.AgentServer.Core.Storage.ListRequestOrder" />
-        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+        <Parameter Name="limit" Type="System.Nullable&lt;System.Int32&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="after" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="before" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="order" Type="Azure.AI.AgentServer.Core.Storage.ListRequestOrder" Index="4" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" Index="5" FrameworkAlternate="azure-dotnet-preview" />
       </Parameters>
       <Docs>
         <param name="tags">Optional AND-combined tag-equality filters.</param>
@@ -454,6 +458,53 @@
         <param name="after">Optional cursor: return results after this id. Mutually exclusive with <paramref name="before" />.</param>
         <param name="before">Optional cursor: return results before this id. Mutually exclusive with <paramref name="after" />.</param>
         <param name="order">Sort order over creation time.</param>
+        <param name="cancellationToken">A cancellation token.</param>
+        <summary>Lists keys within the bound store.</summary>
+        <returns>A <see cref="T:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage" /> of keys.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ListKeysAsync">
+      <MemberSignature Language="C#" Value="public virtual System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt; ListKeysAsync (System.Collections.Generic.IReadOnlyDictionary&lt;string,string&gt;? tags = default, int? limit = default, string? after = default, string? before = default, Azure.AI.AgentServer.Core.Storage.ListRequestOrder? order = default, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class System.Threading.Tasks.Task`1&lt;class Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt; ListKeysAsync(class System.Collections.Generic.IReadOnlyDictionary`2&lt;string, string&gt; tags, valuetype System.Nullable`1&lt;int32&gt; limit, string after, string before, valuetype System.Nullable`1&lt;valuetype Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt; order, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.ListKeysAsync(System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Nullable{System.Int32},System.String,System.String,System.Nullable{Azure.AI.AgentServer.Core.Storage.ListRequestOrder},System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function ListKeysAsync (Optional tags As IReadOnlyDictionary(Of String, String) = Nothing, Optional limit As Nullable(Of Integer) = Nothing, Optional after As String = Nothing, Optional before As String = Nothing, Optional order As Nullable(Of ListRequestOrder) = Nothing, Optional cancellationToken As CancellationToken = Nothing) As Task(Of StateStoreItemKeyPage)" />
+      <MemberSignature Language="F#" Value="abstract member ListKeysAsync : System.Collections.Generic.IReadOnlyDictionary&lt;string, string&gt; * Nullable&lt;int&gt; * string * string * Nullable&lt;Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt; * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt;&#xA;override this.ListKeysAsync : System.Collections.Generic.IReadOnlyDictionary&lt;string, string&gt; * Nullable&lt;int&gt; * string * string * Nullable&lt;Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt; * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt;" Usage="foundryStateStore.ListKeysAsync (tags, limit, after, before, order, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.AgentServer.Core</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt;</ReturnType>
+        <Attributes>
+          <Attribute>
+            <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(1)]</AttributeName>
+            <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(1)&gt;]</AttributeName>
+          </Attribute>
+        </Attributes>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="tags" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet">
+          <Attributes>
+            <Attribute>
+              <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 1, 1 })]</AttributeName>
+              <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 1, 1 })&gt;]</AttributeName>
+            </Attribute>
+          </Attributes>
+        </Parameter>
+        <Parameter Name="limit" Type="System.Nullable&lt;System.Int32&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="after" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="before" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="order" Type="System.Nullable&lt;Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" Index="5" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="tags">Optional AND-combined tag-equality filters.</param>
+        <param name="limit">Optional maximum number of results.</param>
+        <param name="after">Optional cursor: return results after this id. Mutually exclusive with <paramref name="before" />.</param>
+        <param name="before">Optional cursor: return results before this id. Mutually exclusive with <paramref name="after" />.</param>
+        <param name="order">Sort order over creation time, or <see langword="null" /> for <see cref="P:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.Descending" />.</param>
         <param name="cancellationToken">A cancellation token.</param>
         <summary>Lists keys within the bound store.</summary>
         <returns>A <see cref="T:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage" /> of keys.</returns>
@@ -481,7 +532,7 @@
         </Attributes>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="tags" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;">
+        <Parameter Name="tags" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview">
           <Attributes>
             <Attribute>
               <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 1, 1 })]</AttributeName>
@@ -489,12 +540,12 @@
             </Attribute>
           </Attributes>
         </Parameter>
-        <Parameter Name="limit" Type="System.Nullable&lt;System.Int32&gt;" />
-        <Parameter Name="after" Type="System.String" />
-        <Parameter Name="before" Type="System.String" />
-        <Parameter Name="order" Type="Azure.AI.AgentServer.Core.Storage.ListRequestOrder" />
-        <Parameter Name="callId" Type="System.String" />
-        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+        <Parameter Name="limit" Type="System.Nullable&lt;System.Int32&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="after" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="before" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="order" Type="Azure.AI.AgentServer.Core.Storage.ListRequestOrder" Index="4" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="callId" Type="System.String" Index="5" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" Index="6" FrameworkAlternate="azure-dotnet-preview" />
       </Parameters>
       <Docs>
         <param name="tags">Optional AND-combined tag-equality filters.</param>
@@ -502,6 +553,55 @@
         <param name="after">Optional cursor: return results after this id. Mutually exclusive with <paramref name="before" />.</param>
         <param name="before">Optional cursor: return results before this id. Mutually exclusive with <paramref name="after" />.</param>
         <param name="order">Sort order over creation time.</param>
+        <param name="callId">The Foundry call ID to forward, or <see langword="null" /> to use the current request context.</param>
+        <param name="cancellationToken">A cancellation token.</param>
+        <summary>Lists keys within the bound store.</summary>
+        <returns>A <see cref="T:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage" /> of keys.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ListKeysAsync">
+      <MemberSignature Language="C#" Value="public virtual System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt; ListKeysAsync (System.Collections.Generic.IReadOnlyDictionary&lt;string,string&gt;? tags, int? limit, string? after, string? before, Azure.AI.AgentServer.Core.Storage.ListRequestOrder? order, string? callId, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class System.Threading.Tasks.Task`1&lt;class Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt; ListKeysAsync(class System.Collections.Generic.IReadOnlyDictionary`2&lt;string, string&gt; tags, valuetype System.Nullable`1&lt;int32&gt; limit, string after, string before, valuetype System.Nullable`1&lt;valuetype Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt; order, string callId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.ListKeysAsync(System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Nullable{System.Int32},System.String,System.String,System.Nullable{Azure.AI.AgentServer.Core.Storage.ListRequestOrder},System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function ListKeysAsync (tags As IReadOnlyDictionary(Of String, String), limit As Nullable(Of Integer), after As String, before As String, order As Nullable(Of ListRequestOrder), callId As String, Optional cancellationToken As CancellationToken = Nothing) As Task(Of StateStoreItemKeyPage)" />
+      <MemberSignature Language="F#" Value="abstract member ListKeysAsync : System.Collections.Generic.IReadOnlyDictionary&lt;string, string&gt; * Nullable&lt;int&gt; * string * string * Nullable&lt;Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt; * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt;&#xA;override this.ListKeysAsync : System.Collections.Generic.IReadOnlyDictionary&lt;string, string&gt; * Nullable&lt;int&gt; * string * string * Nullable&lt;Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt; * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt;" Usage="foundryStateStore.ListKeysAsync (tags, limit, after, before, order, callId, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.AgentServer.Core</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Threading.Tasks.Task&lt;Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage&gt;</ReturnType>
+        <Attributes>
+          <Attribute>
+            <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(1)]</AttributeName>
+            <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(1)&gt;]</AttributeName>
+          </Attribute>
+        </Attributes>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="tags" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet">
+          <Attributes>
+            <Attribute>
+              <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 1, 1 })]</AttributeName>
+              <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(new System.Byte[] { 2, 1, 1 })&gt;]</AttributeName>
+            </Attribute>
+          </Attributes>
+        </Parameter>
+        <Parameter Name="limit" Type="System.Nullable&lt;System.Int32&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="after" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="before" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="order" Type="System.Nullable&lt;Azure.AI.AgentServer.Core.Storage.ListRequestOrder&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="callId" Type="System.String" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" Index="6" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="tags">Optional AND-combined tag-equality filters.</param>
+        <param name="limit">Optional maximum number of results.</param>
+        <param name="after">Optional cursor: return results after this id. Mutually exclusive with <paramref name="before" />.</param>
+        <param name="before">Optional cursor: return results before this id. Mutually exclusive with <paramref name="after" />.</param>
+        <param name="order">Sort order over creation time, or <see langword="null" /> for <see cref="P:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.Descending" />.</param>
         <param name="callId">The Foundry call ID to forward, or <see langword="null" /> to use the current request context.</param>
         <param name="cancellationToken">A cancellation token.</param>
         <summary>Lists keys within the bound store.</summary>

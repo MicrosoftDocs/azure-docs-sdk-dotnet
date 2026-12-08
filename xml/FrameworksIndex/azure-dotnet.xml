@@ -2,6 +2,7 @@
 <Framework Name="azure-dotnet">
   <Assemblies>
     <Assembly Name="Azure.AI.Agents.Persistent" Version="1.1.0.0" />
+    <Assembly Name="Azure.AI.AgentServer.Core" Version="1.0.0.0" />
     <Assembly Name="Azure.AI.ContentSafety" Version="1.0.0.0" />
     <Assembly Name="Azure.AI.ContentUnderstanding" Version="1.1.0.0" />
     <Assembly Name="Azure.AI.DocumentIntelligence" Version="1.0.0.0" />
@@ -2786,6 +2787,515 @@
       <Member Id="P:Azure.AI.Agents.Persistent.VectorStoreStatus.Completed" />
       <Member Id="P:Azure.AI.Agents.Persistent.VectorStoreStatus.Expired" />
       <Member Id="P:Azure.AI.Agents.Persistent.VectorStoreStatus.InProgress" />
+    </Type>
+  </Namespace>
+  <Namespace Name="Azure.AI.AgentServer.Core">
+    <Type Name="Azure.AI.AgentServer.Core.AgentHost" Id="T:Azure.AI.AgentServer.Core.AgentHost">
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHost.CreateBuilder(System.String[])" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.AgentHostApp" Id="T:Azure.AI.AgentServer.Core.AgentHostApp">
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostApp.Run" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostApp.RunAsync(System.Threading.CancellationToken)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostApp.App" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.AgentHostBuilder" Id="T:Azure.AI.AgentServer.Core.AgentHostBuilder">
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostBuilder.Build" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostBuilder.Configure(System.Action{Azure.AI.AgentServer.Core.AgentHostOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostBuilder.ConfigureHealth(System.Action{Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostBuilder.ConfigureShutdown(System.TimeSpan)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostBuilder.ConfigureTracing(System.Action{OpenTelemetry.Trace.TracerProviderBuilder})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostBuilder.RegisterProtocol(System.String,System.Action{Microsoft.AspNetCore.Routing.IEndpointRouteBuilder})" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostBuilder.Configuration" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostBuilder.Services" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostBuilder.VersionRegistry" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostBuilder.WebApplicationBuilder" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.AgentHostMiddlewareExtensions" Id="T:Azure.AI.AgentServer.Core.AgentHostMiddlewareExtensions">
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostMiddlewareExtensions.AddAgentServerCore(Microsoft.Extensions.DependencyInjection.IServiceCollection)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostMiddlewareExtensions.UseAgentServerCore(Microsoft.AspNetCore.Builder.IApplicationBuilder)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.AgentHostOptions" Id="T:Azure.AI.AgentServer.Core.AgentHostOptions">
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentHostOptions.#ctor" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostOptions.AdditionalServerIdentity" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentHostOptions.ShutdownTimeout" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.AgentRestoreContext" Id="T:Azure.AI.AgentServer.Core.AgentRestoreContext">
+      <Member Id="M:Azure.AI.AgentServer.Core.AgentRestoreContext.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentRestoreContext.RestoreId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentRestoreContext.SessionEnvironmentOverrides" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AgentRestoreContext.SessionId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext" Id="T:Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext">
+      <Member Id="M:Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext.TryGetTypeBuilderCore(System.Type,System.ClientModel.Primitives.ModelReaderWriterTypeBuilder@)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext.Default" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.FoundryAgentRequestContext" Id="T:Azure.AI.AgentServer.Core.FoundryAgentRequestContext">
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.BeginScope(Azure.AI.AgentServer.Core.FoundryAgentRequestContext)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.ModelAttributionHeaders(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.String}})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.PlatformHeaders" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.CallId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.Current" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.Empty" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.OriginalSubject" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.SessionId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryAgentRequestContext.UserId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.FoundryCallIdHandler" Id="T:Azure.AI.AgentServer.Core.FoundryCallIdHandler">
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryCallIdHandler.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryCallIdHandler.#ctor(System.Net.Http.HttpMessageHandler)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryCallIdHandler.Send(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryCallIdHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.FoundryEnvironment" Id="T:Azure.AI.AgentServer.Core.FoundryEnvironment">
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AgentBlueprintClientId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AgentId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AgentInstanceClientId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AgentName" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AgentTenantId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AgentVersion" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.AppInsightsConnectionString" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.IsAgent365TracingEnabled" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.IsAppInsightsEntraAuth" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.IsHosted" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.OtlpEndpoint" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.Port" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.ProjectArmId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.ProjectEndpoint" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.SessionId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.SessionInstanceId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.SseKeepAliveInterval" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryEnvironment.WebSocketKeepAliveInterval" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.FoundryOriginalSubject" Id="T:Azure.AI.AgentServer.Core.FoundryOriginalSubject">
+      <Member Id="M:Azure.AI.AgentServer.Core.FoundryOriginalSubject.#ctor(System.String,System.String,System.String)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryOriginalSubject.IdentityType" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryOriginalSubject.ObjectId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.FoundryOriginalSubject.TenantId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.IAgentSnapshotLifecycle" Id="T:Azure.AI.AgentServer.Core.IAgentSnapshotLifecycle">
+      <Member Id="M:Azure.AI.AgentServer.Core.IAgentSnapshotLifecycle.AfterRestoreAsync(Azure.AI.AgentServer.Core.AgentRestoreContext,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.IAgentSnapshotLifecycle.BeforeSnapshotAsync(System.Threading.CancellationToken)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.PlatformContext" Id="T:Azure.AI.AgentServer.Core.PlatformContext">
+      <Member Id="M:Azure.AI.AgentServer.Core.PlatformContext.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.PlatformContext.#ctor(System.String,System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.PlatformContext.#ctor(System.String,System.String,Azure.AI.AgentServer.Core.FoundryOriginalSubject)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.PlatformContext.FromRequest(Microsoft.AspNetCore.Http.HttpRequest)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.PlatformContext.CallId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.PlatformContext.Empty" />
+      <Member Id="P:Azure.AI.AgentServer.Core.PlatformContext.OriginalSubject" />
+      <Member Id="P:Azure.AI.AgentServer.Core.PlatformContext.UserIdKey" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.PlatformHeaders" Id="T:Azure.AI.AgentServer.Core.PlatformHeaders">
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ClientHeaderPrefix" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ClientRequestId" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ErrorDetail" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ErrorSource" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ErrorSourcePlatform" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ErrorSourceUpstream" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ErrorSourceUser" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.FoundryCallId" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.RequestId" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.RequestIdItemKey" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.ServerVersion" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.SessionId" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.TraceParent" />
+      <Member Id="F:Azure.AI.AgentServer.Core.PlatformHeaders.UserId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.ServerVersionRegistry" Id="T:Azure.AI.AgentServer.Core.ServerVersionRegistry">
+      <Member Id="M:Azure.AI.AgentServer.Core.ServerVersionRegistry.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.ServerVersionRegistry.BuildIdentityString(System.String,System.Reflection.Assembly)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.ServerVersionRegistry.GetSegments" />
+      <Member Id="M:Azure.AI.AgentServer.Core.ServerVersionRegistry.Register(System.String)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.SseKeepAliveSession" Id="T:Azure.AI.AgentServer.Core.SseKeepAliveSession">
+      <Member Id="M:Azure.AI.AgentServer.Core.SseKeepAliveSession.DisposeAsync" />
+      <Member Id="M:Azure.AI.AgentServer.Core.SseKeepAliveSession.EnableKeepAlive(System.TimeSpan)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.SseKeepAliveSession.Start(System.IO.Stream,System.TimeSpan,Microsoft.Extensions.Logging.ILogger,System.String)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.SseKeepAliveSession.IsKeepAliveActive" />
+      <Member Id="P:Azure.AI.AgentServer.Core.SseKeepAliveSession.Stream" />
+    </Type>
+  </Namespace>
+  <Namespace Name="Azure.AI.AgentServer.Core.Storage">
+    <Type Name="Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory" Id="T:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory.DeletedStateStore(System.String,System.String,System.Boolean)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory.DeletedStateStoreItem(System.String,System.String,System.Boolean)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory.StateStore(System.String,System.String,System.Boolean,System.Int32,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.Int64,System.Int64)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory.StateStoreItem(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},System.Collections.Generic.IDictionary{System.String,System.String},Azure.ETag,System.Int64,System.Int64)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory.StateStoreItemKey(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},Azure.ETag,System.Int64,System.Int64)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageModelFactory.StateStoreItemRef(System.String,System.String,Azure.ETag,System.Int64,System.Int64)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.DeletedStateStore" Id="T:Azure.AI.AgentServer.Core.Storage.DeletedStateStore">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.op_Explicit(System.ClientModel.ClientResult)~Azure.AI.AgentServer.Core.Storage.DeletedStateStore" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStore&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStore&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStore&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStore&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStore&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.Deleted" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.Id" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.Name" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStore.Object" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem" Id="T:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.op_Explicit(System.ClientModel.ClientResult)~Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStoreItem&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStoreItem&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStoreItem&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStoreItem&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#DeletedStateStoreItem&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.Deleted" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.Id" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.Key" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.DeletedStateStoreItem.Object" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStateStore" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStateStore">
+      <Member Id="F:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.DefaultItemTtlSeconds" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.CreateItemAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.CreateItemAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.DeleteAsync(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.DeleteItemAsync(System.String,Azure.ETag,System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.DeleteItemAsync(System.String,Azure.ETag,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.GetAsync(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.GetItemAsync(System.String,System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.GetItemAsync(System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.GetOrCreateAsync(System.String,Azure.Core.TokenCredential,System.Uri,System.Boolean,System.Int32,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.String,System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.ListKeysAsync(System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Nullable{System.Int32},System.String,System.String,System.Nullable{Azure.AI.AgentServer.Core.Storage.ListRequestOrder},System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.ListKeysAsync(System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Nullable{System.Int32},System.String,System.String,System.Nullable{Azure.AI.AgentServer.Core.Storage.ListRequestOrder},System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.SetItemAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},Azure.ETag,System.Boolean,System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.SetItemAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.BinaryData},System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},Azure.ETag,System.Boolean,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.UpdateAsync(Azure.AI.AgentServer.Core.Storage.StateStoreUpdateOptions,System.Threading.CancellationToken)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.FoundryStateStore.Name" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStorageApiException" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStorageApiException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStorageApiException.#ctor(System.Int32,System.String,System.String)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStorageBadRequestException" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStorageBadRequestException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStorageBadRequestException.#ctor(System.String,System.String,System.Int32,System.String)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.FoundryStorageBadRequestException.Param" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStorageConflictException" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStorageConflictException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStorageConflictException.#ctor(System.String,System.String,System.String)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStorageException" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStorageException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStorageException.#ctor(System.Int32,System.String,System.String,System.Exception)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStorageNotFoundException" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStorageNotFoundException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStorageNotFoundException.#ctor(System.String,System.String)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.FoundryStoragePreconditionException" Id="T:Azure.AI.AgentServer.Core.Storage.FoundryStoragePreconditionException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.FoundryStoragePreconditionException.#ctor(System.String,Azure.ETag,System.String)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.FoundryStoragePreconditionException.CurrentETag" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.ListRequestOrder" Id="T:Azure.AI.AgentServer.Core.Storage.ListRequestOrder">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.#ctor(System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.Equals(Azure.AI.AgentServer.Core.Storage.ListRequestOrder)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.Equals(System.Object)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.GetHashCode" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.op_Equality(Azure.AI.AgentServer.Core.Storage.ListRequestOrder,Azure.AI.AgentServer.Core.Storage.ListRequestOrder)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.op_Implicit(System.String)~Azure.AI.AgentServer.Core.Storage.ListRequestOrder" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.op_Implicit(System.String)~System.Nullable{Azure.AI.AgentServer.Core.Storage.ListRequestOrder}" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.op_Inequality(Azure.AI.AgentServer.Core.Storage.ListRequestOrder,Azure.AI.AgentServer.Core.Storage.ListRequestOrder)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.ToString" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.Ascending" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.ListRequestOrder.Descending" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.StateStore" Id="T:Azure.AI.AgentServer.Core.Storage.StateStore">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.op_Explicit(System.ClientModel.ClientResult)~Azure.AI.AgentServer.Core.Storage.StateStore" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStore&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStore&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStore&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStore&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStore.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStore&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.CreatedAt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.Description" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.Id" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.ItemTtlSeconds" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.Name" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.Object" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.Tags" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.UpdatedAt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStore.UserIsolation" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.StateStoreItem" Id="T:Azure.AI.AgentServer.Core.Storage.StateStoreItem">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.op_Explicit(System.ClientModel.ClientResult)~Azure.AI.AgentServer.Core.Storage.StateStoreItem" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItem&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItem&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItem&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItem&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItem&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.CreatedAt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.Etag" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.Id" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.Key" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.Object" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.Tags" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.UpdatedAt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItem.Value" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.StateStoreItemKey" Id="T:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemKey&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemKey&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemKey&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemKey&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemKey&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.CreatedAt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.Etag" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.Id" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.Key" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.Object" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.Tags" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKey.UpdatedAt" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage" Id="T:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage">
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage.FirstId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage.HasMore" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage.Keys" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemKeyPage.LastId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.StateStoreItemRef" Id="T:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.op_Explicit(System.ClientModel.ClientResult)~Azure.AI.AgentServer.Core.Storage.StateStoreItemRef" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemRef&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemRef&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemRef&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemRef&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#AgentServer#Core#Storage#StateStoreItemRef&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.CreatedAt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.Etag" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.Id" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.Key" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.Object" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreItemRef.UpdatedAt" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Storage.StateStoreUpdateOptions" Id="T:Azure.AI.AgentServer.Core.Storage.StateStoreUpdateOptions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Storage.StateStoreUpdateOptions.#ctor" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreUpdateOptions.Description" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Storage.StateStoreUpdateOptions.Tags" />
+    </Type>
+  </Namespace>
+  <Namespace Name="Azure.AI.AgentServer.Core.Streaming">
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStream" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStream">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStream.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStream.CloseAsync(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStream.EmitAsync(System.Net.ServerSentEvents.SseItem{System.String},System.Boolean,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStream.GetLastEventIdAsync(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStream.Subscribe(System.String,System.Threading.CancellationToken)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStreamClosedException" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamClosedException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamClosedException.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamClosedException.#ctor(System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamClosedException.#ctor(System.String,System.Exception)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStreamException" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamException.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamException.#ctor(System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamException.#ctor(System.String,System.Exception)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStreamNotFoundException" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamNotFoundException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamNotFoundException.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamNotFoundException.#ctor(System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamNotFoundException.#ctor(System.String,System.Exception)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions.UseFileBackedReplay(System.String,System.Nullable{System.TimeSpan})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions.UseInMemoryLive" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions.UseInMemoryReplay(System.Nullable{System.TimeSpan})" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStreamRegistry" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamRegistry">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamRegistry.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamRegistry.DeleteAsync(System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamRegistry.GetAsync(System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamRegistry.GetOrCreateAsync(System.String,System.Threading.CancellationToken)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Streaming.AgentEventStreamServiceCollectionExtensions" Id="T:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamServiceCollectionExtensions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamServiceCollectionExtensions.AddAgentEventStreams(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamServiceCollectionExtensions.AddAgentEventStreams(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamServiceCollectionExtensions.AddAgentEventStreamsDefault(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Action{Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Streaming.AgentEventStreamServiceCollectionExtensions.AddAgentEventStreamsDefault(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{System.IServiceProvider,Azure.AI.AgentServer.Core.Streaming.AgentEventStreamOptions})" />
+    </Type>
+  </Namespace>
+  <Namespace Name="Azure.AI.AgentServer.Core.Tasks">
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.EntryMode" Id="T:Azure.AI.AgentServer.Core.Tasks.EntryMode">
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.EntryMode.Fresh" />
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.EntryMode.Recovered" />
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.EntryMode.Resumed" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.IResilientTaskHandler`2" Id="T:Azure.AI.AgentServer.Core.Tasks.IResilientTaskHandler`2">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.IResilientTaskHandler`2.RunAsync(Azure.AI.AgentServer.Core.Tasks.TaskContext{`0},System.Threading.CancellationToken)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions.EnterResilientTaskScope(System.IServiceProvider,System.String,System.Nullable{System.Boolean})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions.RegisterResilientTaskProtocol(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{System.Boolean})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions.SetResilientTasksEnabled(Azure.AI.AgentServer.Core.AgentHostBuilder,System.Boolean)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions.SetResilientTasksEnabled(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Boolean)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskEnablementExtensions.SetResilientTasksEnabled(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.Boolean)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.#ctor(System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.Equals(Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.Equals(System.Object)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.GetHashCode" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.op_Equality(Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode,Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.op_Implicit(System.String)~Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.op_Inequality(Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode,Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.ToString" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.Conflict" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.ExhaustedRetries" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.HandlerError" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.NotEnabled" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.PreconditionFailed" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode.QueueFull" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskException" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskException">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskException.#ctor(Azure.AI.AgentServer.Core.Tasks.ResilientTaskErrorCode,System.String,System.Exception)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskException.ActualLastInputId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskException.CurrentStatus" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskException.ErrorCode" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskException.Failure" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskHostExtensions" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskHostExtensions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskHostExtensions.AddResilientTasks(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskHostExtensions.AddResilientTasks(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.Action{Azure.AI.AgentServer.Core.Tasks.ResilientTaskSettings})" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskOptions" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskOptions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskOptions.#ctor" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskOptions.Enabled" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientMultiTurnTask``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{Azure.AI.AgentServer.Core.Tasks.TaskContext{``0},System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},System.Boolean,System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientMultiTurnTask``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{Azure.AI.AgentServer.Core.Tasks.TaskContext{``0},System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},System.Func{System.Boolean},System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientMultiTurnTask``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{Azure.AI.AgentServer.Core.Tasks.TaskContext{``0},System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},System.Text.Json.Serialization.Metadata.JsonTypeInfo{``0},System.Boolean,System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientMultiTurnTask``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Boolean,System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientMultiTurnTask``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{System.Boolean},System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientMultiTurnTask``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Text.Json.Serialization.Metadata.JsonTypeInfo{``0},System.Boolean,System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTask``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{Azure.AI.AgentServer.Core.Tasks.TaskContext{``0},System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTask``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Func{Azure.AI.AgentServer.Core.Tasks.TaskContext{``0},System.Threading.CancellationToken,System.Threading.Tasks.Task{``1}},System.Text.Json.Serialization.Metadata.JsonTypeInfo{``0},System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTask``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTask``3(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,System.Text.Json.Serialization.Metadata.JsonTypeInfo{``0},System.Action{Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTaskCredentialDefault(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func{System.IServiceProvider,Azure.Core.TokenCredential})" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTasks(Microsoft.Extensions.DependencyInjection.IServiceCollection,Azure.Core.TokenCredential)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceCollectionExtensions.AddResilientTasks(Microsoft.Extensions.DependencyInjection.IServiceCollection,Azure.Core.TokenCredential,System.Uri)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceProviderExtensions" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceProviderExtensions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskServiceProviderExtensions.GetResilientTask``2(System.IServiceProvider,System.String)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.ResilientTaskSettings" Id="T:Azure.AI.AgentServer.Core.Tasks.ResilientTaskSettings">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskSettings.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.ResilientTaskSettings.BindCore(Microsoft.Extensions.Configuration.IConfigurationSection)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.ResilientTaskSettings.Endpoint" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.RunOptions" Id="T:Azure.AI.AgentServer.Core.Tasks.RunOptions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.RunOptions.#ctor" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.RunOptions.IfLastInputId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.RunOptions.InputId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.RunOptions.TaskId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskContext`1" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskContext`1">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.ExitForRecoveryAsync(System.Threading.CancellationToken)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.Cancellation" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.CancelRequested" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.EntryMode" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.Input" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.InputId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.IsSteeredTurn" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.PendingInputCount" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.RecoveryCount" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.RetryAttempt" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.Shutdown" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.Stream" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.TaskId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskContext`1.TimeoutExceeded" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.DeleteAsync(System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.GetActiveRunAsync(System.String,System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.GetActiveRunAsync(System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.GetStatusAsync(System.String,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.RunAsync(`0,Azure.AI.AgentServer.Core.Tasks.RunOptions,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.StartAsync(`0,Azure.AI.AgentServer.Core.Tasks.RunOptions,System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.TryStartExistingAsync(`0,Azure.AI.AgentServer.Core.Tasks.RunOptions,System.Threading.CancellationToken)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskDefinition`2.Name" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.#ctor(Azure.AI.AgentServer.Core.Tasks.TaskFailureKind,System.String,System.String,System.Nullable{System.Int32},System.String,System.String,System.String)" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.Attempts" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.ErrorType" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.Kind" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.LastError" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.LastErrorType" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.Message" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskFailureDetail.Traceback" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskFailureKind" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskFailureKind">
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.TaskFailureKind.ExhaustedRetries" />
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.TaskFailureKind.HandlerError" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions.#ctor" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions.IsEnabled" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions.Retry" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions.Timeout" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRegistrationOptions.Title" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskRetryPolicy" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskRetryPolicy">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskRetryPolicy.#ctor" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRetryPolicy.Delay" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRetryPolicy.MaxAttempts" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRetryPolicy.RetryOn" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskRun`1" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskRun`1">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.RequestCancellationAsync" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.Completion" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.InputId" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.IsQueued" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.Stream" />
+      <Member Id="P:Azure.AI.AgentServer.Core.Tasks.TaskRun`1.TaskId" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskRunStatus" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskRunStatus">
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.TaskRunStatus.Completed" />
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.TaskRunStatus.InProgress" />
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.TaskRunStatus.Pending" />
+      <Member Id="F:Azure.AI.AgentServer.Core.Tasks.TaskRunStatus.Suspended" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskStream" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskStream">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskStream.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskStream.GetLastEventIdAsync(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskStream.Subscribe(System.String,System.Threading.CancellationToken)" />
+    </Type>
+    <Type Name="Azure.AI.AgentServer.Core.Tasks.TaskStreamWriter" Id="T:Azure.AI.AgentServer.Core.Tasks.TaskStreamWriter">
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskStreamWriter.#ctor" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskStreamWriter.EmitAsync(System.Net.ServerSentEvents.SseItem{System.String},System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.AI.AgentServer.Core.Tasks.TaskStreamWriter.GetLastEventIdAsync(System.Threading.CancellationToken)" />
     </Type>
   </Namespace>
   <Namespace Name="Azure.AI.Common.Internal">
