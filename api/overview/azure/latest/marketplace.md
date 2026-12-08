@@ -1,7 +1,7 @@
 ---
 title: Azure Marketplace SDK for .NET
 description: Reference for Azure Marketplace SDK for .NET
-ms.date: 12/04/2026
+ms.date: 12/07/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: marketplace

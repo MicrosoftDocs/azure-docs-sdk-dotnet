@@ -1,6 +1,7 @@
 | Reference | Package | Source |
 |---|---|---|
 |[AI Agents Persistent](ai.agents.persistent-readme.md)|[Azure.AI.Agents.Persistent](https://www.nuget.org/packages/Azure.AI.Agents.Persistent)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Agents.Persistent)|
+|[AI Agent Server - Core](ai.agentserver.core-readme.md)|[Azure.AI.AgentServer.Core](https://www.nuget.org/packages/Azure.AI.AgentServer.Core)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Core)|
 |[Content Safety](ai.contentsafety-readme.md)|[Azure.AI.ContentSafety](https://www.nuget.org/packages/Azure.AI.ContentSafety)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/contentsafety/Azure.AI.ContentSafety)|
 |[Document Intelligence](ai.documentintelligence-readme.md)|[Azure.AI.DocumentIntelligence](https://www.nuget.org/packages/Azure.AI.DocumentIntelligence)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/documentintelligence/Azure.AI.DocumentIntelligence)|
 |[AI Extensions - OpenAI](ai.extensions.openai-readme.md)|[Azure.AI.Extensions.OpenAI](https://www.nuget.org/packages/Azure.AI.Extensions.OpenAI)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Extensions.OpenAI)|
