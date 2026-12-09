@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
     <AssemblyVersion>0.13.0.0</AssemblyVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>Azure.Core.ClientOptions</BaseTypeName>
@@ -29,6 +30,11 @@
             Retry behavior is configured via the inherited <see cref="P:Azure.Core.ClientOptions.Retry" /> property.
             Custom HTTP transport can be set via <see cref="P:Azure.Core.ClientOptions.Transport" />.
             </para>
+      <para>
+            NOTE(daviburg): The standard retry policy retries only GET, HEAD, OPTIONS, and TRACE requests
+            by default. A caller-supplied <see cref="P:Azure.Core.ClientOptions.RetryPolicy" /> remains authoritative and
+            is responsible for its own HTTP-method safety.
+            </para>
     </remarks>
   </Docs>
   <Members>
@@ -41,7 +47,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="version" Type="Azure.Connectors.Sdk.ConnectorClientOptions+ServiceVersion" />
@@ -66,7 +72,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Uri</ReturnType>
@@ -79,6 +85,33 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="RetryUnsafeHttpMethods">
+      <MemberSignature Language="C#" Value="public bool RetryUnsafeHttpMethods { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance bool RetryUnsafeHttpMethods" />
+      <MemberSignature Language="DocId" Value="P:Azure.Connectors.Sdk.ConnectorClientOptions.RetryUnsafeHttpMethods" />
+      <MemberSignature Language="VB.NET" Value="Public Property RetryUnsafeHttpMethods As Boolean" />
+      <MemberSignature Language="F#" Value="member this.RetryUnsafeHttpMethods : bool with get, set" Usage="Azure.Connectors.Sdk.ConnectorClientOptions.RetryUnsafeHttpMethods" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets or sets a value indicating whether the standard retry policy may retry HTTP methods
+            other than GET, HEAD, OPTIONS, and TRACE. The default is <see langword="false" />.
+            </summary>
+        <value>To be added.</value>
+        <remarks>
+            NOTE(daviburg): Enabling this option can repeat connector side effects after ambiguous
+            failures. Operation-specific retry blocks still apply. This option does not govern a
+            caller-supplied <see cref="P:Azure.Core.ClientOptions.RetryPolicy" />.
+            </remarks>
+      </Docs>
+    </Member>
     <Member MemberName="Version">
       <MemberSignature Language="C#" Value="public Azure.Connectors.Sdk.ConnectorClientOptions.ServiceVersion Version { get; }" />
       <MemberSignature Language="ILAsm" Value=".property instance valuetype Azure.Connectors.Sdk.ConnectorClientOptions/ServiceVersion Version" />
@@ -88,7 +121,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Connectors.Sdk.ConnectorClientOptions+ServiceVersion</ReturnType>

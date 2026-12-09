@@ -31,7 +31,7 @@
   <Docs>
     <summary>
             The base export parameter
-            Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="T:Azure.ResourceManager.Terraform.Models.ExportQueryTerraform" />, <see cref="T:Azure.ResourceManager.Terraform.Models.ExportResourceTerraform" />, and <see cref="T:Azure.ResourceManager.Terraform.Models.ExportResourceGroupTerraform" />.
+            Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="T:Azure.ResourceManager.Terraform.Models.ExportQueryTerraform" />, <see cref="T:Azure.ResourceManager.Terraform.Models.ExportResourceGroupTerraform" />, and <see cref="T:Azure.ResourceManager.Terraform.Models.ExportResourceTerraform" />.
             </summary>
     <remarks>To be added.</remarks>
   </Docs>
@@ -72,6 +72,26 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="ExtensionsToInclude">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IList&lt;Azure.ResourceManager.Terraform.Models.AzureExtensionResourceType&gt; ExtensionsToInclude { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IList`1&lt;valuetype Azure.ResourceManager.Terraform.Models.AzureExtensionResourceType&gt; ExtensionsToInclude" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.Terraform.Models.CommonExportProperties.ExtensionsToInclude" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property ExtensionsToInclude As IList(Of AzureExtensionResourceType)" />
+      <MemberSignature Language="F#" Value="member this.ExtensionsToInclude : System.Collections.Generic.IList&lt;Azure.ResourceManager.Terraform.Models.AzureExtensionResourceType&gt;" Usage="Azure.ResourceManager.Terraform.Models.CommonExportProperties.ExtensionsToInclude" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Terraform</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IList&lt;Azure.ResourceManager.Terraform.Models.AzureExtensionResourceType&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Include extension resource types directly associated to the resources exported. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="IncludeManagedResource">
       <MemberSignature Language="C#" Value="public bool? IncludeManagedResource { get; set; }" />
       <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;bool&gt; IncludeManagedResource" />
@@ -107,7 +127,7 @@
         <ReturnType>System.Nullable&lt;System.Boolean&gt;</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> Whether to include RBAC role assignments assigned to the resources exported. Only resource-scoped role assignments are supported. Defaults to `false`. </summary>
+        <summary> Whether to include role assignments assigned to the resources exported. Defaults to `false`. This is deprecated in favor of `includeExtensions` (with `role-assignments` specified). </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>

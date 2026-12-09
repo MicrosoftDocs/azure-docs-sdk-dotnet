@@ -1,0 +1,630 @@
+<Type Name="ZkpRollupProperties" FullName="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties">
+  <TypeSignature Language="C#" Value="public class ZkpRollupProperties : System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit ZkpRollupProperties extends System.Object implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;" />
+  <TypeSignature Language="DocId" Value="T:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" />
+  <TypeSignature Language="VB.NET" Value="Public Class ZkpRollupProperties&#xA;Implements IJsonModel(Of ZkpRollupProperties), IPersistableModel(Of ZkpRollupProperties)" />
+  <TypeSignature Language="F#" Value="type ZkpRollupProperties = class&#xA;    interface IJsonModel&lt;ZkpRollupProperties&gt;&#xA;    interface IPersistableModel&lt;ZkpRollupProperties&gt;" />
+  <AssemblyInfo>
+    <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>System.Object</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <summary> Details of the DigitalAssets ZkpRollup. </summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public ZkpRollupProperties (System.Collections.Generic.IEnumerable&lt;string&gt; tokenOwnerAccounts, Azure.Core.ResourceIdentifier keyVaultId, Azure.Core.ResourceIdentifier keyVaultUserAssignedIdentityResourceId, string bootNodeId, string bootNodeIP, int bootNodeP2pPort, int bootNodeRpcPort, Uri serviceBusEndpoint, string serviceBusQueueName);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(class System.Collections.Generic.IEnumerable`1&lt;string&gt; tokenOwnerAccounts, class Azure.Core.ResourceIdentifier keyVaultId, class Azure.Core.ResourceIdentifier keyVaultUserAssignedIdentityResourceId, string bootNodeId, string bootNodeIP, int32 bootNodeP2pPort, int32 bootNodeRpcPort, class System.Uri serviceBusEndpoint, string serviceBusQueueName) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.#ctor(System.Collections.Generic.IEnumerable{System.String},Azure.Core.ResourceIdentifier,Azure.Core.ResourceIdentifier,System.String,System.String,System.Int32,System.Int32,System.Uri,System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (tokenOwnerAccounts As IEnumerable(Of String), keyVaultId As ResourceIdentifier, keyVaultUserAssignedIdentityResourceId As ResourceIdentifier, bootNodeId As String, bootNodeIP As String, bootNodeP2pPort As Integer, bootNodeRpcPort As Integer, serviceBusEndpoint As Uri, serviceBusQueueName As String)" />
+      <MemberSignature Language="F#" Value="new Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties : seq&lt;string&gt; * Azure.Core.ResourceIdentifier * Azure.Core.ResourceIdentifier * string * string * int * int * Uri * string -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" Usage="new Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties (tokenOwnerAccounts, keyVaultId, keyVaultUserAssignedIdentityResourceId, bootNodeId, bootNodeIP, bootNodeP2pPort, bootNodeRpcPort, serviceBusEndpoint, serviceBusQueueName)" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="tokenOwnerAccounts" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
+        <Parameter Name="keyVaultId" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="keyVaultUserAssignedIdentityResourceId" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="bootNodeId" Type="System.String" />
+        <Parameter Name="bootNodeIP" Type="System.String" />
+        <Parameter Name="bootNodeP2pPort" Type="System.Int32" />
+        <Parameter Name="bootNodeRpcPort" Type="System.Int32" />
+        <Parameter Name="serviceBusEndpoint" Type="System.Uri" />
+        <Parameter Name="serviceBusQueueName" Type="System.String" />
+      </Parameters>
+      <Docs>
+        <param name="tokenOwnerAccounts"> Rollup-level owner accounts used for contract discovery. Updates affect future discovery after configuration is applied; existing checkpoints and discovered contracts are preserved. </param>
+        <param name="keyVaultId"> The fully qualified resource ID of the customer Key Vault used to resolve Besu node private keys. Required on PUT and immutable after creation. </param>
+        <param name="keyVaultUserAssignedIdentityResourceId"> User-assigned managed identity resource ID used for customer Key Vault reads. Immutable after creation; this identity must remain attached to the rollup. </param>
+        <param name="bootNodeId"> Enode id (public key) of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition and must remain on the same ledger. </param>
+        <param name="bootNodeIP"> Private IPv4 address of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition. </param>
+        <param name="bootNodeP2pPort"> P2P (devp2p) port of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition. </param>
+        <param name="bootNodeRpcPort"> JSON-RPC (HTTP) port of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition. </param>
+        <param name="serviceBusEndpoint"> URL of the customer-provided Service Bus namespace to which proofs are published. Required on PUT. Set only on initial creation; cannot be changed by PUT or PATCH. </param>
+        <param name="serviceBusQueueName"> Name of the customer-provided Service Bus queue to which proofs are published. Required on PUT. Set only on initial creation; cannot be changed by PUT or PATCH. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" />. </summary>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="tokenOwnerAccounts" />, <paramref name="keyVaultId" />, <paramref name="keyVaultUserAssignedIdentityResourceId" />, <paramref name="bootNodeId" />, <paramref name="bootNodeIP" />, <paramref name="serviceBusEndpoint" /> or <paramref name="serviceBusQueueName" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="BlocksPerProof">
+      <MemberSignature Language="C#" Value="public int? BlocksPerProof { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;int32&gt; BlocksPerProof" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BlocksPerProof" />
+      <MemberSignature Language="VB.NET" Value="Public Property BlocksPerProof As Nullable(Of Integer)" />
+      <MemberSignature Language="F#" Value="member this.BlocksPerProof : Nullable&lt;int&gt; with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BlocksPerProof" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Number of L2 blocks batched into a single proof. Must be a power of 2 (runtime-enforced). Immutable after create; changing it requires deleting and recreating the rollup. Default is 2 when omitted on create. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="BootNodeId">
+      <MemberSignature Language="C#" Value="public string BootNodeId { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string BootNodeId" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeId" />
+      <MemberSignature Language="VB.NET" Value="Public Property BootNodeId As String" />
+      <MemberSignature Language="F#" Value="member this.BootNodeId : string with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeId" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Enode id (public key) of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition and must remain on the same ledger. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="BootNodeIP">
+      <MemberSignature Language="C#" Value="public string BootNodeIP { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string BootNodeIP" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeIP" />
+      <MemberSignature Language="VB.NET" Value="Public Property BootNodeIP As String" />
+      <MemberSignature Language="F#" Value="member this.BootNodeIP : string with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeIP" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Private IPv4 address of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="BootNodeP2pPort">
+      <MemberSignature Language="C#" Value="public int BootNodeP2pPort { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance int32 BootNodeP2pPort" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeP2pPort" />
+      <MemberSignature Language="VB.NET" Value="Public Property BootNodeP2pPort As Integer" />
+      <MemberSignature Language="F#" Value="member this.BootNodeP2pPort : int with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeP2pPort" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Int32</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> P2P (devp2p) port of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="BootNodeRpcPort">
+      <MemberSignature Language="C#" Value="public int BootNodeRpcPort { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance int32 BootNodeRpcPort" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeRpcPort" />
+      <MemberSignature Language="VB.NET" Value="Public Property BootNodeRpcPort As Integer" />
+      <MemberSignature Language="F#" Value="member this.BootNodeRpcPort : int with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.BootNodeRpcPort" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Int32</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> JSON-RPC (HTTP) port of the customer's L2 Besu boot node. Required on PUT. Updates reconcile the existing partition. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="CustomerOnPremAddressPrefixes">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IList&lt;string&gt; CustomerOnPremAddressPrefixes { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IList`1&lt;string&gt; CustomerOnPremAddressPrefixes" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.CustomerOnPremAddressPrefixes" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property CustomerOnPremAddressPrefixes As IList(Of String)" />
+      <MemberSignature Language="F#" Value="member this.CustomerOnPremAddressPrefixes : System.Collections.Generic.IList&lt;string&gt;" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.CustomerOnPremAddressPrefixes" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IList&lt;System.String&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Customer on-premises address prefixes reachable across the VPN tunnel (the Local Network Gateway address space). Must not overlap the RP-reserved 10.128.0.0/10 block. Set on create and immutable afterward. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="CustomerVpnPublicIP">
+      <MemberSignature Language="C#" Value="public string CustomerVpnPublicIP { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string CustomerVpnPublicIP" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.CustomerVpnPublicIP" />
+      <MemberSignature Language="VB.NET" Value="Public Property CustomerVpnPublicIP As String" />
+      <MemberSignature Language="F#" Value="member this.CustomerVpnPublicIP : string with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.CustomerVpnPublicIP" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Public IPv4 address of the customer's VPN device. Set on create and immutable afterward. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelCreateCore">
+      <MemberSignature Language="C#" Value="protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties JsonModelCreateCore (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties JsonModelCreateCore(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function JsonModelCreateCore (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As ZkpRollupProperties" />
+      <MemberSignature Language="F#" Value="abstract member JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&#xA;override this.JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" Usage="zkpRollupProperties.JsonModelCreateCore (reader, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelWriteCore">
+      <MemberSignature Language="C#" Value="protected virtual void JsonModelWriteCore (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance void JsonModelWriteCore(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Sub JsonModelWriteCore (writer As Utf8JsonWriter, options As ModelReaderWriterOptions)" />
+      <MemberSignature Language="F#" Value="abstract member JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="zkpRollupProperties.JsonModelWriteCore (writer, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="KeyVaultId">
+      <MemberSignature Language="C#" Value="public Azure.Core.ResourceIdentifier KeyVaultId { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.Core.ResourceIdentifier KeyVaultId" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.KeyVaultId" />
+      <MemberSignature Language="VB.NET" Value="Public Property KeyVaultId As ResourceIdentifier" />
+      <MemberSignature Language="F#" Value="member this.KeyVaultId : Azure.Core.ResourceIdentifier with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.KeyVaultId" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Core.ResourceIdentifier</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The fully qualified resource ID of the customer Key Vault used to resolve Besu node private keys. Required on PUT and immutable after creation. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="KeyVaultUserAssignedIdentityResourceId">
+      <MemberSignature Language="C#" Value="public Azure.Core.ResourceIdentifier KeyVaultUserAssignedIdentityResourceId { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.Core.ResourceIdentifier KeyVaultUserAssignedIdentityResourceId" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.KeyVaultUserAssignedIdentityResourceId" />
+      <MemberSignature Language="VB.NET" Value="Public Property KeyVaultUserAssignedIdentityResourceId As ResourceIdentifier" />
+      <MemberSignature Language="F#" Value="member this.KeyVaultUserAssignedIdentityResourceId : Azure.Core.ResourceIdentifier with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.KeyVaultUserAssignedIdentityResourceId" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Core.ResourceIdentifier</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> User-assigned managed identity resource ID used for customer Key Vault reads. Immutable after creation; this identity must remain attached to the rollup. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="OperationalStatus">
+      <MemberSignature Language="C#" Value="public Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus OperationalStatus { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus OperationalStatus" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.OperationalStatus" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property OperationalStatus As DigitalAssetsOperationalStatus" />
+      <MemberSignature Language="F#" Value="member this.OperationalStatus : Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.OperationalStatus" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsOperationalStatus</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Operational status of the rollup. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelCreateCore">
+      <MemberSignature Language="C#" Value="protected virtual Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties PersistableModelCreateCore (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties PersistableModelCreateCore(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function PersistableModelCreateCore (data As BinaryData, options As ModelReaderWriterOptions) As ZkpRollupProperties" />
+      <MemberSignature Language="F#" Value="abstract member PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&#xA;override this.PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" Usage="zkpRollupProperties.PersistableModelCreateCore (data, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelWriteCore">
+      <MemberSignature Language="C#" Value="protected virtual BinaryData PersistableModelWriteCore (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class System.BinaryData PersistableModelWriteCore(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function PersistableModelWriteCore (options As ModelReaderWriterOptions) As BinaryData" />
+      <MemberSignature Language="F#" Value="abstract member PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="zkpRollupProperties.PersistableModelWriteCore options" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ProvisioningState">
+      <MemberSignature Language="C#" Value="public Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState? ProvisioningState { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState&gt; ProvisioningState" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ProvisioningState" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property ProvisioningState As Nullable(Of DigitalAssetsProvisioningState)" />
+      <MemberSignature Language="F#" Value="member this.ProvisioningState : Nullable&lt;Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState&gt;" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ProvisioningState" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Nullable&lt;Azure.ResourceManager.DigitalAssets.Models.DigitalAssetsProvisioningState&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The status of the last operation. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ServiceBusEndpoint">
+      <MemberSignature Language="C#" Value="public Uri ServiceBusEndpoint { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Uri ServiceBusEndpoint" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceBusEndpoint" />
+      <MemberSignature Language="VB.NET" Value="Public Property ServiceBusEndpoint As Uri" />
+      <MemberSignature Language="F#" Value="member this.ServiceBusEndpoint : Uri with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceBusEndpoint" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Uri</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> URL of the customer-provided Service Bus namespace to which proofs are published. Required on PUT. Set only on initial creation; cannot be changed by PUT or PATCH. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ServiceBusQueueName">
+      <MemberSignature Language="C#" Value="public string ServiceBusQueueName { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string ServiceBusQueueName" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceBusQueueName" />
+      <MemberSignature Language="VB.NET" Value="Public Property ServiceBusQueueName As String" />
+      <MemberSignature Language="F#" Value="member this.ServiceBusQueueName : string with get, set" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceBusQueueName" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Name of the customer-provided Service Bus queue to which proofs are published. Required on PUT. Set only on initial creation; cannot be changed by PUT or PATCH. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ServiceVpnAddressSpace">
+      <MemberSignature Language="C#" Value="public string ServiceVpnAddressSpace { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string ServiceVpnAddressSpace" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceVpnAddressSpace" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property ServiceVpnAddressSpace As String" />
+      <MemberSignature Language="F#" Value="member this.ServiceVpnAddressSpace : string" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceVpnAddressSpace" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Read-only address space (a /21 CIDR, e.g. 10.160.0.0/21) assigned to this service's end of the VPN tunnel. Populated once the service's VPN tunnel is provisioned. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ServiceVpnPublicIP">
+      <MemberSignature Language="C#" Value="public string ServiceVpnPublicIP { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string ServiceVpnPublicIP" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceVpnPublicIP" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property ServiceVpnPublicIP As String" />
+      <MemberSignature Language="F#" Value="member this.ServiceVpnPublicIP : string" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.ServiceVpnPublicIP" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Read-only public IP address of this service's VPN Gateway. This is the far-end address the customer configures on their Local Network Gateway and Site-to-Site VPN connection. Populated once the service's VPN tunnel is provisioned. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties IJsonModel&lt;ZkpRollupProperties&gt;.Create (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#DigitalAssets#Models#ZkpRollupProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As ZkpRollupProperties Implements IJsonModel(Of ZkpRollupProperties).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" Usage="zkpRollupProperties.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create (reader, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write">
+      <MemberSignature Language="C#" Value="void IJsonModel&lt;ZkpRollupProperties&gt;.Write (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance void System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#DigitalAssets#Models#ZkpRollupProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Sub Write (writer As Utf8JsonWriter, options As ModelReaderWriterOptions) Implements IJsonModel(Of ZkpRollupProperties).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="zkpRollupProperties.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write (writer, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties IPersistableModel&lt;ZkpRollupProperties&gt;.Create (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#DigitalAssets#Models#ZkpRollupProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (data As BinaryData, options As ModelReaderWriterOptions) As ZkpRollupProperties Implements IPersistableModel(Of ZkpRollupProperties).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties" Usage="zkpRollupProperties.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Create (data, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.GetFormatFromOptions">
+      <MemberSignature Language="C#" Value="string IPersistableModel&lt;ZkpRollupProperties&gt;.GetFormatFromOptions (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance string System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.GetFormatFromOptions(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#DigitalAssets#Models#ZkpRollupProperties&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function GetFormatFromOptions (options As ModelReaderWriterOptions) As String Implements IPersistableModel(Of ZkpRollupProperties).GetFormatFromOptions" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string" Usage="zkpRollupProperties.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.GetFormatFromOptions options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write">
+      <MemberSignature Language="C#" Value="BinaryData IPersistableModel&lt;ZkpRollupProperties&gt;.Write (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class System.BinaryData System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#DigitalAssets#Models#ZkpRollupProperties&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Write (options As ModelReaderWriterOptions) As BinaryData Implements IPersistableModel(Of ZkpRollupProperties).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="zkpRollupProperties.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties&gt;.Write options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="TokenOwnerAccounts">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IList&lt;string&gt; TokenOwnerAccounts { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IList`1&lt;string&gt; TokenOwnerAccounts" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.TokenOwnerAccounts" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property TokenOwnerAccounts As IList(Of String)" />
+      <MemberSignature Language="F#" Value="member this.TokenOwnerAccounts : System.Collections.Generic.IList&lt;string&gt;" Usage="Azure.ResourceManager.DigitalAssets.Models.ZkpRollupProperties.TokenOwnerAccounts" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.DigitalAssets</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IList&lt;System.String&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Rollup-level owner accounts used for contract discovery. Updates affect future discovery after configuration is applied; existing checkpoints and discovered contracts are preserved. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

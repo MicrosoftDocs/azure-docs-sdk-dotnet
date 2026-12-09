@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
     <AssemblyVersion>0.13.0.0</AssemblyVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -29,7 +30,10 @@
             JSON serialization, URL resolution with SSRF protection, and configurable retry/diagnostics
             through <see cref="T:Azure.Connectors.Sdk.ConnectorClientOptions" />.
             </summary>
-    <remarks>To be added.</remarks>
+    <remarks>
+            NOTE(daviburg): The SDK-provided standard retry behavior retries only GET, HEAD, OPTIONS, and
+            TRACE requests by default. Other methods require an explicit unsafe-method retry opt-in.
+            </remarks>
   </Docs>
   <Members>
     <Member MemberName=".ctor">
@@ -40,7 +44,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters />
       <Docs>
@@ -60,7 +64,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="connectionRuntimeUrl" Type="System.String" />
@@ -83,7 +87,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="connectionRuntimeUrl" Type="System.Uri" />
@@ -106,7 +110,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="connectionRuntimeUrl" Type="System.Uri" />
@@ -131,7 +135,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="connectionRuntimeUrl" Type="System.Uri" />
@@ -165,7 +169,7 @@
       <MemberType>Field</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String[]</ReturnType>
@@ -186,7 +190,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task</ReturnType>
@@ -217,6 +221,40 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="CallConnectorAsync">
+      <MemberSignature Language="C#" Value="protected virtual System.Threading.Tasks.Task CallConnectorAsync (System.Net.Http.HttpMethod method, string path, byte[] body, string contentType, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class System.Threading.Tasks.Task CallConnectorAsync(class System.Net.Http.HttpMethod method, string path, unsigned int8[] body, string contentType, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Connectors.Sdk.ConnectorClientBase.CallConnectorAsync(System.Net.Http.HttpMethod,System.String,System.Byte[],System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function CallConnectorAsync (method As HttpMethod, path As String, body As Byte(), contentType As String, Optional cancellationToken As CancellationToken = Nothing) As Task" />
+      <MemberSignature Language="F#" Value="abstract member CallConnectorAsync : System.Net.Http.HttpMethod * string * byte[] * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&#xA;override this.CallConnectorAsync : System.Net.Http.HttpMethod * string * byte[] * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task" Usage="connectorClientBase.CallConnectorAsync (method, path, body, contentType, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Threading.Tasks.Task</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="method" Type="System.Net.Http.HttpMethod" />
+        <Parameter Name="path" Type="System.String" />
+        <Parameter Name="body" Type="System.Byte[]" />
+        <Parameter Name="contentType" Type="System.String" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="method">The HTTP method.</param>
+        <param name="path">The relative path or absolute URL.</param>
+        <param name="body">The raw request body bytes.</param>
+        <param name="contentType">The request content type.</param>
+        <param name="cancellationToken">Cancellation token.</param>
+        <summary>
+            Sends a connector API request with an unencoded binary body and no response body.
+            </summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="CallConnectorAsync&lt;TResponse&gt;">
       <MemberSignature Language="C#" Value="protected virtual System.Threading.Tasks.Task&lt;TResponse&gt; CallConnectorAsync&lt;TResponse&gt; (System.Net.Http.HttpMethod method, string path, object? body = default, System.Threading.CancellationToken cancellationToken = default);" />
       <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class System.Threading.Tasks.Task`1&lt;!!TResponse&gt; CallConnectorAsync&lt;TResponse&gt;(class System.Net.Http.HttpMethod method, string path, object body, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
@@ -226,7 +264,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task&lt;TResponse&gt;</ReturnType>
@@ -268,6 +306,52 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="CallConnectorAsync&lt;TResponse&gt;">
+      <MemberSignature Language="C#" Value="protected virtual System.Threading.Tasks.Task&lt;TResponse&gt; CallConnectorAsync&lt;TResponse&gt; (System.Net.Http.HttpMethod method, string path, byte[] body, string contentType, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class System.Threading.Tasks.Task`1&lt;!!TResponse&gt; CallConnectorAsync&lt;TResponse&gt;(class System.Net.Http.HttpMethod method, string path, unsigned int8[] body, string contentType, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Connectors.Sdk.ConnectorClientBase.CallConnectorAsync``1(System.Net.Http.HttpMethod,System.String,System.Byte[],System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function CallConnectorAsync(Of TResponse) (method As HttpMethod, path As String, body As Byte(), contentType As String, Optional cancellationToken As CancellationToken = Nothing) As Task(Of TResponse)" />
+      <MemberSignature Language="F#" Value="abstract member CallConnectorAsync : System.Net.Http.HttpMethod * string * byte[] * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;'Response&gt;&#xA;override this.CallConnectorAsync : System.Net.Http.HttpMethod * string * byte[] * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;'Response&gt;" Usage="connectorClientBase.CallConnectorAsync (method, path, body, contentType, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Threading.Tasks.Task&lt;TResponse&gt;</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="TResponse">
+          <Attributes>
+            <Attribute>
+              <AttributeName Language="C#">[System.Runtime.CompilerServices.Nullable(2)]</AttributeName>
+              <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.Nullable(2)&gt;]</AttributeName>
+            </Attribute>
+          </Attributes>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters>
+        <Parameter Name="method" Type="System.Net.Http.HttpMethod" />
+        <Parameter Name="path" Type="System.String" />
+        <Parameter Name="body" Type="System.Byte[]" />
+        <Parameter Name="contentType" Type="System.String" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <typeparam name="TResponse">The response type.</typeparam>
+        <param name="method">The HTTP method.</param>
+        <param name="path">The relative path or absolute URL.</param>
+        <param name="body">The raw request body bytes.</param>
+        <param name="contentType">The request content type.</param>
+        <param name="cancellationToken">Cancellation token.</param>
+        <summary>
+            Sends a connector API request with an unencoded binary body and returns raw response bytes
+            or deserializes a JSON response, depending on <typeparamref name="TResponse" />.
+            </summary>
+        <returns>The raw response bytes or deserialized JSON response.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="ConnectorName">
       <MemberSignature Language="C#" Value="public abstract string ConnectorName { get; }" />
       <MemberSignature Language="ILAsm" Value=".property instance string ConnectorName" />
@@ -277,7 +361,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -301,7 +385,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -322,7 +406,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -347,7 +431,7 @@
       <MemberType>Field</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Text.Json.JsonSerializerOptions</ReturnType>
@@ -368,7 +452,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.Core.Pipeline.HttpPipeline</ReturnType>
@@ -390,7 +474,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Connectors.Sdk</AssemblyName>
-        <AssemblyVersion>0.13.0.0</AssemblyVersion>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
