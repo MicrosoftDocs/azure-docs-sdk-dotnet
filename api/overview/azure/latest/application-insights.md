@@ -4,7 +4,7 @@ description: Reference for Azure Application Insights SDK for .NET
 ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: dotnet
-ms.service: azure-monitor
+ms.service: applicationinsights
 ms.subservice: application-insights
 ---
 # Azure Application Insights SDK for .NET - latest
