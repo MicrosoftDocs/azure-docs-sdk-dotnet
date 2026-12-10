@@ -1,0 +1,417 @@
+<Type Name="AwsElasticContainerRegistryCacheAuthentication" FullName="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication">
+  <TypeSignature Language="C#" Value="public class AwsElasticContainerRegistryCacheAuthentication : Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication, System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit AwsElasticContainerRegistryCacheAuthentication extends Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;" />
+  <TypeSignature Language="DocId" Value="T:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication" />
+  <TypeSignature Language="VB.NET" Value="Public Class AwsElasticContainerRegistryCacheAuthentication&#xA;Inherits ContainerRegistryCacheAuthentication&#xA;Implements IJsonModel(Of AwsElasticContainerRegistryCacheAuthentication), IPersistableModel(Of AwsElasticContainerRegistryCacheAuthentication)" />
+  <TypeSignature Language="F#" Value="type AwsElasticContainerRegistryCacheAuthentication = class&#xA;    inherit ContainerRegistryCacheAuthentication&#xA;    interface IJsonModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;&#xA;    interface IPersistableModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;" />
+  <AssemblyInfo>
+    <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <summary> Amazon Elastic Container Registry (ECR) authentication configuration. </summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public AwsElasticContainerRegistryCacheAuthentication (string accountNumber, string region, string roleName);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(string accountNumber, string region, string roleName) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.#ctor(System.String,System.String,System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (accountNumber As String, region As String, roleName As String)" />
+      <MemberSignature Language="F#" Value="new Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication : string * string * string -&gt; Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication" Usage="new Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication (accountNumber, region, roleName)" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="accountNumber" Type="System.String" />
+        <Parameter Name="region" Type="System.String" />
+        <Parameter Name="roleName" Type="System.String" />
+      </Parameters>
+      <Docs>
+        <param name="accountNumber">
+            The AWS account that owns the IAM role used for authentication.
+            The IAM role is assumed via AWS Security Token Service (STS) when exchanging a
+            federated Entra access token for an ECR access token. The full IAM role ARN is
+            derived from `accountNumber`, `rolePath`, and `roleName` as
+            `arn:aws:iam::{accountNumber}:role{rolePath}{roleName}` (the initial path defaults to `/`).
+            </param>
+        <param name="region">
+            The AWS region of the upstream Elastic Container Registry (e.g. `us-west-2`).
+            Only commercial AWS regions are supported; the GovCloud (`us-gov-*`), China
+            (`cn-*`), and Secret/Top Secret ISO (`us-iso*`) partitions are rejected. The
+            pattern stays forward-compatible for new commercial regions without requiring a
+            contract change.
+            </param>
+        <param name="roleName">
+            The name of the AWS IAM role assumed for authentication.
+            This is the role name only, not the full ARN; the IAM path is supplied separately
+            via `rolePath`, so '/' is not permitted here.
+            </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication" />. </summary>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="accountNumber" />, <paramref name="region" /> or <paramref name="roleName" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="AccountNumber">
+      <MemberSignature Language="C#" Value="public string AccountNumber { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string AccountNumber" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.AccountNumber" />
+      <MemberSignature Language="VB.NET" Value="Public Property AccountNumber As String" />
+      <MemberSignature Language="F#" Value="member this.AccountNumber : string with get, set" Usage="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.AccountNumber" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            The AWS account that owns the IAM role used for authentication.
+            The IAM role is assumed via AWS Security Token Service (STS) when exchanging a
+            federated Entra access token for an ECR access token. The full IAM role ARN is
+            derived from `accountNumber`, `rolePath`, and `roleName` as
+            `arn:aws:iam::{accountNumber}:role{rolePath}{roleName}` (the initial path defaults to `/`).
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelCreateCore">
+      <MemberSignature Language="C#" Value="protected override Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication JsonModelCreateCore (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication JsonModelCreateCore(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function JsonModelCreateCore (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As ContainerRegistryCacheAuthentication" />
+      <MemberSignature Language="F#" Value="override this.JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication" Usage="awsElasticContainerRegistryCacheAuthentication.JsonModelCreateCore (reader, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelWriteCore">
+      <MemberSignature Language="C#" Value="protected override void JsonModelWriteCore (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance void JsonModelWriteCore(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Sub JsonModelWriteCore (writer As Utf8JsonWriter, options As ModelReaderWriterOptions)" />
+      <MemberSignature Language="F#" Value="override this.JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="awsElasticContainerRegistryCacheAuthentication.JsonModelWriteCore (writer, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelCreateCore">
+      <MemberSignature Language="C#" Value="protected override Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication PersistableModelCreateCore (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication PersistableModelCreateCore(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function PersistableModelCreateCore (data As BinaryData, options As ModelReaderWriterOptions) As ContainerRegistryCacheAuthentication" />
+      <MemberSignature Language="F#" Value="override this.PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication" Usage="awsElasticContainerRegistryCacheAuthentication.PersistableModelCreateCore (data, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthentication</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelWriteCore">
+      <MemberSignature Language="C#" Value="protected override BinaryData PersistableModelWriteCore (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class System.BinaryData PersistableModelWriteCore(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function PersistableModelWriteCore (options As ModelReaderWriterOptions) As BinaryData" />
+      <MemberSignature Language="F#" Value="override this.PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="awsElasticContainerRegistryCacheAuthentication.PersistableModelWriteCore options" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Region">
+      <MemberSignature Language="C#" Value="public string Region { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string Region" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.Region" />
+      <MemberSignature Language="VB.NET" Value="Public Property Region As String" />
+      <MemberSignature Language="F#" Value="member this.Region : string with get, set" Usage="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.Region" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            The AWS region of the upstream Elastic Container Registry (e.g. `us-west-2`).
+            Only commercial AWS regions are supported; the GovCloud (`us-gov-*`), China
+            (`cn-*`), and Secret/Top Secret ISO (`us-iso*`) partitions are rejected. The
+            pattern stays forward-compatible for new commercial regions without requiring a
+            contract change.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="RoleName">
+      <MemberSignature Language="C#" Value="public string RoleName { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string RoleName" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.RoleName" />
+      <MemberSignature Language="VB.NET" Value="Public Property RoleName As String" />
+      <MemberSignature Language="F#" Value="member this.RoleName : string with get, set" Usage="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.RoleName" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            The name of the AWS IAM role assumed for authentication.
+            This is the role name only, not the full ARN; the IAM path is supplied separately
+            via `rolePath`, so '/' is not permitted here.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="RolePath">
+      <MemberSignature Language="C#" Value="public string RolePath { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string RolePath" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.RolePath" />
+      <MemberSignature Language="VB.NET" Value="Public Property RolePath As String" />
+      <MemberSignature Language="F#" Value="member this.RolePath : string with get, set" Usage="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.RolePath" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Optional IAM path of the role (for example `/team/` or `/division/team/`). The value
+            must be supplied in canonical form with a leading and trailing '/'; it is validated
+            as-is and is never normalized. A non-root path must contain at least one character
+            between the surrounding slashes. When authentication is first configured, an omitted
+            path defaults to the root (`/`). When updating an existing authentication configuration,
+            an omitted path retains its current value.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication IJsonModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;.Create (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ContainerRegistry#Models#AwsElasticContainerRegistryCacheAuthentication&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As AwsElasticContainerRegistryCacheAuthentication Implements IJsonModel(Of AwsElasticContainerRegistryCacheAuthentication).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication" Usage="awsElasticContainerRegistryCacheAuthentication.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create (reader, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write">
+      <MemberSignature Language="C#" Value="void IJsonModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;.Write (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance void System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ContainerRegistry#Models#AwsElasticContainerRegistryCacheAuthentication&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Sub Write (writer As Utf8JsonWriter, options As ModelReaderWriterOptions) Implements IJsonModel(Of AwsElasticContainerRegistryCacheAuthentication).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="awsElasticContainerRegistryCacheAuthentication.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write (writer, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication IPersistableModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;.Create (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ContainerRegistry#Models#AwsElasticContainerRegistryCacheAuthentication&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (data As BinaryData, options As ModelReaderWriterOptions) As AwsElasticContainerRegistryCacheAuthentication Implements IPersistableModel(Of AwsElasticContainerRegistryCacheAuthentication).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication" Usage="awsElasticContainerRegistryCacheAuthentication.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Create (data, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.GetFormatFromOptions">
+      <MemberSignature Language="C#" Value="string IPersistableModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;.GetFormatFromOptions (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance string System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.GetFormatFromOptions(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ContainerRegistry#Models#AwsElasticContainerRegistryCacheAuthentication&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function GetFormatFromOptions (options As ModelReaderWriterOptions) As String Implements IPersistableModel(Of AwsElasticContainerRegistryCacheAuthentication).GetFormatFromOptions" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string" Usage="awsElasticContainerRegistryCacheAuthentication.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.GetFormatFromOptions options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write">
+      <MemberSignature Language="C#" Value="BinaryData IPersistableModel&lt;AwsElasticContainerRegistryCacheAuthentication&gt;.Write (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class System.BinaryData System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ContainerRegistry#Models#AwsElasticContainerRegistryCacheAuthentication&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Write (options As ModelReaderWriterOptions) As BinaryData Implements IPersistableModel(Of AwsElasticContainerRegistryCacheAuthentication).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="awsElasticContainerRegistryCacheAuthentication.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.ContainerRegistry.Models.AwsElasticContainerRegistryCacheAuthentication&gt;.Write options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>
