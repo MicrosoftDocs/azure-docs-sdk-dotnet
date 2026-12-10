@@ -4,7 +4,7 @@ description: Reference for Azure Event Hubs SDK for .NET
 ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: dotnet
-ms.service: azure-event-hubs
+ms.service: eventhubs
 ---
 # Azure Event Hubs libraries for .NET
 

@@ -4,7 +4,7 @@ description: Reference for Azure App Service SDK for .NET
 ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: dotnet
-ms.service: azure-monitor
+ms.service: appservice
 ---
 # Azure App Service SDK for .NET - legacy
 ## Packages - legacy
