@@ -1,7 +1,7 @@
 ---
 title: Azure Image Builder SDK for .NET
 description: Reference for Azure Image Builder SDK for .NET
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: imagebuilder
