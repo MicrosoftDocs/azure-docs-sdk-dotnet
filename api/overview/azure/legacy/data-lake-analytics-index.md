@@ -1,3 +1,3 @@
 | Reference | Package | Source |
 |---|---|---|
-|Management - Data Lake Analytics|[Microsoft.Azure.Management.DataLake.Analytics](https://www.nuget.org/packages/Microsoft.Azure.Management.DataLake.Analytics)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/)|
+|Management - Data Lake Analytics|[Microsoft.Azure.Management.DataLake.Analytics](https://www.nuget.org/packages/Microsoft.Azure.Management.DataLake.Analytics)|[GitHub](https://github.com/Azure/azure-sdk-for-net/tree/mgmt-legacy/sdk/datalake-analytics/Microsoft.Azure.Management.DataLake.Analytics)|
