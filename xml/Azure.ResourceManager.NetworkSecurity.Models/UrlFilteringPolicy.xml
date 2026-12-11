@@ -1,0 +1,398 @@
+<Type Name="UrlFilteringPolicy" FullName="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy">
+  <TypeSignature Language="C#" Value="public class UrlFilteringPolicy : Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase, System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit UrlFilteringPolicy extends Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;" />
+  <TypeSignature Language="DocId" Value="T:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy" />
+  <TypeSignature Language="VB.NET" Value="Public Class UrlFilteringPolicy&#xA;Inherits NetworkSecurityPolicyBase&#xA;Implements IJsonModel(Of UrlFilteringPolicy), IPersistableModel(Of UrlFilteringPolicy)" />
+  <TypeSignature Language="F#" Value="type UrlFilteringPolicy = class&#xA;    inherit NetworkSecurityPolicyBase&#xA;    interface IJsonModel&lt;UrlFilteringPolicy&gt;&#xA;    interface IPersistableModel&lt;UrlFilteringPolicy&gt;" />
+  <AssemblyInfo>
+    <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <summary> URL filtering network security policy. </summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public UrlFilteringPolicy (Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction defaultAction, Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource source, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt; rules);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(valuetype Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction defaultAction, class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource source, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt; rules) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.#ctor(Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction,Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource,System.Collections.Generic.IEnumerable{Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule})" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (defaultAction As NetworkSecurityPolicyAction, source As UrlFilteringSource, rules As IEnumerable(Of UrlFilteringRule))" />
+      <MemberSignature Language="F#" Value="new Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy : Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction * Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource * seq&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt; -&gt; Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy" Usage="new Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy (defaultAction, source, rules)" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="defaultAction" Type="Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction" />
+        <Parameter Name="source" Type="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource" />
+        <Parameter Name="rules" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt;" />
+      </Parameters>
+      <Docs>
+        <param name="defaultAction">
+            The action for a request to a host that one of the policy's rules names when no rule matches,
+            and the action of a rule that has none. Requests to other hosts are not decided by this policy.
+            </param>
+        <param name="source"> The source details for the policy. </param>
+        <param name="rules">
+            The list of URL filtering rules. Service validation may limit rules-based policies to 1 to 5
+            rules; the schema retains the earlier array shape for compatibility. Rules are evaluated in
+            ascending priority order and the first matching rule decides; rule priorities must be unique
+            within the policy. A rule without an action uses the policy defaultAction. When no rule matches
+            a request to a host that a rule names, the policy defaultAction applies. Requests to other
+            hosts are not decided by this policy.
+            </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy" />. </summary>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="source" /> or <paramref name="rules" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="DefaultAction">
+      <MemberSignature Language="C#" Value="public Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction DefaultAction { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction DefaultAction" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.DefaultAction" />
+      <MemberSignature Language="VB.NET" Value="Public Property DefaultAction As NetworkSecurityPolicyAction" />
+      <MemberSignature Language="F#" Value="member this.DefaultAction : Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction with get, set" Usage="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.DefaultAction" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyAction</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            The action for a request to a host that one of the policy's rules names when no rule matches,
+            and the action of a rule that has none. Requests to other hosts are not decided by this policy.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Destination">
+      <MemberSignature Language="C#" Value="public Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringDestination Destination { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringDestination Destination" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.Destination" />
+      <MemberSignature Language="VB.NET" Value="Public Property Destination As UrlFilteringDestination" />
+      <MemberSignature Language="F#" Value="member this.Destination : Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringDestination with get, set" Usage="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.Destination" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringDestination</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The destination details for the policy. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelCreateCore">
+      <MemberSignature Language="C#" Value="protected override Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase JsonModelCreateCore (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase JsonModelCreateCore(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function JsonModelCreateCore (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As NetworkSecurityPolicyBase" />
+      <MemberSignature Language="F#" Value="override this.JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase" Usage="urlFilteringPolicy.JsonModelCreateCore (reader, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelWriteCore">
+      <MemberSignature Language="C#" Value="protected override void JsonModelWriteCore (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance void JsonModelWriteCore(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Sub JsonModelWriteCore (writer As Utf8JsonWriter, options As ModelReaderWriterOptions)" />
+      <MemberSignature Language="F#" Value="override this.JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="urlFilteringPolicy.JsonModelWriteCore (writer, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelCreateCore">
+      <MemberSignature Language="C#" Value="protected override Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase PersistableModelCreateCore (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase PersistableModelCreateCore(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function PersistableModelCreateCore (data As BinaryData, options As ModelReaderWriterOptions) As NetworkSecurityPolicyBase" />
+      <MemberSignature Language="F#" Value="override this.PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase" Usage="urlFilteringPolicy.PersistableModelCreateCore (data, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.NetworkSecurityPolicyBase</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelWriteCore">
+      <MemberSignature Language="C#" Value="protected override BinaryData PersistableModelWriteCore (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class System.BinaryData PersistableModelWriteCore(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function PersistableModelWriteCore (options As ModelReaderWriterOptions) As BinaryData" />
+      <MemberSignature Language="F#" Value="override this.PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="urlFilteringPolicy.PersistableModelWriteCore options" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Rules">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IList&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt; Rules { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IList`1&lt;class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt; Rules" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.Rules" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Rules As IList(Of UrlFilteringRule)" />
+      <MemberSignature Language="F#" Value="member this.Rules : System.Collections.Generic.IList&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt;" Usage="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.Rules" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IList&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringRule&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            The list of URL filtering rules. Service validation may limit rules-based policies to 1 to 5
+            rules; the schema retains the earlier array shape for compatibility. Rules are evaluated in
+            ascending priority order and the first matching rule decides; rule priorities must be unique
+            within the policy. A rule without an action uses the policy defaultAction. When no rule matches
+            a request to a host that a rule names, the policy defaultAction applies. Requests to other
+            hosts are not decided by this policy.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Source">
+      <MemberSignature Language="C#" Value="public Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource Source { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource Source" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.Source" />
+      <MemberSignature Language="VB.NET" Value="Public Property Source As UrlFilteringSource" />
+      <MemberSignature Language="F#" Value="member this.Source : Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource with get, set" Usage="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.Source" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringSource</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The source details for the policy. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy IJsonModel&lt;UrlFilteringPolicy&gt;.Create (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#NetworkSecurity#Models#UrlFilteringPolicy&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As UrlFilteringPolicy Implements IJsonModel(Of UrlFilteringPolicy).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy" Usage="urlFilteringPolicy.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create (reader, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write">
+      <MemberSignature Language="C#" Value="void IJsonModel&lt;UrlFilteringPolicy&gt;.Write (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance void System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#NetworkSecurity#Models#UrlFilteringPolicy&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Sub Write (writer As Utf8JsonWriter, options As ModelReaderWriterOptions) Implements IJsonModel(Of UrlFilteringPolicy).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="urlFilteringPolicy.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write (writer, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy IPersistableModel&lt;UrlFilteringPolicy&gt;.Create (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#NetworkSecurity#Models#UrlFilteringPolicy&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (data As BinaryData, options As ModelReaderWriterOptions) As UrlFilteringPolicy Implements IPersistableModel(Of UrlFilteringPolicy).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy" Usage="urlFilteringPolicy.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Create (data, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.GetFormatFromOptions">
+      <MemberSignature Language="C#" Value="string IPersistableModel&lt;UrlFilteringPolicy&gt;.GetFormatFromOptions (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance string System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.GetFormatFromOptions(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#NetworkSecurity#Models#UrlFilteringPolicy&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function GetFormatFromOptions (options As ModelReaderWriterOptions) As String Implements IPersistableModel(Of UrlFilteringPolicy).GetFormatFromOptions" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string" Usage="urlFilteringPolicy.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.GetFormatFromOptions options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write">
+      <MemberSignature Language="C#" Value="BinaryData IPersistableModel&lt;UrlFilteringPolicy&gt;.Write (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class System.BinaryData System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#NetworkSecurity#Models#UrlFilteringPolicy&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Write (options As ModelReaderWriterOptions) As BinaryData Implements IPersistableModel(Of UrlFilteringPolicy).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="urlFilteringPolicy.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.NetworkSecurity.Models.UrlFilteringPolicy&gt;.Write options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.NetworkSecurity</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

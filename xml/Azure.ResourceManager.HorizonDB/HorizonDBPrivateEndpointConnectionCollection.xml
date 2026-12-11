@@ -74,8 +74,8 @@
         <param name="data"> Resource create parameters. </param>
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
-            Approves or rejects a private endpoint connection.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_UpdateStatus. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            Approves or rejects an existing private endpoint connection. Approval requires the parent Cluster to contain at least one Pool. An approval attempt when the Cluster has no Pools fails with 409 Conflict and the stable error code PrivateEndpointRequiresPool. Rejection remains allowed when the Cluster has no Pools so that existing connections can be cleaned up.
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_ApproveOrReject. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -111,8 +111,8 @@
         <param name="data"> Resource create parameters. </param>
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
-            Approves or rejects a private endpoint connection.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_UpdateStatus. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            Approves or rejects an existing private endpoint connection. Approval requires the parent Cluster to contain at least one Pool. An approval attempt when the Cluster has no Pools fails with 409 Conflict and the stable error code PrivateEndpointRequiresPool. Rejection remains allowed when the Cluster has no Pools so that existing connections can be cleaned up.
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_ApproveOrReject. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -144,7 +144,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Checks to see if the resource exists in azure.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -176,7 +176,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Checks to see if the resource exists in azure.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -208,7 +208,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Gets a private endpoint connection.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -238,7 +238,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Lists private endpoint connections in a HorizonDB cluster.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_List. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_List. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns> A collection of <see cref="T:Azure.ResourceManager.HorizonDB.HorizonDBPrivateEndpointConnectionResource" /> that may take multiple service requests to iterate over. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -264,7 +264,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Lists private endpoint connections in a HorizonDB cluster.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_List. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_List. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns> A collection of <see cref="T:Azure.ResourceManager.HorizonDB.HorizonDBPrivateEndpointConnectionResource" /> that may take multiple service requests to iterate over. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -292,7 +292,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Gets a private endpoint connection.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -324,7 +324,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Tries to get details for this resource from the service.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -356,7 +356,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Tries to get details for this resource from the service.
-            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> HorizonDbPrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HorizonDb/clusters/{clusterName}/privateEndpointConnections/{privateEndpointConnectionName}. </description></item><item><term> Operation Id. </term><description> PrivateEndpointConnections_Get. </description></item><item><term> Default Api Version. </term><description> 2026-10-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">

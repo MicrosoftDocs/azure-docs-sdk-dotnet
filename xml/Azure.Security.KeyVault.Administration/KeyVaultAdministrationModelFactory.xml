@@ -37,7 +37,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -76,7 +75,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -113,8 +111,8 @@
         <ReturnType>Azure.Security.KeyVault.Administration.EkmProxyClientCertificateInfo</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="caCertificates" Type="System.Collections.Generic.IEnumerable&lt;System.BinaryData&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="subjectCommonName" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="caCertificates" Type="System.Collections.Generic.IEnumerable&lt;System.BinaryData&gt;" />
+        <Parameter Name="subjectCommonName" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="caCertificates"> The client root CA certificate chain to authenticate to the EKM proxy. An array of certificates in the certificate chain, each in DER format and base64 encoded. </param>
@@ -139,11 +137,11 @@
         <ReturnType>Azure.Security.KeyVault.Administration.EkmProxyInfo</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="apiVersion" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="proxyVendor" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="proxyName" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="ekmVendor" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="ekmProduct" Type="System.String" Index="4" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="apiVersion" Type="System.String" />
+        <Parameter Name="proxyVendor" Type="System.String" />
+        <Parameter Name="proxyName" Type="System.String" />
+        <Parameter Name="ekmVendor" Type="System.String" />
+        <Parameter Name="ekmProduct" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="apiVersion"> The highest version of proxy interface API supported by the EKM Proxy. </param>
@@ -165,7 +163,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -178,6 +175,36 @@
         <param name="settings"> A response message containing a list of account settings with their associated value. </param>
         <summary> The settings list result. </summary>
         <returns> A new <see cref="T:Azure.Security.KeyVault.Administration.GetSettingsResult" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="KeyVaultEkmConnection">
+      <MemberSignature Language="C#" Value="public static Azure.Security.KeyVault.Administration.KeyVaultEkmConnection KeyVaultEkmConnection (string hostName = default, string pathPrefix = default, System.Collections.Generic.IEnumerable&lt;BinaryData&gt; serverCaCertificates = default, string serverSubjectCommonName = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Security.KeyVault.Administration.KeyVaultEkmConnection KeyVaultEkmConnection(string hostName, string pathPrefix, class System.Collections.Generic.IEnumerable`1&lt;class System.BinaryData&gt; serverCaCertificates, string serverSubjectCommonName) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Security.KeyVault.Administration.KeyVaultAdministrationModelFactory.KeyVaultEkmConnection(System.String,System.String,System.Collections.Generic.IEnumerable{System.BinaryData},System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function KeyVaultEkmConnection (Optional hostName As String = Nothing, Optional pathPrefix As String = Nothing, Optional serverCaCertificates As IEnumerable(Of BinaryData) = Nothing, Optional serverSubjectCommonName As String = Nothing) As KeyVaultEkmConnection" />
+      <MemberSignature Language="F#" Value="static member KeyVaultEkmConnection : string * string * seq&lt;BinaryData&gt; * string -&gt; Azure.Security.KeyVault.Administration.KeyVaultEkmConnection" Usage="Azure.Security.KeyVault.Administration.KeyVaultAdministrationModelFactory.KeyVaultEkmConnection (hostName, pathPrefix, serverCaCertificates, serverSubjectCommonName)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
+        <AssemblyVersion>4.9.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Security.KeyVault.Administration.KeyVaultEkmConnection</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="hostName" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="pathPrefix" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="serverCaCertificates" Type="System.Collections.Generic.IEnumerable&lt;System.BinaryData&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="serverSubjectCommonName" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="hostName"> EKM proxy FQDN (Fully Qualified Domain Name). Only allowed characters are a-z, A-Z, 0-9, hyphen (-), dot (.), and colon (:). </param>
+        <param name="pathPrefix"> Optional path prefix for the EKM proxy (if any). </param>
+        <param name="serverCaCertificates"> The root CA certificate chain that issued the proxy server's certificate. An array of certificates in the certificate chain, each in DER format and base64 encoded. </param>
+        <param name="serverSubjectCommonName"> The subject common name of the server certificate of EKM Proxy. </param>
+        <summary> A EkmConnection model object. </summary>
+        <returns> A new <see cref="T:Azure.Security.KeyVault.Administration.KeyVaultEkmConnection" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -348,7 +375,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -379,7 +405,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -410,7 +435,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -439,7 +463,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -478,7 +501,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -523,7 +545,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -552,7 +573,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -589,7 +609,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -618,7 +637,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -651,7 +669,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -692,7 +709,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.Security.KeyVault.Administration</AssemblyName>
-        <AssemblyVersion>4.8.2.0</AssemblyVersion>
         <AssemblyVersion>4.9.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
