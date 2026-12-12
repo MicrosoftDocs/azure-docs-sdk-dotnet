@@ -1,12 +1,12 @@
 ---
 title: Azure Network Security management client library for .NET
 keywords: Azure, dotnet, SDK, API, Azure.ResourceManager.NetworkSecurity, networksecurity
-ms.date: 12/10/2026
+ms.date: 12/12/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: networksecurity
 ---
-# Azure Network Security management client library for .NET - version 1.0.0-beta.2 
+# Azure Network Security management client library for .NET - version 1.0.0-alpha.20261212.1 
 
 
 This library supports managing Azure Network Security resources, including NeuroShield resources, protected resources, findings, mitigations, and summaries.
@@ -35,7 +35,7 @@ dotnet add package Azure.ResourceManager.NetworkSecurity --prerelease
 
 ### Authenticate the Client
 
-To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.NetworkSecurity_1.0.0-beta.2/doc/dev/mgmt_quickstart.md).
+To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).
 
 ## Key concepts
 
@@ -54,9 +54,9 @@ To rotate the key or change the endpoint, supply both `Endpoint` and a nonempty 
 
 Documentation is available to help you learn how to use this package:
 
-- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.NetworkSecurity_1.0.0-beta.2/doc/dev/mgmt_quickstart.md).
+- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).
 - [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).
-- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.NetworkSecurity_1.0.0-beta.2/sdk/identity/Azure.Identity/README.md).
+- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).
 
 ## Examples
 
@@ -93,7 +93,7 @@ more information, see the [Code of Conduct FAQ][coc_faq] or contact
 <opencode@microsoft.com> with any other questions or comments.
 
 <!-- LINKS -->
-[cg]: https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.NetworkSecurity_1.0.0-beta.2/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
+[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
 [coc]: https://opensource.microsoft.com/codeofconduct/
 [coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/
 
