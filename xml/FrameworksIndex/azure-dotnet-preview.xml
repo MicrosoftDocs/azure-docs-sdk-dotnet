@@ -390,7 +390,7 @@
     <Assembly Name="Azure.ResourceManager.ResilienceManagement" Version="1.0.0.0" />
     <Assembly Name="Azure.ResourceManager.ResourceConnector" Version="1.0.0.0" />
     <Assembly Name="Azure.ResourceManager.ResourceGraph" Version="1.1.0.0" />
-    <Assembly Name="Azure.ResourceManager.ResourceHealth" Version="1.1.0.0" />
+    <Assembly Name="Azure.ResourceManager.ResourceHealth" Version="1.2.0.0" />
     <Assembly Name="Azure.ResourceManager.ResourceMover" Version="1.1.2.0" />
     <Assembly Name="Azure.ResourceManager.Resources.Bicep" Version="1.0.0.0" />
     <Assembly Name="Azure.ResourceManager.Resources.Deployments" Version="1.0.0.0" />
@@ -491237,20 +491237,26 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventCollection.System#Collections#IEnumerable#GetEnumerator" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.ResourceHealthEventData" Id="T:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventData&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventData&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventData&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventData&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventData&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.AdditionalInformationMessage" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.ArgQuery" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.AdvisorRecommendations" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Article" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.BillingId" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.CurrencyType" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Description" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Duration" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.EventLevel" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.EventSource" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.EventSubType" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.EventTags" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.EventType" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.ExternalIncidentId" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Faqs" />
@@ -491261,14 +491267,15 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.ImpactStartOn" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.ImpactType" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.IsChatWithUsEnabled" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.IsEventSensitive" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.IsHirEvent" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.IsMicrosoftSupportEnabled" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.IsPlatformInitiated" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.LastUpdateOn" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Level" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Links" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.MaintenanceId" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.MaintenanceType" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.NewRate" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.OldRate" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Priority" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.Reason" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventData.RecommendedActions" />
@@ -491305,18 +491312,16 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceCollection.System#Collections#IEnumerable#GetEnumerator" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData" Id="T:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventImpactedResourceData&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventImpactedResourceData&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventImpactedResourceData&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventImpactedResourceData&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthEventImpactedResourceData&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.Info" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.MaintenanceEndTime" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.MaintenanceStartTime" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.ResourceGroup" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.ResourceName" />
-      <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.Status" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.TargetRegion" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.TargetResourceId" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.ResourceHealthEventImpactedResourceData.TargetResourceType" />
@@ -491325,6 +491330,8 @@
       <Member Id="F:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.ResourceType" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.#ctor" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.CreateResourceIdentifier(System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.FetchBillingCommunicationDetailsBySubscriptionIdAndTrackingId(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.FetchBillingCommunicationDetailsBySubscriptionIdAndTrackingIdAsync(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.FetchDetailsBySubscriptionIdAndTrackingId(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.FetchDetailsBySubscriptionIdAndTrackingIdAsync(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthEventResource.Get(System.String,System.String,System.Threading.CancellationToken)" />
@@ -491393,7 +491400,10 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityCollection.System#Collections#IEnumerable#GetEnumerator" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData" Id="T:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthMetadataEntityData&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthMetadataEntityData&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ResourceHealthMetadataEntityData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ResourceHealthMetadataEntityData&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491433,7 +491443,10 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueCollection.System#Collections#IEnumerable#GetEnumerator" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData" Id="T:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ServiceEmergingIssueData&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#ServiceEmergingIssueData&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.ServiceEmergingIssueData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#ServiceEmergingIssueData&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491575,21 +491588,23 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.EmergingIssueBannerType(System.String,System.String,System.String,System.Nullable{System.DateTimeOffset})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.EmergingIssueImpact(System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.EmergingIssueImpactedRegion(System.String,System.String)" />
-      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.MetadataSupportedValueDetail(System.String,System.String,System.Collections.Generic.IEnumerable{Azure.Core.ResourceType})" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.MetadataSupportedValueDetail(System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Azure.Core.ResourceType},System.Nullable{System.Int32})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthAvailabilityStateRecentlyResolved(System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String)" />
-      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthAvailabilityStatus(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.Core.AzureLocation},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthAvailabilityStatus(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties,System.Nullable{Azure.Core.AzureLocation})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthAvailabilityStatusProperties(System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue},System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.DateTimeOffset},System.String,System.String,System.String,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType},System.Nullable{System.DateTimeOffset},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventArticle(System.String,System.String,System.BinaryData)" />
-      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue},System.String,System.String,System.String,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue},System.String,System.String,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.String,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.DateTimeOffset},System.String,System.String,System.Nullable{System.Int32},System.String,System.String,System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue},System.String,System.String,System.String,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue},System.Nullable{System.Boolean},System.String,System.String,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.String,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.DateTimeOffset},System.String,System.Nullable{System.Int32},System.String,System.Collections.Generic.IEnumerable{System.String},System.Nullable{System.Double},System.Nullable{System.Double},System.String,System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue},System.String,System.String,System.String,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue},System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue},System.Nullable{System.Boolean},System.String,System.String,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.String,System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Int32},System.Nullable{System.DateTimeOffset},System.String,System.Nullable{System.Int32},System.String,System.Collections.Generic.IEnumerable{System.String},System.Nullable{System.Double},System.Nullable{System.Double},System.String,System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventFaq(System.String,System.String,System.String)" />
-      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventImpact(System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion})" />
-      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventImpactedResourceData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.Core.ResourceType},Azure.Core.ResourceIdentifier,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem})" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventImpact(System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion})" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventImpactedResourceData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Nullable{Azure.Core.ResourceType},Azure.Core.ResourceIdentifier,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventImpactedServiceRegion(System.String,System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String},System.Nullable{System.DateTimeOffset},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventLink(System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue},Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText,System.String,System.String,System.BinaryData)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventLinkDisplayText(System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventOperationLink(System.String,System.Uri,System.String)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventRecommendedActions(System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem},System.String)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventRecommendedActionsItem(System.Nullable{System.Int32},System.String)" />
-      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventUpdate(System.String,System.Nullable{System.DateTimeOffset})" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthEventUpdate(System.String,System.Nullable{System.DateTimeOffset},System.Collections.Generic.IEnumerable{System.String})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthKeyValueItem(System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthMetadataEntityData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.String,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail})" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ResourceHealthRecommendedAction(System.String,System.Uri,System.String,System.String)" />
@@ -491598,7 +491613,10 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ArmResourceHealthModelFactory.ServiceImpactingEventIncidentProperties(System.String,System.String,System.String,System.String)" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType" Id="T:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueActiveEventType&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueActiveEventType&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueActiveEventType&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491616,7 +491634,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueActiveEventType.TrackingId" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType" Id="T:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueBannerType&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueBannerType&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueBannerType&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491628,7 +491649,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueBannerType.Title" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact" Id="T:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueImpact&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueImpact&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueImpact&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491639,7 +491663,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpact.Regions" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion" Id="T:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueImpactedRegion&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueImpactedRegion&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueImpactedRegion.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#EmergingIssueImpactedRegion&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491655,6 +491682,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.op_Equality(Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent,Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent,Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EmergingIssueNameContent.Default" />
@@ -491666,9 +491694,17 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue,Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue,Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.ToString" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.ForeignExchangeRateChange" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.MeterIdChanges" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.Overbilling" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.PriceChanges" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.Retirement" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.TaxChanges" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.UnauthorizedPartyAbuse" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.EventSubTypeValue.Underbilling" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario" Id="T:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario">
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.#ctor(System.String)" />
@@ -491677,12 +491713,16 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.op_Equality(Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario,Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario,Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataEntityScenario.Alerts" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail" Id="T:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#MetadataSupportedValueDetail&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#MetadataSupportedValueDetail&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#MetadataSupportedValueDetail&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491690,7 +491730,10 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#MetadataSupportedValueDetail&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.DisplayName" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.Id" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.PreviousId" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.Priority" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.ResourceTypes" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.MetadataSupportedValueDetail.ServiceGuid" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType" Id="T:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType">
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.#ctor(System.String)" />
@@ -491699,13 +491742,17 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType,Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType,Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.Persistent" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ReasonChronicityType.Transient" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStateRecentlyResolved&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStateRecentlyResolved&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateRecentlyResolved.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStateRecentlyResolved&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491722,6 +491769,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.Available" />
@@ -491730,7 +491778,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStateValue.Unknown" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStatus&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStatus&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStatus&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491740,7 +491791,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatus.Properties" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStatusProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStatusProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthAvailabilityStatusProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491768,7 +491822,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthAvailabilityStatusProperties.Title" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventArticle&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventArticle&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventArticle&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491779,7 +491836,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventArticle.Parameters" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventFaq&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventFaq&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventFaq&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491790,7 +491850,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventFaq.Question" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpact&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpact&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpact&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491798,9 +491861,13 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpact&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.ImpactedRegions" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.ImpactedService" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpact.ImpactedServiceGuid" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpactedServiceRegion&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpactedServiceRegion&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventImpactedServiceRegion.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventImpactedServiceRegion&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491820,6 +491887,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventInsightLevelValue.Critical" />
@@ -491832,6 +491900,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.Critical" />
@@ -491840,7 +491909,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLevelValue.Warning" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventLink&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventLink&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventLink&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491853,7 +491925,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLink.Parameters" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventLinkDisplayText&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventLinkDisplayText&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkDisplayText.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventLinkDisplayText&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491869,13 +491944,31 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.Button" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventLinkTypeValue.Hyperlink" />
     </Type>
+    <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventOperationLink&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventOperationLink&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventOperationLink&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventOperationLink&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventOperationLink&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.Description" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.HttpMethod" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventOperationLink.Uri" />
+    </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventRecommendedActions&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventRecommendedActions&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventRecommendedActions&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491886,7 +491979,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActions.Message" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventRecommendedActionsItem&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventRecommendedActionsItem&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventRecommendedActionsItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventRecommendedActionsItem&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491902,6 +491998,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSeverityLevel.Error" />
@@ -491915,6 +492012,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventSourceValue.ResourceHealth" />
@@ -491927,6 +492025,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStageValue.Active" />
@@ -491940,6 +492039,7 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.ToString" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventStatusValue.Active" />
@@ -491952,8 +492052,10 @@
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.op_Equality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.op_Implicit(System.String)~Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue}" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.op_Inequality(Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue,Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.ToString" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.Billing" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.EmergingIssues" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.HealthAdvisory" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.PlannedMaintenance" />
@@ -491962,17 +492064,24 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventTypeValue.ServiceIssue" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventUpdate&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventUpdate&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventUpdate&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventUpdate&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthEventUpdate&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.EventTags" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.Summary" />
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthEventUpdate.UpdatedOn" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthKeyValueItem&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthKeyValueItem&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthKeyValueItem&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491982,7 +492091,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthKeyValueItem.Value" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction" Id="T:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthRecommendedAction&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthRecommendedAction&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ResourceHealthRecommendedAction&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -491994,7 +492106,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ResourceHealthRecommendedAction.ActionUriText" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent" Id="T:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ServiceImpactingEvent&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ServiceImpactingEvent&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ServiceImpactingEvent&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -492007,7 +492122,10 @@
       <Member Id="P:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEvent.StatusValue" />
     </Type>
     <Type Name="Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties" Id="T:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties">
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ServiceImpactingEventIncidentProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#ResourceHealth#Models#ServiceImpactingEventIncidentProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.ResourceHealth.Models.ServiceImpactingEventIncidentProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#ResourceHealth#Models#ServiceImpactingEventIncidentProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
