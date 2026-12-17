@@ -13,6 +13,7 @@
     <AssemblyVersion>3.47.0.0</AssemblyVersion>
     <AssemblyVersion>3.58.0.0</AssemblyVersion>
     <AssemblyVersion>3.59.0.0</AssemblyVersion>
+    <AssemblyVersion>3.65.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>Microsoft.Azure.Cosmos.RequestOptions</BaseTypeName>
@@ -33,8 +34,8 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters />
       <Docs>
@@ -51,8 +52,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;Microsoft.Azure.Cosmos.ConsistencyLevel&gt;</ReturnType>
@@ -80,8 +81,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.DedicatedGatewayRequestOptions</ReturnType>
@@ -105,8 +106,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Boolean&gt;</ReturnType>
@@ -130,8 +131,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Boolean</ReturnType>
@@ -155,8 +156,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Boolean&gt;</ReturnType>
@@ -181,8 +182,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.FullTextScoreScope</ReturnType>
@@ -198,6 +199,7 @@
           <para>
             When set to <see cref="F:Microsoft.Azure.Cosmos.FullTextScoreScope.Global" />, BM25 statistics (term frequency, inverse document frequency,
             and document length) are computed across all documents in the container, including all physical and logical partitions.
+            These statistics can be reused across queries by setting <see cref="P:Microsoft.Azure.Cosmos.CosmosClientOptions.FullTextStatisticsCacheMaxAge" />.
             </para>
           <para>
             When set to <see cref="F:Microsoft.Azure.Cosmos.FullTextScoreScope.Local" />, statistics are computed only over the subset of documents
@@ -216,8 +218,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
@@ -247,8 +249,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
@@ -277,21 +279,27 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>
-            Gets or sets the maximum number of items to be returned in the enumeration operation in the Azure Cosmos DB service.
+            Gets or sets the maximum number of items to be returned per page (per response) for the query in the Azure Cosmos DB service.
             </summary>
         <value>
-            The maximum number of items to be returned in the enumeration operation.
+            The maximum number of items to be returned per page (per response) for the query.
             </value>
         <remarks>
-            Used for query pagination.
+            Used for query pagination. This is the page size: the maximum number of items returned in a
+            single response (a single <c>ReadNextAsync()</c> call). It is a per-page maximum and is not a
+            cap on the total number of items returned across all pages. Draining the iterator (looping while
+            <c>HasMoreResults</c> is <c>true</c>) returns every matching item regardless of this value.
+            To limit the total number of items returned, bound the query itself (for example
+            <c>OFFSET ... LIMIT ...</c> or <c>TOP</c>, which compose with pagination), or stop reading pages
+            once the desired total has been reached.
             '-1' Used for dynamic page size.
             This is a maximum. Query can return 0 items in the page.
             </remarks>
@@ -306,8 +314,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;Microsoft.Azure.Cosmos.PartitionKey&gt;</ReturnType>
@@ -331,8 +339,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Boolean&gt;</ReturnType>
@@ -361,8 +369,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Boolean&gt;</ReturnType>
@@ -408,8 +416,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.QueryTextMode</ReturnType>
@@ -434,6 +442,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;Microsoft.Azure.Cosmos.ReadConsistencyStrategy&gt;</ReturnType>
@@ -459,8 +468,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
@@ -486,8 +495,8 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>

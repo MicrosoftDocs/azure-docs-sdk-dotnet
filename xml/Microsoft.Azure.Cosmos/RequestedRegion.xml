@@ -1,0 +1,208 @@
+<Type Name="RequestedRegion" FullName="Microsoft.Azure.Cosmos.RequestedRegion">
+  <TypeSignature Language="C#" Value="public readonly struct RequestedRegion : IEquatable&lt;Microsoft.Azure.Cosmos.RequestedRegion&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public sequential ansi sealed beforefieldinit RequestedRegion extends System.ValueType implements class System.IEquatable`1&lt;valuetype Microsoft.Azure.Cosmos.RequestedRegion&gt;" />
+  <TypeSignature Language="DocId" Value="T:Microsoft.Azure.Cosmos.RequestedRegion" />
+  <TypeSignature Language="VB.NET" Value="Public Structure RequestedRegion&#xA;Implements IEquatable(Of RequestedRegion)" />
+  <TypeSignature Language="F#" Value="type RequestedRegion = struct" />
+  <AssemblyInfo>
+    <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+    <AssemblyVersion>3.65.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>System.ValueType</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.IEquatable&lt;Microsoft.Azure.Cosmos.RequestedRegion&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <summary>
+            Represents a single region the SDK dispatched a request to as part of an operation,
+            tagged with the reason the orchestrator chose to send it.
+            </summary>
+    <remarks>
+      <para>Used by <see cref="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetRequestedRegions" /> to enumerate every
+            dispatched attempt in observed dispatch order, including the initial attempt and any
+            retries, region fail-overs, hedge arms, or circuit-breaker probes.</para>
+      <para>This value is immutable. Equality is case-insensitive on
+            <see cref="P:Microsoft.Azure.Cosmos.RequestedRegion.RegionName" /> and exact on <see cref="P:Microsoft.Azure.Cosmos.RequestedRegion.Reason" />.</para>
+    </remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public RequestedRegion (string regionName, Microsoft.Azure.Cosmos.RequestedRegionReason reason);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(string regionName, valuetype Microsoft.Azure.Cosmos.RequestedRegionReason reason) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Azure.Cosmos.RequestedRegion.#ctor(System.String,Microsoft.Azure.Cosmos.RequestedRegionReason)" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (regionName As String, reason As RequestedRegionReason)" />
+      <MemberSignature Language="F#" Value="new Microsoft.Azure.Cosmos.RequestedRegion : string * Microsoft.Azure.Cosmos.RequestedRegionReason -&gt; Microsoft.Azure.Cosmos.RequestedRegion" Usage="new Microsoft.Azure.Cosmos.RequestedRegion (regionName, reason)" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="regionName" Type="System.String" />
+        <Parameter Name="reason" Type="Microsoft.Azure.Cosmos.RequestedRegionReason" />
+      </Parameters>
+      <Docs>
+        <param name="regionName">
+            The name of the region the SDK dispatched to (e.g. "East US"). Must not be null.
+            </param>
+        <param name="reason">The reason the SDK chose this region for this dispatch.</param>
+        <summary>
+            Initializes a new <see cref="T:Microsoft.Azure.Cosmos.RequestedRegion" />.
+            </summary>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="regionName" /> is null.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="Equals">
+      <MemberSignature Language="C#" Value="public bool Equals (Microsoft.Azure.Cosmos.RequestedRegion other);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance bool Equals(valuetype Microsoft.Azure.Cosmos.RequestedRegion other) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Azure.Cosmos.RequestedRegion.Equals(Microsoft.Azure.Cosmos.RequestedRegion)" />
+      <MemberSignature Language="VB.NET" Value="Public Function Equals (other As RequestedRegion) As Boolean" />
+      <MemberSignature Language="F#" Value="override this.Equals : Microsoft.Azure.Cosmos.RequestedRegion -&gt; bool" Usage="requestedRegion.Equals other" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.IEquatable`1.Equals(`0)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="other" Type="Microsoft.Azure.Cosmos.RequestedRegion" />
+      </Parameters>
+      <Docs>
+        <param name="other">The other <see cref="T:Microsoft.Azure.Cosmos.RequestedRegion" /> to compare against.</param>
+        <summary>
+            Determines whether this instance equals another <see cref="T:Microsoft.Azure.Cosmos.RequestedRegion" /> by
+            comparing <see cref="P:Microsoft.Azure.Cosmos.RequestedRegion.RegionName" /> case-insensitively and <see cref="P:Microsoft.Azure.Cosmos.RequestedRegion.Reason" /> exactly.
+            </summary>
+        <returns>
+          <c>true</c> when both region names match (case-insensitive) and the reasons match exactly; otherwise <c>false</c>.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Equals">
+      <MemberSignature Language="C#" Value="public override bool Equals (object obj);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance bool Equals(object obj) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Azure.Cosmos.RequestedRegion.Equals(System.Object)" />
+      <MemberSignature Language="VB.NET" Value="Public Overrides Function Equals (obj As Object) As Boolean" />
+      <MemberSignature Language="F#" Value="override this.Equals : obj -&gt; bool" Usage="requestedRegion.Equals obj" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="obj" Type="System.Object" />
+      </Parameters>
+      <Docs>
+        <param name="obj">To be added.</param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+        <inheritdoc />
+      </Docs>
+    </Member>
+    <Member MemberName="GetHashCode">
+      <MemberSignature Language="C#" Value="public override int GetHashCode ();" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance int32 GetHashCode() cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Azure.Cosmos.RequestedRegion.GetHashCode" />
+      <MemberSignature Language="VB.NET" Value="Public Overrides Function GetHashCode () As Integer" />
+      <MemberSignature Language="F#" Value="override this.GetHashCode : unit -&gt; int" Usage="requestedRegion.GetHashCode " />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Int32</ReturnType>
+      </ReturnValue>
+      <Parameters />
+      <Docs>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+        <inheritdoc />
+      </Docs>
+    </Member>
+    <Member MemberName="Reason">
+      <MemberSignature Language="C#" Value="public Microsoft.Azure.Cosmos.RequestedRegionReason Reason { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype Microsoft.Azure.Cosmos.RequestedRegionReason Reason" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Azure.Cosmos.RequestedRegion.Reason" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Reason As RequestedRegionReason" />
+      <MemberSignature Language="F#" Value="member this.Reason : Microsoft.Azure.Cosmos.RequestedRegionReason" Usage="Microsoft.Azure.Cosmos.RequestedRegion.Reason" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Azure.Cosmos.RequestedRegionReason</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the reason the SDK chose this region for this particular dispatch attempt.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="RegionName">
+      <MemberSignature Language="C#" Value="public string RegionName { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string RegionName" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.Azure.Cosmos.RequestedRegion.RegionName" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property RegionName As String" />
+      <MemberSignature Language="F#" Value="member this.RegionName : string" Usage="Microsoft.Azure.Cosmos.RequestedRegion.RegionName" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the name of the region the SDK dispatched to.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ToString">
+      <MemberSignature Language="C#" Value="public override string ToString ();" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance string ToString() cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Azure.Cosmos.RequestedRegion.ToString" />
+      <MemberSignature Language="VB.NET" Value="Public Overrides Function ToString () As String" />
+      <MemberSignature Language="F#" Value="override this.ToString : unit -&gt; string" Usage="requestedRegion.ToString " />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters />
+      <Docs>
+        <summary>
+            Returns a human-readable representation of this <see cref="T:Microsoft.Azure.Cosmos.RequestedRegion" /> in the
+            form <c>"{regionName}:{reason}"</c>.
+            </summary>
+        <returns>A string of the form <c>"{regionName}:{reason}"</c>.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

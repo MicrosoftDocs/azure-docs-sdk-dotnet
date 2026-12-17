@@ -313,9 +313,9 @@
     <Assembly Name="Microsoft.Azure.Core.NewtonsoftJson" Version="2.0.0.0" />
     <Assembly Name="Microsoft.Azure.Core.Spatial" Version="1.1.0.0" />
     <Assembly Name="Microsoft.Azure.Core.Spatial.NewtonsoftJson" Version="1.0.0.0" />
-    <Assembly Name="Microsoft.Azure.Cosmos.Client" Version="3.58.0.0" />
+    <Assembly Name="Microsoft.Azure.Cosmos.Client" Version="3.65.0.0" />
     <Assembly Name="Microsoft.Azure.Cosmos.Core" Version="2.11.0.0" />
-    <Assembly Name="Microsoft.Azure.Cosmos.Direct" Version="3.42.2.0" />
+    <Assembly Name="Microsoft.Azure.Cosmos.Direct" Version="3.44.4.0" />
     <Assembly Name="Microsoft.Azure.Cosmos.Serialization.HybridRow" Version="1.1.0.0" />
     <Assembly Name="Microsoft.Azure.CosmosDB.BulkImport" Version="2.5.1.0" />
     <Assembly Name="Microsoft.Azure.Data.SchemaRegistry.ApacheAvro" Version="1.0.1.0" />
@@ -534177,9 +534177,36 @@
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedEstimatorRequestOptions.#ctor" />
       <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedEstimatorRequestOptions.MaxItemCount" />
     </Type>
+    <Type Name="Microsoft.Azure.Cosmos.ChangeFeedItem`1" Id="T:Microsoft.Azure.Cosmos.ChangeFeedItem`1">
+      <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedItem`1.#ctor" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedItem`1.Current" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedItem`1.Metadata" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedItem`1.Previous" />
+    </Type>
+    <Type Name="Microsoft.Azure.Cosmos.ChangeFeedMetadata" Id="T:Microsoft.Azure.Cosmos.ChangeFeedMetadata">
+      <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedMetadata.#ctor" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.ConflictResolutionTimestamp" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.Id" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.IsTimeToLiveExpired" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.Lsn" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.OperationType" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.PartitionKey" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMetadata.PreviousLsn" />
+    </Type>
     <Type Name="Microsoft.Azure.Cosmos.ChangeFeedMode" Id="T:Microsoft.Azure.Cosmos.ChangeFeedMode">
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMode.AllVersionsAndDeletes" />
       <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMode.Incremental" />
       <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedMode.LatestVersion" />
+    </Type>
+    <Type Name="Microsoft.Azure.Cosmos.ChangeFeedOperationType" Id="T:Microsoft.Azure.Cosmos.ChangeFeedOperationType">
+      <Member Id="F:Microsoft.Azure.Cosmos.ChangeFeedOperationType.Create" />
+      <Member Id="F:Microsoft.Azure.Cosmos.ChangeFeedOperationType.Delete" />
+      <Member Id="F:Microsoft.Azure.Cosmos.ChangeFeedOperationType.Replace" />
+    </Type>
+    <Type Name="Microsoft.Azure.Cosmos.ChangeFeedPolicy" Id="T:Microsoft.Azure.Cosmos.ChangeFeedPolicy">
+      <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedPolicy.#ctor" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedPolicy.FullFidelityNoRetention" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedPolicy.FullFidelityRetention" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.ChangeFeedProcessor" Id="T:Microsoft.Azure.Cosmos.ChangeFeedProcessor">
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessor.#ctor" />
@@ -534190,6 +534217,7 @@
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.Build" />
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithErrorNotification(Microsoft.Azure.Cosmos.Container.ChangeFeedMonitorErrorDelegate)" />
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithInMemoryLeaseContainer" />
+      <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithInMemoryLeaseContainer(System.IO.MemoryStream)" />
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithInstanceName(System.String)" />
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithLeaseAcquireNotification(Microsoft.Azure.Cosmos.Container.ChangeFeedMonitorLeaseAcquireDelegate)" />
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithLeaseConfiguration(System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan})" />
@@ -534223,6 +534251,7 @@
       <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedRequestOptions.IfMatchEtag" />
       <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedRequestOptions.IfNoneMatchEtag" />
       <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedRequestOptions.PageSizeHint" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ChangeFeedRequestOptions.ReadConsistencyStrategy" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.ChangeFeedStartFrom" Id="T:Microsoft.Azure.Cosmos.ChangeFeedStartFrom">
       <Member Id="M:Microsoft.Azure.Cosmos.ChangeFeedStartFrom.Beginning" />
@@ -534346,6 +534375,7 @@
       <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedProcessorBuilder(System.String,Microsoft.Azure.Cosmos.Container.ChangeFeedStreamHandler)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedProcessorBuilder``1(System.String,Microsoft.Azure.Cosmos.Container.ChangeFeedHandler{``0})" />
       <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedProcessorBuilder``1(System.String,Microsoft.Azure.Cosmos.Container.ChangesHandler{``0})" />
+      <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedProcessorBuilderWithAllVersionsAndDeletes``1(System.String,Microsoft.Azure.Cosmos.Container.ChangeFeedHandler{Microsoft.Azure.Cosmos.ChangeFeedItem{``0}})" />
       <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedProcessorBuilderWithManualCheckpoint(System.String,Microsoft.Azure.Cosmos.Container.ChangeFeedStreamHandlerWithManualCheckpoint)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedProcessorBuilderWithManualCheckpoint``1(System.String,Microsoft.Azure.Cosmos.Container.ChangeFeedHandlerWithManualCheckpoint{``0})" />
       <Member Id="M:Microsoft.Azure.Cosmos.Container.GetChangeFeedStreamIterator(Microsoft.Azure.Cosmos.ChangeFeedStartFrom,Microsoft.Azure.Cosmos.ChangeFeedMode,Microsoft.Azure.Cosmos.ChangeFeedRequestOptions)" />
@@ -534394,6 +534424,7 @@
       <Member Id="M:Microsoft.Azure.Cosmos.ContainerProperties.#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.String})" />
       <Member Id="M:Microsoft.Azure.Cosmos.ContainerProperties.#ctor(System.String,System.String)" />
       <Member Id="P:Microsoft.Azure.Cosmos.ContainerProperties.AnalyticalStoreTimeToLiveInSeconds" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ContainerProperties.ChangeFeedPolicy" />
       <Member Id="P:Microsoft.Azure.Cosmos.ContainerProperties.ClientEncryptionPolicy" />
       <Member Id="P:Microsoft.Azure.Cosmos.ContainerProperties.ComputedProperties" />
       <Member Id="P:Microsoft.Azure.Cosmos.ContainerProperties.ConflictResolutionPolicy" />
@@ -534471,6 +534502,8 @@
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.EnableContentResponseOnWrite" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.EnableTcpConnectionEndpointRediscovery" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.FaultInjector" />
+      <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.FullTextStatisticsCacheMaxAge" />
+      <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.FullTextStatisticsCacheMaxEntries" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.GatewayModeMaxConnectionLimit" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.HttpClientFactory" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.IdleTcpConnectionTimeout" />
@@ -534482,10 +534515,12 @@
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.OpenTcpConnectionTimeout" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.PortReuseMode" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.PriorityLevel" />
+      <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.ReadConsistencyStrategy" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.RequestTimeout" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.Serializer" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.SerializerOptions" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.ServerCertificateCustomValidationCallback" />
+      <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.ThroughputBucket" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.TokenCredentialBackgroundRefreshInterval" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.UseSystemTextJsonSerializerWithOptions" />
       <Member Id="P:Microsoft.Azure.Cosmos.CosmosClientOptions.WebProxy" />
@@ -534503,7 +534538,10 @@
       <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetContactedRegions" />
       <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetFailedRequestCount" />
       <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetQueryMetrics" />
+      <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetRequestedRegions" />
+      <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetRespondedRegions" />
       <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.GetStartTimeUtc" />
+      <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.HedgingStarted" />
       <Member Id="M:Microsoft.Azure.Cosmos.CosmosDiagnostics.ToString" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.CosmosException" Id="T:Microsoft.Azure.Cosmos.CosmosException">
@@ -534708,6 +534746,8 @@
     <Type Name="Microsoft.Azure.Cosmos.FullTextPath" Id="T:Microsoft.Azure.Cosmos.FullTextPath">
       <Member Id="M:Microsoft.Azure.Cosmos.FullTextPath.#ctor" />
       <Member Id="M:Microsoft.Azure.Cosmos.FullTextPath.Equals(Microsoft.Azure.Cosmos.FullTextPath)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.FullTextPath.Equals(System.Object)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.FullTextPath.GetHashCode" />
       <Member Id="M:Microsoft.Azure.Cosmos.FullTextPath.ValidateFullTextPath" />
       <Member Id="P:Microsoft.Azure.Cosmos.FullTextPath.Language" />
       <Member Id="P:Microsoft.Azure.Cosmos.FullTextPath.Path" />
@@ -534791,6 +534831,7 @@
       <Member Id="P:Microsoft.Azure.Cosmos.ItemRequestOptions.IndexingDirective" />
       <Member Id="P:Microsoft.Azure.Cosmos.ItemRequestOptions.PostTriggers" />
       <Member Id="P:Microsoft.Azure.Cosmos.ItemRequestOptions.PreTriggers" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ItemRequestOptions.ReadConsistencyStrategy" />
       <Member Id="P:Microsoft.Azure.Cosmos.ItemRequestOptions.SessionToken" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.ItemResponse`1" Id="T:Microsoft.Azure.Cosmos.ItemResponse`1">
@@ -534911,6 +534952,10 @@
       <Member Id="F:Microsoft.Azure.Cosmos.PriorityLevel.High" />
       <Member Id="F:Microsoft.Azure.Cosmos.PriorityLevel.Low" />
     </Type>
+    <Type Name="Microsoft.Azure.Cosmos.QuantizerType" Id="T:Microsoft.Azure.Cosmos.QuantizerType">
+      <Member Id="F:Microsoft.Azure.Cosmos.QuantizerType.Product" />
+      <Member Id="F:Microsoft.Azure.Cosmos.QuantizerType.Spherical" />
+    </Type>
     <Type Name="Microsoft.Azure.Cosmos.QueryDefinition" Id="T:Microsoft.Azure.Cosmos.QueryDefinition">
       <Member Id="M:Microsoft.Azure.Cosmos.QueryDefinition.#ctor(System.String)" />
       <Member Id="M:Microsoft.Azure.Cosmos.QueryDefinition.GetQueryParameters" />
@@ -534933,6 +534978,7 @@
       <Member Id="P:Microsoft.Azure.Cosmos.QueryRequestOptions.PopulateIndexMetrics" />
       <Member Id="P:Microsoft.Azure.Cosmos.QueryRequestOptions.PopulateQueryAdvice" />
       <Member Id="P:Microsoft.Azure.Cosmos.QueryRequestOptions.QueryTextMode" />
+      <Member Id="P:Microsoft.Azure.Cosmos.QueryRequestOptions.ReadConsistencyStrategy" />
       <Member Id="P:Microsoft.Azure.Cosmos.QueryRequestOptions.ResponseContinuationTokenLimitInKb" />
       <Member Id="P:Microsoft.Azure.Cosmos.QueryRequestOptions.SessionToken" />
     </Type>
@@ -534941,9 +534987,17 @@
       <Member Id="F:Microsoft.Azure.Cosmos.QueryTextMode.None" />
       <Member Id="F:Microsoft.Azure.Cosmos.QueryTextMode.ParameterizedOnly" />
     </Type>
+    <Type Name="Microsoft.Azure.Cosmos.ReadConsistencyStrategy" Id="T:Microsoft.Azure.Cosmos.ReadConsistencyStrategy">
+      <Member Id="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.Eventual" />
+      <Member Id="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.GlobalStrong" />
+      <Member Id="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.LastCommittedSingleWriteRegion" />
+      <Member Id="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.LatestCommitted" />
+      <Member Id="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.Session" />
+    </Type>
     <Type Name="Microsoft.Azure.Cosmos.ReadManyRequestOptions" Id="T:Microsoft.Azure.Cosmos.ReadManyRequestOptions">
       <Member Id="M:Microsoft.Azure.Cosmos.ReadManyRequestOptions.#ctor" />
       <Member Id="P:Microsoft.Azure.Cosmos.ReadManyRequestOptions.ConsistencyLevel" />
+      <Member Id="P:Microsoft.Azure.Cosmos.ReadManyRequestOptions.ReadConsistencyStrategy" />
       <Member Id="P:Microsoft.Azure.Cosmos.ReadManyRequestOptions.SessionToken" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.Regions" Id="T:Microsoft.Azure.Cosmos.Regions">
@@ -534996,6 +535050,7 @@
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.MalaysiaSouth" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.MalaysiaWest" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.MexicoCentral" />
+      <Member Id="F:Microsoft.Azure.Cosmos.Regions.NetherlandsNortheast" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.NewZealandNorth" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.NorthCentralUS" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.NortheastUS5" />
@@ -535004,6 +535059,7 @@
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.NorwayWest" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.PolandCentral" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.QatarCentral" />
+      <Member Id="F:Microsoft.Azure.Cosmos.Regions.SaudiArabiaEast" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SingaporeCentral" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SingaporeNorth" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SouthAfricaNorth" />
@@ -535011,6 +535067,7 @@
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SouthCentralUS" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SouthCentralUS2" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SoutheastAsia" />
+      <Member Id="F:Microsoft.Azure.Cosmos.Regions.SoutheastAsia3" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SoutheastUS" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SoutheastUS3" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.SoutheastUS5" />
@@ -535033,16 +535090,36 @@
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USGovTexas" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USGovVirginia" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USNatEast" />
+      <Member Id="F:Microsoft.Azure.Cosmos.Regions.USNatNorth" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USNatWest" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USSecEast" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USSecWest" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.USSecWestCentral" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestCentralUS" />
+      <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestCentralUSFRE" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestEurope" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestIndia" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestUS" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestUS2" />
       <Member Id="F:Microsoft.Azure.Cosmos.Regions.WestUS3" />
+    </Type>
+    <Type Name="Microsoft.Azure.Cosmos.RequestedRegion" Id="T:Microsoft.Azure.Cosmos.RequestedRegion">
+      <Member Id="M:Microsoft.Azure.Cosmos.RequestedRegion.#ctor(System.String,Microsoft.Azure.Cosmos.RequestedRegionReason)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.RequestedRegion.Equals(Microsoft.Azure.Cosmos.RequestedRegion)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.RequestedRegion.Equals(System.Object)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.RequestedRegion.GetHashCode" />
+      <Member Id="M:Microsoft.Azure.Cosmos.RequestedRegion.ToString" />
+      <Member Id="P:Microsoft.Azure.Cosmos.RequestedRegion.Reason" />
+      <Member Id="P:Microsoft.Azure.Cosmos.RequestedRegion.RegionName" />
+    </Type>
+    <Type Name="Microsoft.Azure.Cosmos.RequestedRegionReason" Id="T:Microsoft.Azure.Cosmos.RequestedRegionReason">
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.CircuitBreakerProbe" />
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.Hedging" />
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.Initial" />
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.OperationRetry" />
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.RegionFailover" />
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.TransportRetry" />
+      <Member Id="F:Microsoft.Azure.Cosmos.RequestedRegionReason.Unknown" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.RequestHandler" Id="T:Microsoft.Azure.Cosmos.RequestHandler">
       <Member Id="M:Microsoft.Azure.Cosmos.RequestHandler.#ctor" />
@@ -535071,6 +535148,7 @@
       <Member Id="P:Microsoft.Azure.Cosmos.RequestOptions.IfNoneMatchEtag" />
       <Member Id="P:Microsoft.Azure.Cosmos.RequestOptions.PriorityLevel" />
       <Member Id="P:Microsoft.Azure.Cosmos.RequestOptions.Properties" />
+      <Member Id="P:Microsoft.Azure.Cosmos.RequestOptions.ThroughputBucket" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.Response`1" Id="T:Microsoft.Azure.Cosmos.Response`1">
       <Member Id="M:Microsoft.Azure.Cosmos.Response`1.#ctor" />
@@ -535273,6 +535351,7 @@
       <Member Id="M:Microsoft.Azure.Cosmos.VectorIndexPath.#ctor" />
       <Member Id="P:Microsoft.Azure.Cosmos.VectorIndexPath.IndexingSearchListSize" />
       <Member Id="P:Microsoft.Azure.Cosmos.VectorIndexPath.Path" />
+      <Member Id="P:Microsoft.Azure.Cosmos.VectorIndexPath.QuantizerType" />
       <Member Id="P:Microsoft.Azure.Cosmos.VectorIndexPath.Type" />
       <Member Id="P:Microsoft.Azure.Cosmos.VectorIndexPath.VectorIndexShardKey" />
     </Type>
@@ -535557,6 +535636,9 @@
     <Type Name="Microsoft.Azure.Cosmos.FaultInjection.IFaultInjector" Id="T:Microsoft.Azure.Cosmos.FaultInjection.IFaultInjector" />
   </Namespace>
   <Namespace Name="Microsoft.Azure.Cosmos.Fluent">
+    <Type Name="Microsoft.Azure.Cosmos.Fluent.ChangeFeedPolicyDefinition" Id="T:Microsoft.Azure.Cosmos.Fluent.ChangeFeedPolicyDefinition">
+      <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ChangeFeedPolicyDefinition.Attach" />
+    </Type>
     <Type Name="Microsoft.Azure.Cosmos.Fluent.ClientEncryptionPolicyDefinition" Id="T:Microsoft.Azure.Cosmos.Fluent.ClientEncryptionPolicyDefinition">
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ClientEncryptionPolicyDefinition.Attach" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ClientEncryptionPolicyDefinition.WithIncludedPath(Microsoft.Azure.Cosmos.ClientEncryptionIncludedPath)" />
@@ -535583,6 +535665,7 @@
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.CreateAsync(System.Nullable{System.Int32},System.Threading.CancellationToken)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.CreateIfNotExistsAsync(Microsoft.Azure.Cosmos.ThroughputProperties,System.Threading.CancellationToken)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.CreateIfNotExistsAsync(System.Nullable{System.Int32},System.Threading.CancellationToken)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.WithChangeFeedPolicy(System.TimeSpan)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.WithClientEncryptionPolicy" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.WithClientEncryptionPolicy(System.Int32)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.ContainerBuilder.WithConflictResolution" />
@@ -535625,10 +535708,12 @@
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithHttpClientFactory(System.Func{System.Net.Http.HttpClient})" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithLimitToEndpoint(System.Boolean)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithPriorityLevel(Microsoft.Azure.Cosmos.PriorityLevel)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithReadConsistencyStrategy(Microsoft.Azure.Cosmos.ReadConsistencyStrategy)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithRequestTimeout(System.TimeSpan)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithSerializerOptions(Microsoft.Azure.Cosmos.CosmosSerializationOptions)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithSystemTextJsonSerializerOptions(System.Text.Json.JsonSerializerOptions)" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithThrottlingRetryOptions(System.TimeSpan,System.Int32)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.Fluent.CosmosClientBuilder.WithThroughputBucket(System.Int32)" />
     </Type>
     <Type Name="Microsoft.Azure.Cosmos.Fluent.FullTextIndexDefinition`1" Id="T:Microsoft.Azure.Cosmos.Fluent.FullTextIndexDefinition`1">
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.FullTextIndexDefinition`1.#ctor(`0,System.Action{Microsoft.Azure.Cosmos.FullTextIndexPath})" />
@@ -535672,6 +535757,7 @@
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.VectorIndexDefinition`1.#ctor(`0,System.Action{Microsoft.Azure.Cosmos.VectorIndexPath})" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.VectorIndexDefinition`1.Attach" />
       <Member Id="M:Microsoft.Azure.Cosmos.Fluent.VectorIndexDefinition`1.Path(System.String,Microsoft.Azure.Cosmos.VectorIndexType)" />
+      <Member Id="M:Microsoft.Azure.Cosmos.Fluent.VectorIndexDefinition`1.WithQuantizerType(Microsoft.Azure.Cosmos.QuantizerType)" />
     </Type>
   </Namespace>
   <Namespace Name="Microsoft.Azure.Cosmos.Linq">

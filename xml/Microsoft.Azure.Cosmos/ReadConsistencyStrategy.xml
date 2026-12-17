@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
     <AssemblyVersion>3.59.0.0</AssemblyVersion>
+    <AssemblyVersion>3.65.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Enum</BaseTypeName>
@@ -19,7 +20,7 @@
     <remarks>
       <para>
             When set, <see cref="T:Microsoft.Azure.Cosmos.ReadConsistencyStrategy" /> takes precedence over <see cref="T:Microsoft.Azure.Cosmos.ConsistencyLevel" />
-            for read and query operations. The strategy is honored in Direct connectivity mode.
+            for read and query operations.
             </para>
       <para>
         <see cref="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.GlobalStrong" /> is only valid for accounts configured with Strong consistency.
@@ -37,6 +38,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ReadConsistencyStrategy</ReturnType>
@@ -60,6 +62,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ReadConsistencyStrategy</ReturnType>
@@ -69,6 +72,34 @@
         <summary>
             Quorum read with GCLSN barrier - returns the latest version across all regions.
             Only valid for accounts configured with Strong consistency.
+            </summary>
+      </Docs>
+    </Member>
+    <Member MemberName="LastCommittedSingleWriteRegion">
+      <MemberSignature Language="C#" Value="LastCommittedSingleWriteRegion" />
+      <MemberSignature Language="ILAsm" Value=".field public static literal valuetype Microsoft.Azure.Cosmos.ReadConsistencyStrategy LastCommittedSingleWriteRegion = int32(5)" />
+      <MemberSignature Language="DocId" Value="F:Microsoft.Azure.Cosmos.ReadConsistencyStrategy.LastCommittedSingleWriteRegion" />
+      <MemberSignature Language="VB.NET" Value="LastCommittedSingleWriteRegion" />
+      <MemberSignature Language="F#" Value="LastCommittedSingleWriteRegion = 5" Usage="Microsoft.Azure.Cosmos.ReadConsistencyStrategy.LastCommittedSingleWriteRegion" />
+      <MemberType>Field</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Azure.Cosmos.ReadConsistencyStrategy</ReturnType>
+      </ReturnValue>
+      <MemberValue>5</MemberValue>
+      <Docs>
+        <summary>
+            This strategy is designed for single-master accounts only.
+            In single-master accounts, each physical partition has a designated hub (primary) replica
+            in the write region. When a read encounters a 404/1002 (ReadSessionNotAvailable), the SDK
+            retries by routing the request to the partition-set level hub region using the
+            <c>x-ms-cosmos-hub-region-processing-only</c> header. If the hub replica is in a different
+            region than expected (403/3 WriteForbidden), the SDK discovers and retries on the actual hub.
+            Returns the latest committed version from the hub (write) region, ensuring reads
+            reflect the most recent writes regardless of which region the client is connected to.
             </summary>
       </Docs>
     </Member>
@@ -82,6 +113,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ReadConsistencyStrategy</ReturnType>
@@ -104,6 +136,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ReadConsistencyStrategy</ReturnType>

@@ -13,6 +13,7 @@
     <AssemblyVersion>3.47.0.0</AssemblyVersion>
     <AssemblyVersion>3.58.0.0</AssemblyVersion>
     <AssemblyVersion>3.59.0.0</AssemblyVersion>
+    <AssemblyVersion>3.65.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -34,8 +35,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessor</ReturnType>
@@ -58,8 +59,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -85,8 +86,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -102,6 +103,60 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="WithInMemoryLeaseContainer">
+      <MemberSignature Language="C#" Value="public virtual Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder WithInMemoryLeaseContainer (System.IO.MemoryStream leaseState);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder WithInMemoryLeaseContainer(class System.IO.MemoryStream leaseState) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder.WithInMemoryLeaseContainer(System.IO.MemoryStream)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function WithInMemoryLeaseContainer (leaseState As MemoryStream) As ChangeFeedProcessorBuilder" />
+      <MemberSignature Language="F#" Value="abstract member WithInMemoryLeaseContainer : System.IO.MemoryStream -&gt; Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder&#xA;override this.WithInMemoryLeaseContainer : System.IO.MemoryStream -&gt; Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder" Usage="changeFeedProcessorBuilder.WithInMemoryLeaseContainer leaseState" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="leaseState" Type="System.IO.MemoryStream" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="leaseState">
+            A <see cref="T:System.IO.MemoryStream" /> that serves as both input and output for lease state.
+            If the stream contains data, leases are deserialized and used to initialize the container.
+            When the processor stops, the current lease state is serialized back into this stream.
+            The stream must be writable and expandable (for example, created via <c>new MemoryStream()</c>).
+            A fixed-size stream such as <c>new MemoryStream(byte[])</c> will fail at shutdown if the
+            serialized lease state exceeds the original buffer capacity.
+            A <see cref="T:System.IO.MemoryStream" /> is required (rather than the base <see cref="T:System.IO.Stream" /> type) so that
+            the lease state can be trimmed via <see cref="M:System.IO.MemoryStream.SetLength(System.Int64)" /> when a new snapshot is smaller
+            than the previously persisted one. To integrate with <see cref="T:System.IO.Stream" />-based persistence
+            (e.g., a file or blob), call <see cref="M:System.IO.MemoryStream.ToArray" /> after <see cref="M:Microsoft.Azure.Cosmos.ChangeFeedProcessor.StopAsync" />
+            to obtain the persisted bytes; create an expandable
+            <see cref="T:System.IO.MemoryStream" /> (<c>new MemoryStream()</c>), write the bytes into it, set
+            <see cref="P:System.IO.Stream.Position" /> back to 0, and pass it to this method.
+            </param>
+        <summary>
+            Uses an in-memory container to maintain state of the leases, optionally initialized from a <see cref="T:System.IO.MemoryStream" />
+            containing previously persisted lease state.
+            
+            When the processor is stopped via <see cref="M:Microsoft.Azure.Cosmos.ChangeFeedProcessor.StopAsync" />, the current lease state
+            is automatically written back to the same <paramref name="leaseState" /> stream, allowing the state to be
+            restored when creating a new processor instance.
+            
+            Using an in-memory container restricts the scaling capability to just the instance running the current processor.
+            </summary>
+        <returns>The instance of <see cref="T:Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder" /> to use.</returns>
+        <remarks>
+          <para>
+            <see cref="M:Microsoft.Azure.Cosmos.ChangeFeedProcessor.StopAsync" /> must not be invoked concurrently from multiple threads; the
+            in-memory container expects a single shutdown call and does not synchronize concurrent writers to
+            <paramref name="leaseState" />.
+            </para>
+        </remarks>
+        <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="leaseState" /> is null.</exception>
+      </Docs>
+    </Member>
     <Member MemberName="WithInstanceName">
       <MemberSignature Language="C#" Value="public Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder WithInstanceName (string instanceName);" />
       <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder WithInstanceName(string instanceName) cil managed" />
@@ -111,8 +166,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -142,8 +197,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -169,8 +224,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -200,8 +255,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -227,8 +282,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -254,8 +309,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -281,8 +336,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>
@@ -310,8 +365,8 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
-        <AssemblyVersion>3.58.0.0</AssemblyVersion>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Microsoft.Azure.Cosmos.ChangeFeedProcessorBuilder</ReturnType>

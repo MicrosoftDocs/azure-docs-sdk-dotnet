@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
     <AssemblyVersion>3.59.0.0</AssemblyVersion>
+    <AssemblyVersion>3.65.0.0</AssemblyVersion>
   </AssemblyInfo>
   <TypeParameters>
     <TypeParameter Name="T" />
@@ -21,7 +22,10 @@
             The typed response that contains the current, previous, and metadata change feed resource when <see cref="T:Microsoft.Azure.Cosmos.ChangeFeedMode" /> is initialized to <see cref="P:Microsoft.Azure.Cosmos.ChangeFeedMode.AllVersionsAndDeletes" />.
             </summary>
     <remarks>
-      <see cref="T:Microsoft.Azure.Cosmos.ChangeFeedItem`1" /> is an optional helper class that uses Newtonsoft serialization libraries. Users are welcome to create their own custom helper class.</remarks>
+      <see cref="T:Microsoft.Azure.Cosmos.ChangeFeedItem`1" /> is an optional helper class that uses Newtonsoft serialization libraries. Users are welcome to create their own custom helper class.
+            Property setters are public to support deserialization by both Newtonsoft.Json and System.Text.Json,
+            as well as to allow users to construct instances for testing purposes.
+            </remarks>
     <example>
       <code><![CDATA[
             public class ToDoActivity
@@ -35,7 +39,7 @@
             PartitionKey partitionKey = new PartitionKey(@"learning");
             ChangeFeedStartFrom changeFeedStartFrom = ChangeFeedStartFrom.Now(FeedRange.FromPartitionKey(partitionKey));
             
-            using (FeedIterator<ChangeFeedItem<ToDoActivity>> feedIterator = container.GetChangeFeedIterator<ChangeFeedItemChanges<ToDoActivity>>(
+            using (FeedIterator<ChangeFeedItem<ToDoActivity>> feedIterator = container.GetChangeFeedIterator<ChangeFeedItem<ToDoActivity>>(
                 changeFeedStartFrom: changeFeedStartFrom,
                 changeFeedMode: changeFeedMode))
             {
@@ -69,6 +73,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters />
       <Docs>
@@ -86,6 +91,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
         <Attribute>
@@ -119,6 +125,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
         <Attribute>
@@ -151,6 +158,7 @@
       <AssemblyInfo>
         <AssemblyName>Microsoft.Azure.Cosmos.Client</AssemblyName>
         <AssemblyVersion>3.59.0.0</AssemblyVersion>
+        <AssemblyVersion>3.65.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
         <Attribute>
