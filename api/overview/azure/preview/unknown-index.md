@@ -1,4 +1,6 @@
 | Reference | Package | Source |
 |---|---|---|
+|[unknown](resourcemanager.costmanagement.priceestimation-readme.md)|[Azure.ResourceManager.CostManagement.PriceEstimation](https://www.nuget.org/packages/Azure.ResourceManager.CostManagement.PriceEstimation)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/costmanagement/Azure.ResourceManager.CostManagement.PriceEstimation)|
 |[unknown](resourcemanager.digitalassets-readme.md)|[Azure.ResourceManager.DigitalAssets](https://www.nuget.org/packages/Azure.ResourceManager.DigitalAssets)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/digitalassets/Azure.ResourceManager.DigitalAssets)|
 |[unknown](resourcemanager.edgeoperator-readme.md)|[Azure.ResourceManager.EdgeOperator](https://www.nuget.org/packages/Azure.ResourceManager.EdgeOperator)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/edgeoperator/Azure.ResourceManager.EdgeOperator)|
+|[unknown](resourcemanager.windows365.serviceconnector-readme.md)|[Azure.ResourceManager.Windows365.ServiceConnector](https://www.nuget.org/packages/Azure.ResourceManager.Windows365.ServiceConnector)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/windows365/Azure.ResourceManager.Windows365.ServiceConnector)|
