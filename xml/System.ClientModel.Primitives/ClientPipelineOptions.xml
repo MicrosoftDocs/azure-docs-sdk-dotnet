@@ -30,6 +30,7 @@
     <AssemblyVersion>1.16.0.0</AssemblyVersion>
     <AssemblyVersion>1.17.0.0</AssemblyVersion>
     <AssemblyVersion>1.17.1.0</AssemblyVersion>
+    <AssemblyVersion>1.18.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -55,7 +56,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters />
       <Docs>
@@ -74,7 +75,7 @@
       <MemberType>Constructor</MemberType>
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="section" Type="Microsoft.Extensions.Configuration.IConfigurationSection" Index="0" FrameworkAlternate="azure-dotnet" />
@@ -97,7 +98,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -133,6 +134,44 @@
             is <c>null</c>.</exception>
       </Docs>
     </Member>
+    <Member MemberName="AddProxy&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public void AddProxy&lt;T&gt; (System.ClientModel.Primitives.PersistableModelProxy&lt;T&gt; proxy);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance void AddProxy&lt;T&gt;(class System.ClientModel.Primitives.PersistableModelProxy`1&lt;!!T&gt; proxy) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.ClientPipelineOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" />
+      <MemberSignature Language="VB.NET" Value="Public Sub AddProxy(Of T) (proxy As PersistableModelProxy(Of T))" />
+      <MemberSignature Language="F#" Value="member this.AddProxy : System.ClientModel.Primitives.PersistableModelProxy&lt;'T&gt; -&gt; unit" Usage="clientPipelineOptions.AddProxy proxy" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T" />
+      </TypeParameters>
+      <Parameters>
+        <Parameter Name="proxy" Type="System.ClientModel.Primitives.PersistableModelProxy&lt;T&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <typeparam name="T">The model type the proxy handles.</typeparam>
+        <param name="proxy">The proxy to add.</param>
+        <summary>
+            Adds a proxy that reads and writes models of type <typeparamref name="T" />, and the types derived from it,
+            for clients constructed with these options.
+            </summary>
+        <remarks>
+            A client applies these proxies to the <see cref="T:System.ClientModel.Primitives.ModelReaderWriterOptions" /> it uses to read and write models
+            by calling <see cref="M:System.ClientModel.Primitives.ClientPipelineOptions.TryCreateModelReaderWriterOptions(System.String,System.ClientModel.Primitives.ModelReaderWriterOptions@)" /> when it's
+            constructed. See <see cref="M:System.ClientModel.Primitives.ModelReaderWriterOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" /> for how proxies are
+            matched to models. Proxies can't be added once these options are frozen.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="proxy" /> is null.</exception>
+        <exception cref="T:System.InvalidOperationException">These options are frozen.</exception>
+      </Docs>
+    </Member>
     <Member MemberName="AssertNotFrozen">
       <MemberSignature Language="C#" Value="protected void AssertNotFrozen ();" />
       <MemberSignature Language="ILAsm" Value=".method familyhidebysig instance void AssertNotFrozen() cil managed" />
@@ -143,7 +182,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -170,7 +209,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.ClientLoggingOptions</ReturnType>
@@ -193,7 +232,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.ClientPipelineOptions</ReturnType>
@@ -223,7 +262,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Boolean&gt;</ReturnType>
@@ -247,7 +286,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -272,7 +311,7 @@
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Boolean</ReturnType>
@@ -303,7 +342,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.PipelinePolicy</ReturnType>
@@ -330,7 +369,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.TimeSpan&gt;</ReturnType>
@@ -353,7 +392,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.PipelinePolicy</ReturnType>
@@ -380,7 +419,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.PipelineTransport</ReturnType>
@@ -395,6 +434,51 @@
             In most cases, this property will be set to an instance of
             <see cref="T:System.ClientModel.Primitives.HttpClientPipelineTransport" />.
             </remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="TryCreateModelReaderWriterOptions">
+      <MemberSignature Language="C#" Value="public bool TryCreateModelReaderWriterOptions (string format, out System.ClientModel.Primitives.ModelReaderWriterOptions? options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance bool TryCreateModelReaderWriterOptions(string format, [out] class System.ClientModel.Primitives.ModelReaderWriterOptions&amp; options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.ClientPipelineOptions.TryCreateModelReaderWriterOptions(System.String,System.ClientModel.Primitives.ModelReaderWriterOptions@)" />
+      <MemberSignature Language="VB.NET" Value="Public Function TryCreateModelReaderWriterOptions (format As String, ByRef options As ModelReaderWriterOptions) As Boolean" />
+      <MemberSignature Language="F#" Value="member this.TryCreateModelReaderWriterOptions : string * ModelReaderWriterOptions -&gt; bool" Usage="clientPipelineOptions.TryCreateModelReaderWriterOptions (format, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="format" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" RefType="out" Index="1" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="format">The format of the new options. Generated clients pass <c>"W"</c>, the wire format.</param>
+        <param name="options">When this method returns <c>true</c>, the new options; otherwise, <c>null</c>.</param>
+        <summary>
+            Creates the <see cref="T:System.ClientModel.Primitives.ModelReaderWriterOptions" /> a client uses to read and write models, with the proxies
+            added to these options.
+            </summary>
+        <returns>
+          <c>true</c> if proxies were added to these options; otherwise, <c>false</c>.</returns>
+        <remarks>
+            A client calls this method once, when it's constructed, and uses the returned options for all of its operations.
+            The options can be shared by concurrent operations, so the client doesn't need to call this method again. When
+            proxies were added, it returns <c>true</c> and a new instance with the proxies in the order they were added;
+            proxies added to these options afterward don't affect that instance. When no proxies were added, it returns
+            <c>false</c>, and the client can keep using the static options it shares with other clients instead of creating
+            its own.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="format" /> is null.</exception>
       </Docs>
     </Member>
   </Members>

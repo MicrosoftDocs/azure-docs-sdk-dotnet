@@ -1,0 +1,340 @@
+<Type Name="PersistableModelProxy&lt;T&gt;" FullName="System.ClientModel.Primitives.PersistableModelProxy&lt;T&gt;">
+  <TypeSignature Language="C#" Value="public abstract class PersistableModelProxy&lt;T&gt; : System.ClientModel.Primitives.IJsonModel&lt;T&gt;, System.ClientModel.Primitives.IPersistableModel&lt;T&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi abstract beforefieldinit PersistableModelProxy`1&lt;T&gt; extends System.Object implements class System.ClientModel.Primitives.IJsonModel`1&lt;!T&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;!T&gt;" />
+  <TypeSignature Language="DocId" Value="T:System.ClientModel.Primitives.PersistableModelProxy`1" />
+  <TypeSignature Language="VB.NET" Value="Public MustInherit Class PersistableModelProxy(Of T)&#xA;Implements IJsonModel(Of T), IPersistableModel(Of T)" />
+  <TypeSignature Language="F#" Value="type PersistableModelProxy&lt;'T&gt; = class&#xA;    interface IJsonModel&lt;'T&gt;&#xA;    interface IPersistableModel&lt;'T&gt;" />
+  <AssemblyInfo>
+    <AssemblyName>System.ClientModel</AssemblyName>
+    <AssemblyVersion>1.18.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <TypeParameters>
+    <TypeParameter Name="T" />
+  </TypeParameters>
+  <Base>
+    <BaseTypeName>System.Object</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IJsonModel&lt;T&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <typeparam name="T">The model type this proxy handles.</typeparam>
+    <summary>
+            A proxy that reads and writes <typeparamref name="T" /> and the types derived from it in place of the
+            models' own serialization.
+            </summary>
+    <remarks>
+            Implement <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" /> and
+            <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" /> to write and read JSON. They are used on every
+            path, including nested models, collections, and <see cref="T:System.ClientModel.Primitives.JsonModelConverter" />, and by default
+            <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" /> and <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" /> use
+            them too. To support another format, override those methods and <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />.
+            <para>
+            Add a proxy with <see cref="M:System.ClientModel.Primitives.ModelReaderWriterOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" />, or with
+            <see cref="M:System.ClientModel.Primitives.ClientPipelineOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" /> for clients constructed with those
+            options. A proxy is considered for <typeparamref name="T" /> and every type derived from it. By default it handles
+            every such model and payload; override the <c>CanHandle</c> methods to select the models and payloads it
+            handles. Proxy implementations must not retain per-operation state. While a proxy reads or writes,
+            <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" /> returns the model it is handling. To fall back to a model's
+            own serialization, call the model's methods directly: passing the model or payload a proxy is handling back
+            to <see cref="T:System.ClientModel.Primitives.ModelReaderWriter" /> with the same options throws <see cref="T:System.InvalidOperationException" />,
+            because it would select the same proxy again.
+            </para><para>
+            Every method receives the options supplied by the caller, so derived options types and custom flags are
+            preserved.
+            </para><para>
+            This class is unrelated to <see cref="T:System.ClientModel.Primitives.PersistableModelProxyAttribute" />, which names the type to create when
+            reading an abstract model.
+            </para></remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="protected PersistableModelProxy ();" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig specialname rtspecialname instance void .ctor() cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.#ctor" />
+      <MemberSignature Language="VB.NET" Value="Protected Sub New ()" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters />
+      <Docs>
+        <summary>
+            Initializes a new instance of <see cref="T:System.ClientModel.Primitives.PersistableModelProxy`1" />.
+            </summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="CanHandle">
+      <MemberSignature Language="C#" Value="public virtual bool CanHandle (ReadOnlyMemory&lt;byte&gt; data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance bool CanHandle(valuetype System.ReadOnlyMemory`1&lt;unsigned int8&gt; data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(System.ReadOnlyMemory{System.Byte},System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function CanHandle (data As ReadOnlyMemory(Of Byte), options As ModelReaderWriterOptions) As Boolean" />
+      <MemberSignature Language="F#" Value="abstract member CanHandle : ReadOnlyMemory&lt;byte&gt; * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; bool&#xA;override this.CanHandle : ReadOnlyMemory&lt;byte&gt; * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; bool" Usage="persistableModelProxy.CanHandle (data, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.ReadOnlyMemory&lt;System.Byte&gt;" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data">The data to inspect.</param>
+        <param name="options">The <see cref="T:System.ClientModel.Primitives.ModelReaderWriterOptions" /> in effect for the current operation.</param>
+        <summary>
+            Determines whether this proxy handles reading from the specified binary data.
+            </summary>
+        <returns>True if this proxy handles the data; otherwise, false.</returns>
+        <remarks>
+            Reads through <see cref="T:System.ClientModel.Primitives.ModelReaderWriter" /> call this overload. For JSON, the default implementation creates a
+            reader positioned at the start of the value and returns the result of
+            <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(System.Text.Json.Utf8JsonReader,System.ClientModel.Primitives.ModelReaderWriterOptions)" />, so a JSON proxy overrides only that overload to
+            select payloads on every read path. For other formats, and for empty data, it returns true. Override this
+            overload to inspect payloads in another format.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="options" /> is null.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="CanHandle">
+      <MemberSignature Language="C#" Value="public virtual bool CanHandle (System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance bool CanHandle(valuetype System.Text.Json.Utf8JsonReader reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(System.Text.Json.Utf8JsonReader,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function CanHandle (reader As Utf8JsonReader, options As ModelReaderWriterOptions) As Boolean" />
+      <MemberSignature Language="F#" Value="abstract member CanHandle : System.Text.Json.Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; bool&#xA;override this.CanHandle : System.Text.Json.Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; bool" Usage="persistableModelProxy.CanHandle (reader, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader">A copy of the JSON reader, positioned at the start of the element.</param>
+        <param name="options">The <see cref="T:System.ClientModel.Primitives.ModelReaderWriterOptions" /> in effect for the current operation.</param>
+        <summary>
+            Determines whether this proxy handles reading from the specified JSON reader.
+            Override to inspect the JSON (e.g. check a discriminator property) and return false
+            if this proxy should not handle deserialization.
+            Default returns true.
+            </summary>
+        <returns>True if this proxy handles the data; otherwise, false.</returns>
+        <remarks>
+            Every JSON read path consults this overload: collection items and <see cref="T:System.ClientModel.Primitives.JsonModelConverter" /> call it
+            directly, and other reads through <see cref="T:System.ClientModel.Primitives.ModelReaderWriter" /> call it through the default
+            <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(System.ReadOnlyMemory{System.Byte},System.ClientModel.Primitives.ModelReaderWriterOptions)" />. The reader is passed by value, so
+            advancing it to inspect the JSON doesn't change the position of the caller's reader.
+            </remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="CanHandle">
+      <MemberSignature Language="C#" Value="public virtual bool CanHandle (T model, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance bool CanHandle(!T model, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(`0,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function CanHandle (model As T, options As ModelReaderWriterOptions) As Boolean" />
+      <MemberSignature Language="F#" Value="abstract member CanHandle : 'T * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; bool&#xA;override this.CanHandle : 'T * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; bool" Usage="persistableModelProxy.CanHandle (model, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Boolean</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="model" Type="T" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="model">The model instance to check.</param>
+        <param name="options">The <see cref="T:System.ClientModel.Primitives.ModelReaderWriterOptions" /> in effect for the current operation.</param>
+        <summary>
+            Determines whether this proxy handles the specified model instance on the write path.
+            Default returns true.
+            </summary>
+        <returns>True if this proxy handles the model; otherwise, false.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Create">
+      <MemberSignature Language="C#" Value="public virtual T Create (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance !T Create(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function Create (data As BinaryData, options As ModelReaderWriterOptions) As T" />
+      <MemberSignature Language="F#" Value="abstract member Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; 'T&#xA;override this.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; 'T" Usage="persistableModelProxy.Create (data, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>T</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data">The serialized model.</param>
+        <param name="options">The options for the operation.</param>
+        <summary>
+            Creates a model from the supplied data.
+            </summary>
+        <returns>The deserialized model.</returns>
+        <remarks>
+            The default implementation reads JSON with <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />,
+            passing a reader positioned at the start of the value, and throws <see cref="T:System.FormatException" /> for other formats.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="data" /> or <paramref name="options" /> is null.</exception>
+        <exception cref="T:System.FormatException">The proxy does not support the requested <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Format" />.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="Create">
+      <MemberSignature Language="C#" Value="public abstract T Create (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance !T Create(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public MustOverride Function Create (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As T" />
+      <MemberSignature Language="F#" Value="abstract member Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; 'T" Usage="persistableModelProxy.Create (reader, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>T</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader">The reader, positioned at the start of the value.</param>
+        <param name="options">The options for the operation.</param>
+        <summary>
+            Creates a model from the JSON value at the current position of the reader.
+            </summary>
+        <returns>The deserialized model.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="GetFormatFromOptions">
+      <MemberSignature Language="C#" Value="public virtual string GetFormatFromOptions (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance string GetFormatFromOptions(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function GetFormatFromOptions (options As ModelReaderWriterOptions) As String" />
+      <MemberSignature Language="F#" Value="abstract member GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string&#xA;override this.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string" Usage="persistableModelProxy.GetFormatFromOptions options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options">The options for the operation.</param>
+        <summary>
+            Gets the format used by the proxy for the supplied options.
+            </summary>
+        <returns>The serialization format.</returns>
+        <remarks>
+            The default implementation returns <c>"J"</c>, the JSON format.
+            </remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Write">
+      <MemberSignature Language="C#" Value="public virtual BinaryData Write (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class System.BinaryData Write(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function Write (options As ModelReaderWriterOptions) As BinaryData" />
+      <MemberSignature Language="F#" Value="abstract member Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="persistableModelProxy.Write options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options">The options for the operation.</param>
+        <summary>
+            Writes the original model supplied through <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" />.
+            </summary>
+        <returns>The serialized model.</returns>
+        <remarks>
+            The default implementation writes JSON with <see cref="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" /> and
+            throws <see cref="T:System.FormatException" /> for other formats.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="options" /> is null.</exception>
+        <exception cref="T:System.FormatException">The proxy does not support the requested <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Format" />.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="Write">
+      <MemberSignature Language="C#" Value="public abstract void Write (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance void Write(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public MustOverride Sub Write (writer As Utf8JsonWriter, options As ModelReaderWriterOptions)" />
+      <MemberSignature Language="F#" Value="abstract member Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="persistableModelProxy.Write (writer, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer">The writer to write the JSON to.</param>
+        <param name="options">The options for the operation.</param>
+        <summary>
+            Writes the original model supplied through <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" /> as JSON.
+            </summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

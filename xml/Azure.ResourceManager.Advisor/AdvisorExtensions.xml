@@ -827,6 +827,96 @@
           <paramref name="client" /> is null. </exception>
       </Docs>
     </Member>
+    <Member MemberName="GetAdvisorRecommendations">
+      <MemberSignature Language="C#" Value="public static Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt; GetAdvisorRecommendations (this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string filter = default, Azure.ResourceManager.Advisor.Models.RecommendationListMode? mode = default, int? top = default, string skipToken = default, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Pageable`1&lt;class Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt; GetAdvisorRecommendations(class Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string filter, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.Advisor.Models.RecommendationListMode&gt; mode, valuetype System.Nullable`1&lt;int32&gt; top, string skipToken, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorRecommendations(Azure.ResourceManager.Resources.SubscriptionResource,System.String,System.Nullable{Azure.ResourceManager.Advisor.Models.RecommendationListMode},System.Nullable{System.Int32},System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorRecommendations (subscriptionResource As SubscriptionResource, Optional filter As String = Nothing, Optional mode As Nullable(Of RecommendationListMode) = Nothing, Optional top As Nullable(Of Integer) = Nothing, Optional skipToken As String = Nothing, Optional cancellationToken As CancellationToken = Nothing) As Pageable(Of AdvisorRecommendationResource)" />
+      <MemberSignature Language="F#" Value="static member GetAdvisorRecommendations : Azure.ResourceManager.Resources.SubscriptionResource * string * Nullable&lt;Azure.ResourceManager.Advisor.Models.RecommendationListMode&gt; * Nullable&lt;int&gt; * string * System.Threading.CancellationToken -&gt; Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorRecommendations (subscriptionResource, filter, mode, top, skipToken, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="subscriptionResource" Type="Azure.ResourceManager.Resources.SubscriptionResource" RefType="this" />
+        <Parameter Name="filter" Type="System.String" />
+        <Parameter Name="mode" Type="System.Nullable&lt;Azure.ResourceManager.Advisor.Models.RecommendationListMode&gt;" />
+        <Parameter Name="top" Type="System.Nullable&lt;System.Int32&gt;" />
+        <Parameter Name="skipToken" Type="System.String" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="subscriptionResource"> The <see cref="T:Azure.ResourceManager.Resources.SubscriptionResource" /> the method will execute against. </param>
+        <param name="filter">
+            The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)', 'SubCategory', 'RetirementDate', '[RecommendationStatus](#recommendationStatus)', 'Criticality'] with operators ['eq', 'and', 'or', 'lt', 'gt', 'le', 'ge']&lt;br&gt;.
+            &lt;br&gt;<b>Note:</b> `Control` is a legacy filter property and will be deprecated in the future. Please use `SubCategory` for filtering recommendation subcategory.&lt;br&gt;
+            &lt;br&gt;<b>Note:</b> `RecommendationStatus` filter is available from API Version 2026-02-01-preview and onwards.&lt;br&gt;
+            &lt;br&gt;<b>Note:</b> `Criticality` filter is available from API Version 2026-08-01-preview and onwards.&lt;br&gt;
+            &lt;br&gt;Valid options for SubCategory:&lt;br&gt;['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;
+            &lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'&lt;br&gt;-$filter=SubCategory eq 'ServiceUpgradeAndRetirement' and RetirementDate le '2028-01-01' and RetirementDate ge '2024-01-01'&lt;br&gt;-$filter=Criticality eq 'Critical'
+            </param>
+        <param name="mode"> The recommendation retrieval mode. </param>
+        <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
+        <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
+        <param name="cancellationToken"> The cancellation token to use. </param>
+        <summary>
+            Obtains recommendations for a subscription.
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorSubscriptionResource.GetAdvisorRecommendations(System.String,System.Nullable{Azure.ResourceManager.Advisor.Models.RecommendationListMode},System.Nullable{System.Int32},System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
+        <returns> A collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorRecommendationResource" /> that may take multiple service requests to iterate over. </returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="subscriptionResource" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="GetAdvisorRecommendationsAsync">
+      <MemberSignature Language="C#" Value="public static Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt; GetAdvisorRecommendationsAsync (this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string filter = default, Azure.ResourceManager.Advisor.Models.RecommendationListMode? mode = default, int? top = default, string skipToken = default, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.AsyncPageable`1&lt;class Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt; GetAdvisorRecommendationsAsync(class Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string filter, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.Advisor.Models.RecommendationListMode&gt; mode, valuetype System.Nullable`1&lt;int32&gt; top, string skipToken, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorRecommendationsAsync(Azure.ResourceManager.Resources.SubscriptionResource,System.String,System.Nullable{Azure.ResourceManager.Advisor.Models.RecommendationListMode},System.Nullable{System.Int32},System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorRecommendationsAsync (subscriptionResource As SubscriptionResource, Optional filter As String = Nothing, Optional mode As Nullable(Of RecommendationListMode) = Nothing, Optional top As Nullable(Of Integer) = Nothing, Optional skipToken As String = Nothing, Optional cancellationToken As CancellationToken = Nothing) As AsyncPageable(Of AdvisorRecommendationResource)" />
+      <MemberSignature Language="F#" Value="static member GetAdvisorRecommendationsAsync : Azure.ResourceManager.Resources.SubscriptionResource * string * Nullable&lt;Azure.ResourceManager.Advisor.Models.RecommendationListMode&gt; * Nullable&lt;int&gt; * string * System.Threading.CancellationToken -&gt; Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorRecommendationsAsync (subscriptionResource, filter, mode, top, skipToken, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationResource&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="subscriptionResource" Type="Azure.ResourceManager.Resources.SubscriptionResource" RefType="this" />
+        <Parameter Name="filter" Type="System.String" />
+        <Parameter Name="mode" Type="System.Nullable&lt;Azure.ResourceManager.Advisor.Models.RecommendationListMode&gt;" />
+        <Parameter Name="top" Type="System.Nullable&lt;System.Int32&gt;" />
+        <Parameter Name="skipToken" Type="System.String" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="subscriptionResource"> The <see cref="T:Azure.ResourceManager.Resources.SubscriptionResource" /> the method will execute against. </param>
+        <param name="filter">
+            The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)', 'SubCategory', 'RetirementDate', '[RecommendationStatus](#recommendationStatus)', 'Criticality'] with operators ['eq', 'and', 'or', 'lt', 'gt', 'le', 'ge']&lt;br&gt;.
+            &lt;br&gt;<b>Note:</b> `Control` is a legacy filter property and will be deprecated in the future. Please use `SubCategory` for filtering recommendation subcategory.&lt;br&gt;
+            &lt;br&gt;<b>Note:</b> `RecommendationStatus` filter is available from API Version 2026-02-01-preview and onwards.&lt;br&gt;
+            &lt;br&gt;<b>Note:</b> `Criticality` filter is available from API Version 2026-08-01-preview and onwards.&lt;br&gt;
+            &lt;br&gt;Valid options for SubCategory:&lt;br&gt;['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;
+            &lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'&lt;br&gt;-$filter=SubCategory eq 'ServiceUpgradeAndRetirement' and RetirementDate le '2028-01-01' and RetirementDate ge '2024-01-01'&lt;br&gt;-$filter=Criticality eq 'Critical'
+            </param>
+        <param name="mode"> The recommendation retrieval mode. </param>
+        <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
+        <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
+        <param name="cancellationToken"> The cancellation token to use. </param>
+        <summary>
+            Obtains recommendations for a subscription.
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorSubscriptionResource.GetAdvisorRecommendationsAsync(System.String,System.Nullable{Azure.ResourceManager.Advisor.Models.RecommendationListMode},System.Nullable{System.Int32},System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
+        <returns> A collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorRecommendationResource" /> that may take multiple service requests to iterate over. </returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="subscriptionResource" /> is null. </exception>
+      </Docs>
+    </Member>
     <Member MemberName="GetAdvisorResiliencyReview">
       <MemberSignature Language="C#" Value="public static Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorResiliencyReviewResource&gt; GetAdvisorResiliencyReview (this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string reviewId, System.Threading.CancellationToken cancellationToken = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorResiliencyReviewResource&gt; GetAdvisorResiliencyReview(class Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string reviewId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
@@ -1069,6 +1159,134 @@
           <paramref name="client" /> is null. </exception>
       </Docs>
     </Member>
+    <Member MemberName="GetAdvisorServiceGroupRecommendation">
+      <MemberSignature Language="C#" Value="public static Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt; GetAdvisorServiceGroupRecommendation (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string recommendationId, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt; GetAdvisorServiceGroupRecommendation(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string recommendationId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendation(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorServiceGroupRecommendation (client As ArmClient, scope As ResourceIdentifier, recommendationId As String, Optional cancellationToken As CancellationToken = Nothing) As Response(Of AdvisorServiceGroupRecommendationResource)" />
+      <MemberSignature Language="F#" Value="static member GetAdvisorServiceGroupRecommendation : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier * string * System.Threading.CancellationToken -&gt; Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendation (client, scope, recommendationId, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
+        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="recommendationId" Type="System.String" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
+        <param name="scope"> The scope of the resource collection to get. </param>
+        <param name="recommendationId"> The recommendation ID. </param>
+        <param name="cancellationToken"> The cancellation token to use. </param>
+        <summary>
+            Obtains details of a recommendation for a service group.
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorServiceGroupRecommendation(Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="client" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="GetAdvisorServiceGroupRecommendationAsync">
+      <MemberSignature Language="C#" Value="public static System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt;&gt; GetAdvisorServiceGroupRecommendationAsync (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string recommendationId, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class System.Threading.Tasks.Task`1&lt;class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt;&gt; GetAdvisorServiceGroupRecommendationAsync(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string recommendationId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendationAsync(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorServiceGroupRecommendationAsync (client As ArmClient, scope As ResourceIdentifier, recommendationId As String, Optional cancellationToken As CancellationToken = Nothing) As Task(Of Response(Of AdvisorServiceGroupRecommendationResource))" />
+      <MemberSignature Language="F#" Value="static member GetAdvisorServiceGroupRecommendationAsync : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt;&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendationAsync (client, scope, recommendationId, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource&gt;&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
+        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="recommendationId" Type="System.String" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
+        <param name="scope"> The scope of the resource collection to get. </param>
+        <param name="recommendationId"> The recommendation ID. </param>
+        <param name="cancellationToken"> The cancellation token to use. </param>
+        <summary>
+            Obtains details of a recommendation for a service group.
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorServiceGroupRecommendationAsync(Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="client" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="GetAdvisorServiceGroupRecommendationResource">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource GetAdvisorServiceGroupRecommendationResource (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource GetAdvisorServiceGroupRecommendationResource(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier id) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendationResource(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorServiceGroupRecommendationResource (client As ArmClient, id As ResourceIdentifier) As AdvisorServiceGroupRecommendationResource" />
+      <MemberSignature Language="F#" Value="static member GetAdvisorServiceGroupRecommendationResource : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendationResource (client, id)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" />
+      </Parameters>
+      <Docs>
+        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
+        <param name="id"> The resource ID of the resource to get. </param>
+        <summary>
+            Gets an object representing a <see cref="T:Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource" /> along with the instance operations that can be performed on it but with no data.
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorServiceGroupRecommendationResource(Azure.Core.ResourceIdentifier)" /> instead. </description></item></summary>
+        <returns> Returns a <see cref="T:Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource" /> object. </returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="client" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="GetAdvisorServiceGroupRecommendations">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationCollection GetAdvisorServiceGroupRecommendations (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationCollection GetAdvisorServiceGroupRecommendations(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendations(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorServiceGroupRecommendations (client As ArmClient, scope As ResourceIdentifier) As AdvisorServiceGroupRecommendationCollection" />
+      <MemberSignature Language="F#" Value="static member GetAdvisorServiceGroupRecommendations : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationCollection" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorServiceGroupRecommendations (client, scope)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationCollection</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
+        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
+      </Parameters>
+      <Docs>
+        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
+        <param name="scope"> The scope of the resource collection to get. </param>
+        <summary>
+            Gets a collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationCollection" /> objects within the specified scope.
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorServiceGroupRecommendations(Azure.Core.ResourceIdentifier)" /> instead. </description></item></summary>
+        <returns> Returns a collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorServiceGroupRecommendationResource" /> objects. </returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="client" /> is null. </exception>
+      </Docs>
+    </Member>
     <Member MemberName="GetAdvisorSuppressionContract">
       <MemberSignature Language="C#" Value="public static Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorSuppressionContractResource&gt; GetAdvisorSuppressionContract (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string name, System.Threading.CancellationToken cancellationToken = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorSuppressionContractResource&gt; GetAdvisorSuppressionContract(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string name, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
@@ -1265,262 +1483,6 @@
           <paramref name="subscriptionResource" /> is null. </exception>
       </Docs>
     </Member>
-    <Member MemberName="GetAdvisorTriage">
-      <MemberSignature Language="C#" Value="public static Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageResource&gt; GetAdvisorTriage (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string recommendationResourceId, System.Threading.CancellationToken cancellationToken = default);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorTriageResource&gt; GetAdvisorTriage(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string recommendationResourceId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriage(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriage (client As ArmClient, scope As ResourceIdentifier, recommendationResourceId As String, Optional cancellationToken As CancellationToken = Nothing) As Response(Of AdvisorTriageResource)" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriage : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier * string * System.Threading.CancellationToken -&gt; Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageResource&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriage (client, scope, recommendationResourceId, cancellationToken)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageResource&gt;</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
-        <Parameter Name="recommendationResourceId" Type="System.String" />
-        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="scope"> The scope of the resource collection to get. </param>
-        <param name="recommendationResourceId"> Existing recommendation triage resource associated with a triage recommendation. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        <param name="cancellationToken"> The cancellation token to use. </param>
-        <summary>
-            Get a triage resource for a given review and recommendation.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriage(Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
-        <returns>To be added.</returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriageAsync">
-      <MemberSignature Language="C#" Value="public static System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageResource&gt;&gt; GetAdvisorTriageAsync (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string recommendationResourceId, System.Threading.CancellationToken cancellationToken = default);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class System.Threading.Tasks.Task`1&lt;class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorTriageResource&gt;&gt; GetAdvisorTriageAsync(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string recommendationResourceId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageAsync(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriageAsync (client As ArmClient, scope As ResourceIdentifier, recommendationResourceId As String, Optional cancellationToken As CancellationToken = Nothing) As Task(Of Response(Of AdvisorTriageResource))" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriageAsync : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageResource&gt;&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageAsync (client, scope, recommendationResourceId, cancellationToken)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageResource&gt;&gt;</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
-        <Parameter Name="recommendationResourceId" Type="System.String" />
-        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="scope"> The scope of the resource collection to get. </param>
-        <param name="recommendationResourceId"> Existing recommendation triage resource associated with a triage recommendation. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        <param name="cancellationToken"> The cancellation token to use. </param>
-        <summary>
-            Get a triage resource for a given review and recommendation.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriageAsync(Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
-        <returns>To be added.</returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriageRecommendation">
-      <MemberSignature Language="C#" Value="public static Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt; GetAdvisorTriageRecommendation (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string recommendationId, System.Threading.CancellationToken cancellationToken = default);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt; GetAdvisorTriageRecommendation(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string recommendationId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendation(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriageRecommendation (client As ArmClient, scope As ResourceIdentifier, recommendationId As String, Optional cancellationToken As CancellationToken = Nothing) As Response(Of AdvisorTriageRecommendationResource)" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriageRecommendation : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier * string * System.Threading.CancellationToken -&gt; Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendation (client, scope, recommendationId, cancellationToken)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt;</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
-        <Parameter Name="recommendationId" Type="System.String" />
-        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="scope"> The scope of the resource collection to get. </param>
-        <param name="recommendationId"> Existing triage recommendation id. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        <param name="cancellationToken"> The cancellation token to use. </param>
-        <summary>
-            Get an existing recommendation by id for an existing Azure Advisor Resiliency Review Id.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriageRecommendation(Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
-        <returns>To be added.</returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriageRecommendationAsync">
-      <MemberSignature Language="C#" Value="public static System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt;&gt; GetAdvisorTriageRecommendationAsync (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string recommendationId, System.Threading.CancellationToken cancellationToken = default);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class System.Threading.Tasks.Task`1&lt;class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt;&gt; GetAdvisorTriageRecommendationAsync(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope, string recommendationId, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendationAsync(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriageRecommendationAsync (client As ArmClient, scope As ResourceIdentifier, recommendationId As String, Optional cancellationToken As CancellationToken = Nothing) As Task(Of Response(Of AdvisorTriageRecommendationResource))" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriageRecommendationAsync : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier * string * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt;&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendationAsync (client, scope, recommendationId, cancellationToken)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource&gt;&gt;</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
-        <Parameter Name="recommendationId" Type="System.String" />
-        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="scope"> The scope of the resource collection to get. </param>
-        <param name="recommendationId"> Existing triage recommendation id. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000). </param>
-        <param name="cancellationToken"> The cancellation token to use. </param>
-        <summary>
-            Get an existing recommendation by id for an existing Azure Advisor Resiliency Review Id.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriageRecommendationAsync(Azure.Core.ResourceIdentifier,System.String,System.Threading.CancellationToken)" /> instead. </description></item></summary>
-        <returns>To be added.</returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriageRecommendationResource">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource GetAdvisorTriageRecommendationResource (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource GetAdvisorTriageRecommendationResource(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier id) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendationResource(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriageRecommendationResource (client As ArmClient, id As ResourceIdentifier) As AdvisorTriageRecommendationResource" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriageRecommendationResource : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendationResource (client, id)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="id"> The resource ID of the resource to get. </param>
-        <summary>
-            Gets an object representing a <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource" /> along with the instance operations that can be performed on it but with no data.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriageRecommendationResource(Azure.Core.ResourceIdentifier)" /> instead. </description></item></summary>
-        <returns> Returns a <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource" /> object. </returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriageRecommendations">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.Advisor.AdvisorTriageRecommendationCollection GetAdvisorTriageRecommendations (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.Advisor.AdvisorTriageRecommendationCollection GetAdvisorTriageRecommendations(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendations(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriageRecommendations (client As ArmClient, scope As ResourceIdentifier) As AdvisorTriageRecommendationCollection" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriageRecommendations : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.Advisor.AdvisorTriageRecommendationCollection" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageRecommendations (client, scope)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>Azure.ResourceManager.Advisor.AdvisorTriageRecommendationCollection</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="scope"> The scope of the resource collection to get. </param>
-        <summary>
-            Gets a collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageRecommendationCollection" /> objects within the specified scope.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriageRecommendations(Azure.Core.ResourceIdentifier)" /> instead. </description></item></summary>
-        <returns> Returns a collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageRecommendationResource" /> objects. </returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriageResource">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.Advisor.AdvisorTriageResource GetAdvisorTriageResource (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.Advisor.AdvisorTriageResource GetAdvisorTriageResource(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier id) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageResource(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriageResource (client As ArmClient, id As ResourceIdentifier) As AdvisorTriageResource" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriageResource : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.Advisor.AdvisorTriageResource" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriageResource (client, id)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>Azure.ResourceManager.Advisor.AdvisorTriageResource</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="id"> The resource ID of the resource to get. </param>
-        <summary>
-            Gets an object representing a <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageResource" /> along with the instance operations that can be performed on it but with no data.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriageResource(Azure.Core.ResourceIdentifier)" /> instead. </description></item></summary>
-        <returns> Returns a <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageResource" /> object. </returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
-    <Member MemberName="GetAdvisorTriages">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.Advisor.AdvisorTriageCollection GetAdvisorTriages (this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope);" />
-      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.Advisor.AdvisorTriageCollection GetAdvisorTriages(class Azure.ResourceManager.ArmClient client, class Azure.Core.ResourceIdentifier scope) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriages(Azure.ResourceManager.ArmClient,Azure.Core.ResourceIdentifier)" />
-      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function GetAdvisorTriages (client As ArmClient, scope As ResourceIdentifier) As AdvisorTriageCollection" />
-      <MemberSignature Language="F#" Value="static member GetAdvisorTriages : Azure.ResourceManager.ArmClient * Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.Advisor.AdvisorTriageCollection" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.GetAdvisorTriages (client, scope)" />
-      <MemberType>Method</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <ReturnValue>
-        <ReturnType>Azure.ResourceManager.Advisor.AdvisorTriageCollection</ReturnType>
-      </ReturnValue>
-      <Parameters>
-        <Parameter Name="client" Type="Azure.ResourceManager.ArmClient" RefType="this" />
-        <Parameter Name="scope" Type="Azure.Core.ResourceIdentifier" />
-      </Parameters>
-      <Docs>
-        <param name="client"> The <see cref="T:Azure.ResourceManager.ArmClient" /> the method will execute against. </param>
-        <param name="scope"> The scope of the resource collection to get. </param>
-        <summary>
-            Gets a collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageCollection" /> objects within the specified scope.
-            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorArmClient.GetAdvisorTriages(Azure.Core.ResourceIdentifier)" /> instead. </description></item></summary>
-        <returns> Returns a collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorTriageResource" /> objects. </returns>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="client" /> is null. </exception>
-      </Docs>
-    </Member>
     <Member MemberName="GetAdvisorWorkloads">
       <MemberSignature Language="C#" Value="public static Azure.Pageable&lt;Azure.ResourceManager.Advisor.Models.AdvisorWorkload&gt; GetAdvisorWorkloads (this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Pageable`1&lt;class Azure.ResourceManager.Advisor.Models.AdvisorWorkload&gt; GetAdvisorWorkloads(class Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
@@ -1639,6 +1601,74 @@
         <summary>
             Retrieves the status of the recommendation computation or generation process. Invoke this API after calling the generation recommendation. The URI of this API is returned in the Location field of the response header.
             <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorSubscriptionResource.GetGenerateStatusRecommendationAsync(System.Guid,System.Threading.CancellationToken)" /> instead. </description></item></summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="subscriptionResource" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="UpdateAdvisorRecommendation">
+      <MemberSignature Language="C#" Value="public static Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt; UpdateAdvisorRecommendation (this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string recommendationId, Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch patch, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt; UpdateAdvisorRecommendation(class Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string recommendationId, class Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch patch, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.UpdateAdvisorRecommendation(Azure.ResourceManager.Resources.SubscriptionResource,System.String,Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function UpdateAdvisorRecommendation (subscriptionResource As SubscriptionResource, recommendationId As String, patch As AdvisorRecommendationPatch, Optional cancellationToken As CancellationToken = Nothing) As Response(Of AdvisorRecommendationData)" />
+      <MemberSignature Language="F#" Value="static member UpdateAdvisorRecommendation : Azure.ResourceManager.Resources.SubscriptionResource * string * Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch * System.Threading.CancellationToken -&gt; Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.UpdateAdvisorRecommendation (subscriptionResource, recommendationId, patch, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="subscriptionResource" Type="Azure.ResourceManager.Resources.SubscriptionResource" RefType="this" />
+        <Parameter Name="recommendationId" Type="System.String" />
+        <Parameter Name="patch" Type="Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="subscriptionResource"> The <see cref="T:Azure.ResourceManager.Resources.SubscriptionResource" /> the method will execute against. </param>
+        <param name="recommendationId"> The recommendation ID. </param>
+        <param name="patch"> The resource properties to be updated. </param>
+        <param name="cancellationToken"> The cancellation token to use. </param>
+        <summary>
+            Update the state of a Recommendation
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorSubscriptionResource.UpdateAdvisorRecommendation(System.String,Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch,System.Threading.CancellationToken)" /> instead. </description></item></summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="subscriptionResource" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="UpdateAdvisorRecommendationAsync">
+      <MemberSignature Language="C#" Value="public static System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt;&gt; UpdateAdvisorRecommendationAsync (this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string recommendationId, Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch patch, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class System.Threading.Tasks.Task`1&lt;class Azure.Response`1&lt;class Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt;&gt; UpdateAdvisorRecommendationAsync(class Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, string recommendationId, class Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch patch, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorExtensions.UpdateAdvisorRecommendationAsync(Azure.ResourceManager.Resources.SubscriptionResource,System.String,Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="&lt;Extension()&gt;&#xA;Public Function UpdateAdvisorRecommendationAsync (subscriptionResource As SubscriptionResource, recommendationId As String, patch As AdvisorRecommendationPatch, Optional cancellationToken As CancellationToken = Nothing) As Task(Of Response(Of AdvisorRecommendationData))" />
+      <MemberSignature Language="F#" Value="static member UpdateAdvisorRecommendationAsync : Azure.ResourceManager.Resources.SubscriptionResource * string * Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch * System.Threading.CancellationToken -&gt; System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt;&gt;" Usage="Azure.ResourceManager.Advisor.AdvisorExtensions.UpdateAdvisorRecommendationAsync (subscriptionResource, recommendationId, patch, cancellationToken)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Threading.Tasks.Task&lt;Azure.Response&lt;Azure.ResourceManager.Advisor.AdvisorRecommendationData&gt;&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="subscriptionResource" Type="Azure.ResourceManager.Resources.SubscriptionResource" RefType="this" />
+        <Parameter Name="recommendationId" Type="System.String" />
+        <Parameter Name="patch" Type="Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch" />
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
+      </Parameters>
+      <Docs>
+        <param name="subscriptionResource"> The <see cref="T:Azure.ResourceManager.Resources.SubscriptionResource" /> the method will execute against. </param>
+        <param name="recommendationId"> The recommendation ID. </param>
+        <param name="patch"> The resource properties to be updated. </param>
+        <param name="cancellationToken"> The cancellation token to use. </param>
+        <summary>
+            Update the state of a Recommendation
+            <item><term> Mocking. </term><description> To mock this method, please mock <see cref="M:Azure.ResourceManager.Advisor.Mocking.MockableAdvisorSubscriptionResource.UpdateAdvisorRecommendationAsync(System.String,Azure.ResourceManager.Advisor.Models.AdvisorRecommendationPatch,System.Threading.CancellationToken)" /> instead. </description></item></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">

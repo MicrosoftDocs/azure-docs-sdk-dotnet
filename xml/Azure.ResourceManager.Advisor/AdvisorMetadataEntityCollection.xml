@@ -70,7 +70,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Checks to see if the resource exists in azure.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -102,7 +102,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Checks to see if the resource exists in azure.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -134,7 +134,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Gets the metadata entity.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -144,11 +144,11 @@
       </Docs>
     </Member>
     <Member MemberName="GetAll">
-      <MemberSignature Language="C#" Value="public virtual Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAll (System.Threading.CancellationToken cancellationToken = default);" />
-      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class Azure.Pageable`1&lt;class Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAll(valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorMetadataEntityCollection.GetAll(System.Threading.CancellationToken)" />
-      <MemberSignature Language="VB.NET" Value="Public Overridable Function GetAll (Optional cancellationToken As CancellationToken = Nothing) As Pageable(Of AdvisorMetadataEntityResource)" />
-      <MemberSignature Language="F#" Value="abstract member GetAll : System.Threading.CancellationToken -&gt; Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;&#xA;override this.GetAll : System.Threading.CancellationToken -&gt; Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;" Usage="advisorMetadataEntityCollection.GetAll cancellationToken" />
+      <MemberSignature Language="C#" Value="public virtual Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAll (string filter = default, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class Azure.Pageable`1&lt;class Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAll(string filter, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorMetadataEntityCollection.GetAll(System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function GetAll (Optional filter As String = Nothing, Optional cancellationToken As CancellationToken = Nothing) As Pageable(Of AdvisorMetadataEntityResource)" />
+      <MemberSignature Language="F#" Value="abstract member GetAll : string * System.Threading.CancellationToken -&gt; Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;&#xA;override this.GetAll : string * System.Threading.CancellationToken -&gt; Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;" Usage="advisorMetadataEntityCollection.GetAll (filter, cancellationToken)" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
@@ -158,23 +158,25 @@
         <ReturnType>Azure.Pageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;</ReturnType>
       </ReturnValue>
       <Parameters>
+        <Parameter Name="filter" Type="System.String" />
         <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
       </Parameters>
       <Docs>
+        <param name="filter"> The filter to apply to the recommendation metadata.&lt;br&gt;Filter can be applied to properties ['[recommendationCategory](#category)', '[recommendationSubCategory](#recommendationSubCategory)', 'RetirementDate'] with operators ['eq', 'and', 'le', 'ge']&lt;br&gt;The filter can also be applied to property ['[TrackingIds]']&lt;br&gt;&lt;br&gt;⚠ <b>Note:</b> `recommendationControl` is a legacy filter property and will be deprecated in the future. Please use `recommendationSubCategory` for filtering recommendation subcategory.&lt;br&gt;&lt;br&gt;Valid options for recommendationSubCategory: ['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;&lt;br&gt;Example:&lt;br&gt;- $filter=recommendationCategory eq 'HighAvailability' and recommendationSubCategory eq 'ServiceUpgradeAndRetirement' and retirementDate ge '2024-01-01' and retirementDate le '2028-01-01'. Filter can be applied on trackingIds as well.&lt;br&gt;- $filter=trackingIds/any(t: t eq 'some-guid')&lt;br&gt;&lt;br&gt;⚠ <b>Note:</b> `trackingIDs` filter can be used for filtering one value at a time. The support to filter multiple values is not currently available. Also the support to add other filters along with `trackingIDs` is not available. </param>
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Gets the list of metadata entities.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata. </description></item><item><term> Operation Id. </term><description> MetadataEntities_List. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata. </description></item><item><term> Operation Id. </term><description> MetadataEntities_List. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns> A collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource" /> that may take multiple service requests to iterate over. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="GetAllAsync">
-      <MemberSignature Language="C#" Value="public virtual Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAllAsync (System.Threading.CancellationToken cancellationToken = default);" />
-      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class Azure.AsyncPageable`1&lt;class Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAllAsync(valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorMetadataEntityCollection.GetAllAsync(System.Threading.CancellationToken)" />
-      <MemberSignature Language="VB.NET" Value="Public Overridable Function GetAllAsync (Optional cancellationToken As CancellationToken = Nothing) As AsyncPageable(Of AdvisorMetadataEntityResource)" />
-      <MemberSignature Language="F#" Value="abstract member GetAllAsync : System.Threading.CancellationToken -&gt; Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;&#xA;override this.GetAllAsync : System.Threading.CancellationToken -&gt; Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;" Usage="advisorMetadataEntityCollection.GetAllAsync cancellationToken" />
+      <MemberSignature Language="C#" Value="public virtual Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAllAsync (string filter = default, System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig newslot virtual instance class Azure.AsyncPageable`1&lt;class Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt; GetAllAsync(string filter, valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.Advisor.AdvisorMetadataEntityCollection.GetAllAsync(System.String,System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Public Overridable Function GetAllAsync (Optional filter As String = Nothing, Optional cancellationToken As CancellationToken = Nothing) As AsyncPageable(Of AdvisorMetadataEntityResource)" />
+      <MemberSignature Language="F#" Value="abstract member GetAllAsync : string * System.Threading.CancellationToken -&gt; Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;&#xA;override this.GetAllAsync : string * System.Threading.CancellationToken -&gt; Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;" Usage="advisorMetadataEntityCollection.GetAllAsync (filter, cancellationToken)" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.Advisor</AssemblyName>
@@ -184,13 +186,15 @@
         <ReturnType>Azure.AsyncPageable&lt;Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource&gt;</ReturnType>
       </ReturnValue>
       <Parameters>
+        <Parameter Name="filter" Type="System.String" />
         <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
       </Parameters>
       <Docs>
+        <param name="filter"> The filter to apply to the recommendation metadata.&lt;br&gt;Filter can be applied to properties ['[recommendationCategory](#category)', '[recommendationSubCategory](#recommendationSubCategory)', 'RetirementDate'] with operators ['eq', 'and', 'le', 'ge']&lt;br&gt;The filter can also be applied to property ['[TrackingIds]']&lt;br&gt;&lt;br&gt;⚠ <b>Note:</b> `recommendationControl` is a legacy filter property and will be deprecated in the future. Please use `recommendationSubCategory` for filtering recommendation subcategory.&lt;br&gt;&lt;br&gt;Valid options for recommendationSubCategory: ['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;&lt;br&gt;Example:&lt;br&gt;- $filter=recommendationCategory eq 'HighAvailability' and recommendationSubCategory eq 'ServiceUpgradeAndRetirement' and retirementDate ge '2024-01-01' and retirementDate le '2028-01-01'. Filter can be applied on trackingIds as well.&lt;br&gt;- $filter=trackingIds/any(t: t eq 'some-guid')&lt;br&gt;&lt;br&gt;⚠ <b>Note:</b> `trackingIDs` filter can be used for filtering one value at a time. The support to filter multiple values is not currently available. Also the support to add other filters along with `trackingIDs` is not available. </param>
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Gets the list of metadata entities.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata. </description></item><item><term> Operation Id. </term><description> MetadataEntities_List. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata. </description></item><item><term> Operation Id. </term><description> MetadataEntities_List. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns> A collection of <see cref="T:Azure.ResourceManager.Advisor.AdvisorMetadataEntityResource" /> that may take multiple service requests to iterate over. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -218,7 +222,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Gets the metadata entity.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -250,7 +254,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Tries to get details for this resource from the service.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">
@@ -282,7 +286,7 @@
         <param name="cancellationToken"> The cancellation token to use. </param>
         <summary>
             Tries to get details for this resource from the service.
-            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2025-05-01-preview. </description></item></list></summary>
+            <list type="bullet"><item><term> Request Path. </term><description> /providers/Microsoft.Advisor/metadata/{name}. </description></item><item><term> Operation Id. </term><description> MetadataEntities_Get. </description></item><item><term> Default Api Version. </term><description> 2026-08-01-preview. </description></item></list></summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentNullException">

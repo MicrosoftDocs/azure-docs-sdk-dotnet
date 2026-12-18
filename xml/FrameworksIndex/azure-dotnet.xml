@@ -405,7 +405,7 @@
     <Assembly Name="Microsoft.ServiceFabric.Services.Remoting" Version="6.0.0.0" />
     <Assembly Name="Microsoft.ServiceFabric.Services.Wcf" Version="6.0.0.0" />
     <Assembly Name="StartupServicesModel" Version="11.0.0.0" />
-    <Assembly Name="System.ClientModel" Version="1.17.1.0" />
+    <Assembly Name="System.ClientModel" Version="1.18.0.0" />
     <Assembly Name="System.Fabric" Version="11.0.0.0" />
     <Assembly Name="System.Fabric.Management.ServiceModel" Version="11.0.0.0" />
     <Assembly Name="system.fabric.strings" Version="11.0.0.0" />
@@ -579874,9 +579874,11 @@
       <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.#ctor" />
       <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.#ctor(Microsoft.Extensions.Configuration.IConfigurationSection)" />
       <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.AddPolicy(System.ClientModel.Primitives.PipelinePolicy,System.ClientModel.Primitives.PipelinePosition)" />
+      <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" />
       <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.AssertNotFrozen" />
       <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.Clone" />
       <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.Freeze" />
+      <Member Id="M:System.ClientModel.Primitives.ClientPipelineOptions.TryCreateModelReaderWriterOptions(System.String,System.ClientModel.Primitives.ModelReaderWriterOptions@)" />
       <Member Id="P:System.ClientModel.Primitives.ClientPipelineOptions.ClientLoggingOptions" />
       <Member Id="P:System.ClientModel.Primitives.ClientPipelineOptions.EnableDistributedTracing" />
       <Member Id="P:System.ClientModel.Primitives.ClientPipelineOptions.IsReadOnly" />
@@ -579957,7 +579959,6 @@
     </Type>
     <Type Name="System.ClientModel.Primitives.IClientBuilder" Id="T:System.ClientModel.Primitives.IClientBuilder">
       <Member Id="M:System.ClientModel.Primitives.IClientBuilder.ConfigureCredential(System.Action{Microsoft.Extensions.Configuration.IConfigurationSection})" />
-      <Member Id="M:System.ClientModel.Primitives.IClientBuilder.PostConfigure(System.Action{System.ClientModel.Primitives.ClientSettings})" />
     </Type>
     <Type Name="System.ClientModel.Primitives.IJsonModel`1" Id="T:System.ClientModel.Primitives.IJsonModel`1">
       <Member Id="M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -580121,8 +580122,12 @@
     </Type>
     <Type Name="System.ClientModel.Primitives.ModelReaderWriterOptions" Id="T:System.ClientModel.Primitives.ModelReaderWriterOptions">
       <Member Id="M:System.ClientModel.Primitives.ModelReaderWriterOptions.#ctor(System.String)" />
+      <Member Id="M:System.ClientModel.Primitives.ModelReaderWriterOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" />
+      <Member Id="M:System.ClientModel.Primitives.ModelReaderWriterOptions.ResolveProxy``1(System.ClientModel.Primitives.IJsonModel{``0})" />
+      <Member Id="M:System.ClientModel.Primitives.ModelReaderWriterOptions.ResolveProxy``1(System.ClientModel.Primitives.IPersistableModel{``0})" />
       <Member Id="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Format" />
       <Member Id="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Json" />
+      <Member Id="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" />
       <Member Id="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Xml" />
     </Type>
     <Type Name="System.ClientModel.Primitives.ModelReaderWriterTypeBuilder" Id="T:System.ClientModel.Primitives.ModelReaderWriterTypeBuilder">
@@ -580145,6 +580150,17 @@
       <Member Id="M:System.ClientModel.Primitives.OperationResult.WaitForCompletionAsync(System.Threading.CancellationToken)" />
       <Member Id="P:System.ClientModel.Primitives.OperationResult.HasCompleted" />
       <Member Id="P:System.ClientModel.Primitives.OperationResult.RehydrationToken" />
+    </Type>
+    <Type Name="System.ClientModel.Primitives.PersistableModelProxy`1" Id="T:System.ClientModel.Primitives.PersistableModelProxy`1">
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.#ctor" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(`0,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(System.ReadOnlyMemory{System.Byte},System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.CanHandle(System.Text.Json.Utf8JsonReader,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:System.ClientModel.Primitives.PersistableModelProxy`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
     </Type>
     <Type Name="System.ClientModel.Primitives.PersistableModelProxyAttribute" Id="T:System.ClientModel.Primitives.PersistableModelProxyAttribute">
       <Member Id="M:System.ClientModel.Primitives.PersistableModelProxyAttribute.#ctor(System.Type)" />

@@ -1,0 +1,411 @@
+<Type Name="PriceEstimateResult" FullName="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult">
+  <TypeSignature Language="C#" Value="public class PriceEstimateResult : System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit PriceEstimateResult extends System.Object implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;" />
+  <TypeSignature Language="DocId" Value="T:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult" />
+  <TypeSignature Language="VB.NET" Value="Public Class PriceEstimateResult&#xA;Implements IJsonModel(Of PriceEstimateResult), IPersistableModel(Of PriceEstimateResult)" />
+  <TypeSignature Language="F#" Value="type PriceEstimateResult = class&#xA;    interface IJsonModel&lt;PriceEstimateResult&gt;&#xA;    interface IPersistableModel&lt;PriceEstimateResult&gt;" />
+  <AssemblyInfo>
+    <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>System.Object</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <summary>
+            Computed costs for submitted pricing inputs, not an ARM resource or invoice.
+            The serialized UTF-8 HTTP 200 response body must not exceed 4194304 bytes
+            (4 MiB), including JSON property names, escaping and all server-added values.
+            Across the response there are at most 20000 applied typed values, eight
+            object/array levels, 10000 components, 1000 diagnostics, and 20000 combined
+            defaultedFields and assumedUsageFields pointers. Array bounds below are also
+            subject to these request-wide totals. All limits apply together: a result
+            within the count limits can still exceed the byte budget.
+            The service checks completed configurations before pricing and checks result
+            counts and bounded UTF-8 serialization before storing success. Exceeding any
+            result limit fails the whole estimate with HTTP 400 EstimateResultTooLarge,
+            synchronously when known during preparation or as a terminal polling error
+            otherwise. Results, defaults, assumptions and pricing issues are never truncated.
+            </summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName="Assumptions">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IReadOnlyList&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateDiagnostic&gt; Assumptions { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IReadOnlyList`1&lt;class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateDiagnostic&gt; Assumptions" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Assumptions" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Assumptions As IReadOnlyList(Of PriceEstimateDiagnostic)" />
+      <MemberSignature Language="F#" Value="member this.Assumptions : System.Collections.Generic.IReadOnlyList&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateDiagnostic&gt;" Usage="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Assumptions" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IReadOnlyList&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateDiagnostic&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Request-wide assumptions; never raw input values or customer identifiers. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Coverage">
+      <MemberSignature Language="C#" Value="public string Coverage { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string Coverage" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Coverage" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Coverage As String" />
+      <MemberSignature Language="F#" Value="member this.Coverage : string" Usage="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Coverage" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Fixed scope marker, not a completeness enum: this operation prices only
+            submitted inputs, never an entire template or deployment. Completeness is
+            reported by each charge period's status. Callers separately track template
+            preparation and coverage gaps.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Currency">
+      <MemberSignature Language="C#" Value="public string Currency { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string Currency" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Currency" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Currency As String" />
+      <MemberSignature Language="F#" Value="member this.Currency : string" Usage="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Currency" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Subscription billing currency for every amount; never a caller-selected currency or silent fallback. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelCreateCore">
+      <MemberSignature Language="C#" Value="protected virtual Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult JsonModelCreateCore (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult JsonModelCreateCore(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function JsonModelCreateCore (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As PriceEstimateResult" />
+      <MemberSignature Language="F#" Value="abstract member JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&#xA;override this.JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult" Usage="priceEstimateResult.JsonModelCreateCore (reader, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelWriteCore">
+      <MemberSignature Language="C#" Value="protected virtual void JsonModelWriteCore (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance void JsonModelWriteCore(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Sub JsonModelWriteCore (writer As Utf8JsonWriter, options As ModelReaderWriterOptions)" />
+      <MemberSignature Language="F#" Value="abstract member JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="priceEstimateResult.JsonModelWriteCore (writer, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelCreateCore">
+      <MemberSignature Language="C#" Value="protected virtual Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult PersistableModelCreateCore (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult PersistableModelCreateCore(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function PersistableModelCreateCore (data As BinaryData, options As ModelReaderWriterOptions) As PriceEstimateResult" />
+      <MemberSignature Language="F#" Value="abstract member PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&#xA;override this.PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult" Usage="priceEstimateResult.PersistableModelCreateCore (data, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelWriteCore">
+      <MemberSignature Language="C#" Value="protected virtual BinaryData PersistableModelWriteCore (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class System.BinaryData PersistableModelWriteCore(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overridable Function PersistableModelWriteCore (options As ModelReaderWriterOptions) As BinaryData" />
+      <MemberSignature Language="F#" Value="abstract member PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="priceEstimateResult.PersistableModelWriteCore options" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PricingEffectiveOn">
+      <MemberSignature Language="C#" Value="public DateTimeOffset PricingEffectiveOn { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.DateTimeOffset PricingEffectiveOn" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.PricingEffectiveOn" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property PricingEffectiveOn As DateTimeOffset" />
+      <MemberSignature Language="F#" Value="member this.PricingEffectiveOn : DateTimeOffset" Usage="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.PricingEffectiveOn" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.DateTimeOffset</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> UTC instant used to select applicable prices. This is not a future price guarantee. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Results">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IReadOnlyList&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResourceResult&gt; Results { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IReadOnlyList`1&lt;class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResourceResult&gt; Results" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Results" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Results As IReadOnlyList(Of PriceEstimateResourceResult)" />
+      <MemberSignature Language="F#" Value="member this.Results : System.Collections.Generic.IReadOnlyList&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResourceResult&gt;" Usage="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Results" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IReadOnlyList&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResourceResult&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Exactly one result per input, in the same order. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult IJsonModel&lt;PriceEstimateResult&gt;.Create (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#CostManagement#PriceEstimation#Models#PriceEstimateResult&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As PriceEstimateResult Implements IJsonModel(Of PriceEstimateResult).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult" Usage="priceEstimateResult.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create (reader, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write">
+      <MemberSignature Language="C#" Value="void IJsonModel&lt;PriceEstimateResult&gt;.Write (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance void System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#CostManagement#PriceEstimation#Models#PriceEstimateResult&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Sub Write (writer As Utf8JsonWriter, options As ModelReaderWriterOptions) Implements IJsonModel(Of PriceEstimateResult).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="priceEstimateResult.System.ClientModel.Primitives.IJsonModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write (writer, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult IPersistableModel&lt;PriceEstimateResult&gt;.Create (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#CostManagement#PriceEstimation#Models#PriceEstimateResult&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (data As BinaryData, options As ModelReaderWriterOptions) As PriceEstimateResult Implements IPersistableModel(Of PriceEstimateResult).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult" Usage="priceEstimateResult.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Create (data, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.GetFormatFromOptions">
+      <MemberSignature Language="C#" Value="string IPersistableModel&lt;PriceEstimateResult&gt;.GetFormatFromOptions (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance string System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.GetFormatFromOptions(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#CostManagement#PriceEstimation#Models#PriceEstimateResult&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function GetFormatFromOptions (options As ModelReaderWriterOptions) As String Implements IPersistableModel(Of PriceEstimateResult).GetFormatFromOptions" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string" Usage="priceEstimateResult.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.GetFormatFromOptions options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write">
+      <MemberSignature Language="C#" Value="BinaryData IPersistableModel&lt;PriceEstimateResult&gt;.Write (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class System.BinaryData System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#CostManagement#PriceEstimation#Models#PriceEstimateResult&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Write (options As ModelReaderWriterOptions) As BinaryData Implements IPersistableModel(Of PriceEstimateResult).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="priceEstimateResult.System.ClientModel.Primitives.IPersistableModel&lt;Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult&gt;.Write options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Totals">
+      <MemberSignature Language="C#" Value="public Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateTotals Totals { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateTotals Totals" />
+      <MemberSignature Language="DocId" Value="P:Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Totals" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Totals As PriceEstimateTotals" />
+      <MemberSignature Language="F#" Value="member this.Totals : Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateTotals" Usage="Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateResult.Totals" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.CostManagement.PriceEstimation</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.CostManagement.PriceEstimation.Models.PriceEstimateTotals</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Independent recurring and upfront totals. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

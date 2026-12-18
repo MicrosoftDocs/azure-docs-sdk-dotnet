@@ -31,6 +31,7 @@
     <AssemblyVersion>1.16.0.0</AssemblyVersion>
     <AssemblyVersion>1.17.0.0</AssemblyVersion>
     <AssemblyVersion>1.17.1.0</AssemblyVersion>
+    <AssemblyVersion>1.18.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -53,7 +54,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="format" Type="System.String" />
@@ -66,6 +67,49 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="AddProxy&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public void AddProxy&lt;T&gt; (System.ClientModel.Primitives.PersistableModelProxy&lt;T&gt; proxy);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance void AddProxy&lt;T&gt;(class System.ClientModel.Primitives.PersistableModelProxy`1&lt;!!T&gt; proxy) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.ModelReaderWriterOptions.AddProxy``1(System.ClientModel.Primitives.PersistableModelProxy{``0})" />
+      <MemberSignature Language="VB.NET" Value="Public Sub AddProxy(Of T) (proxy As PersistableModelProxy(Of T))" />
+      <MemberSignature Language="F#" Value="member this.AddProxy : System.ClientModel.Primitives.PersistableModelProxy&lt;'T&gt; -&gt; unit" Usage="modelReaderWriterOptions.AddProxy proxy" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T" />
+      </TypeParameters>
+      <Parameters>
+        <Parameter Name="proxy" Type="System.ClientModel.Primitives.PersistableModelProxy&lt;T&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <typeparam name="T">The model type the proxy handles.</typeparam>
+        <param name="proxy">The proxy to add.</param>
+        <summary>
+            Adds a proxy that reads and writes models of type <typeparamref name="T" />, and the types derived from it,
+            with these options.
+            </summary>
+        <remarks>
+            A proxy is considered for any model whose type is <typeparamref name="T" /> or derives from it, regardless of the
+            static type used to read or write it. Proxies for the most derived type are consulted first, then each base
+            class in turn; proxies for the same type are consulted in the order they were added. A proxy declines models
+            and payloads it does not handle through its <c>CanHandle</c> methods. Interfaces implemented by a model are
+            not consulted. Serializers must resolve nested model proxies and forward the received options.
+            <para>
+            Add proxies before using these options. Once they have been used to read or write a model, the proxies can't
+            change, so the options can be shared by concurrent operations.
+            </para></remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="proxy" /> is null.</exception>
+        <exception cref="T:System.InvalidOperationException">These options are the shared <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Json" /> or
+            <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.Xml" /> instance, or they have been used to read or write a model.</exception>
+      </Docs>
+    </Member>
     <Member MemberName="Format">
       <MemberSignature Language="C#" Value="public string Format { get; }" />
       <MemberSignature Language="ILAsm" Value=".property instance string Format" />
@@ -76,7 +120,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -99,7 +143,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.ModelReaderWriterOptions</ReturnType>
@@ -112,6 +156,108 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="ProxiedModel">
+      <MemberSignature Language="C#" Value="public object? ProxiedModel { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance object ProxiedModel" />
+      <MemberSignature Language="DocId" Value="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property ProxiedModel As Object" />
+      <MemberSignature Language="F#" Value="member this.ProxiedModel : obj" Usage="System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Object</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the model that a proxy is reading or writing with these options on the current thread, or null when
+            no proxy is running.
+            </summary>
+        <value>To be added.</value>
+        <remarks>
+            While a proxy writes, this is the original model being written. While a proxy reads, it is an empty instance
+            of the requested model type. The value is tracked for each running proxy call rather than stored on these
+            options, so it is not affected by nested proxy calls that have completed or by concurrent operations that
+            share these options.
+            </remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ResolveProxy&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public System.ClientModel.Primitives.IJsonModel&lt;T&gt; ResolveProxy&lt;T&gt; (System.ClientModel.Primitives.IJsonModel&lt;T&gt; model);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class System.ClientModel.Primitives.IJsonModel`1&lt;!!T&gt; ResolveProxy&lt;T&gt;(class System.ClientModel.Primitives.IJsonModel`1&lt;!!T&gt; model) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.ModelReaderWriterOptions.ResolveProxy``1(System.ClientModel.Primitives.IJsonModel{``0})" />
+      <MemberSignature Language="VB.NET" Value="Public Function ResolveProxy(Of T) (model As IJsonModel(Of T)) As IJsonModel(Of T)" />
+      <MemberSignature Language="F#" Value="member this.ResolveProxy : System.ClientModel.Primitives.IJsonModel&lt;'T&gt; -&gt; System.ClientModel.Primitives.IJsonModel&lt;'T&gt;" Usage="modelReaderWriterOptions.ResolveProxy model" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.ClientModel.Primitives.IJsonModel&lt;T&gt;</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T" />
+      </TypeParameters>
+      <Parameters>
+        <Parameter Name="model" Type="System.ClientModel.Primitives.IJsonModel&lt;T&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <typeparam name="T">The model contract of the caller.</typeparam>
+        <param name="model">The original model.</param>
+        <summary>
+            Resolves the JSON writer for a model: an object that writes it through the first proxy that handles it,
+            or the model itself if every candidate declines.
+            </summary>
+        <returns>An object that writes the model through the selected proxy, or the original model.</returns>
+        <remarks>
+            Serializers call this method to apply proxies to nested models. Forward the received options to the
+            returned writer. While it writes through a proxy, <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" /> returns
+            <paramref name="model" />. Resolving does not change these options.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="model" /> is null.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="ResolveProxy&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public System.ClientModel.Primitives.IPersistableModel&lt;T&gt; ResolveProxy&lt;T&gt; (System.ClientModel.Primitives.IPersistableModel&lt;T&gt; model);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class System.ClientModel.Primitives.IPersistableModel`1&lt;!!T&gt; ResolveProxy&lt;T&gt;(class System.ClientModel.Primitives.IPersistableModel`1&lt;!!T&gt; model) cil managed" />
+      <MemberSignature Language="DocId" Value="M:System.ClientModel.Primitives.ModelReaderWriterOptions.ResolveProxy``1(System.ClientModel.Primitives.IPersistableModel{``0})" />
+      <MemberSignature Language="VB.NET" Value="Public Function ResolveProxy(Of T) (model As IPersistableModel(Of T)) As IPersistableModel(Of T)" />
+      <MemberSignature Language="F#" Value="member this.ResolveProxy : System.ClientModel.Primitives.IPersistableModel&lt;'T&gt; -&gt; System.ClientModel.Primitives.IPersistableModel&lt;'T&gt;" Usage="modelReaderWriterOptions.ResolveProxy model" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>System.ClientModel</AssemblyName>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T" />
+      </TypeParameters>
+      <Parameters>
+        <Parameter Name="model" Type="System.ClientModel.Primitives.IPersistableModel&lt;T&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <typeparam name="T">The model contract of the caller.</typeparam>
+        <param name="model">The original model.</param>
+        <summary>
+            Resolves the writer for a model: an object that writes it through the first proxy that handles it,
+            or the model itself if every candidate declines.
+            </summary>
+        <returns>An object that writes the model through the selected proxy, or the original model.</returns>
+        <remarks>
+            Serializers call this method to apply proxies to nested models. Forward the received options to the
+            returned writer. While it writes through a proxy, <see cref="P:System.ClientModel.Primitives.ModelReaderWriterOptions.ProxiedModel" /> returns
+            <paramref name="model" />. Resolving does not change these options.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="model" /> is null.</exception>
+      </Docs>
+    </Member>
     <Member MemberName="Xml">
       <MemberSignature Language="C#" Value="public static System.ClientModel.Primitives.ModelReaderWriterOptions Xml { get; }" />
       <MemberSignature Language="ILAsm" Value=".property class System.ClientModel.Primitives.ModelReaderWriterOptions Xml" />
@@ -122,7 +268,7 @@
       <AssemblyInfo>
         <AssemblyName>System.ClientModel</AssemblyName>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
-        <AssemblyVersion>1.17.1.0</AssemblyVersion>
+        <AssemblyVersion>1.18.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.ClientModel.Primitives.ModelReaderWriterOptions</ReturnType>
