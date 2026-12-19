@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
     <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -24,7 +25,7 @@
   </Interfaces>
   <Docs>
     <summary>
-            The VoiceAgentMaxOutputTokens represents integer value, or infinity.
+            An output-token limit, using a fixed number, no limit, or the service default.
             </summary>
     <remarks>To be added.</remarks>
   </Docs>
@@ -39,14 +40,15 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters>
         <Parameter Name="numberValue" Type="System.Int32" />
       </Parameters>
       <Docs>
-        <param name="numberValue" />
+        <param name="numberValue">The maximum output tokens per response.</param>
         <summary>
-            Creates an options class with a fixed number of tokens.
+            Creates a fixed output-token limit.
             </summary>
         <remarks>To be added.</remarks>
       </Docs>
@@ -61,6 +63,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
@@ -68,9 +71,9 @@
       <Parameters />
       <Docs>
         <summary>
-            Creates an options class with the default number of possible tokens.
+            Creates an option that uses the service's default output-token limit.
             </summary>
-        <returns />
+        <returns>A default token option.</returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -84,6 +87,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
@@ -91,9 +95,9 @@
       <Parameters />
       <Docs>
         <summary>
-            Creates an options class with infinite tokens possible.
+            Creates an option with no output-token limit.
             </summary>
-        <returns />
+        <returns>An unlimited token option.</returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -107,6 +111,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
@@ -115,11 +120,11 @@
         <Parameter Name="maxTokens" Type="System.Int32" />
       </Parameters>
       <Docs>
-        <param name="maxTokens" />
+        <param name="maxTokens">The maximum output tokens per response.</param>
         <summary>
-            Creates an options class with a fixed number of tokens.
+            Creates a fixed output-token limit.
             </summary>
-        <returns />
+        <returns>A numeric token option.</returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -133,6 +138,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Boolean</ReturnType>
@@ -141,11 +147,11 @@
         <Parameter Name="obj" Type="System.Object" />
       </Parameters>
       <Docs>
-        <param name="obj">The other</param>
+        <param name="obj">The value to compare.</param>
         <summary>
-            Equality operator.
+            Determines whether this token limit equals another value.
             </summary>
-        <returns>True is equal</returns>
+        <returns>True if the values are equal.</returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -159,6 +165,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Int32</ReturnType>
@@ -166,9 +173,9 @@
       <Parameters />
       <Docs>
         <summary>
-            Hash Code
+            Returns a hash code for this instance.
             </summary>
-        <returns />
+        <returns>The instance's hash code.</returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -182,13 +189,14 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>
-            The convenience method to set VoiceAgentMaxOutputTokens to intfinity.
+            An option with no output-token limit.
             </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
@@ -204,13 +212,14 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;System.Int32&gt;</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>
-            The numeric equivlant for the number of tokens.
+            The numeric token limit, or null for a nonnumeric option.
             </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
@@ -226,6 +235,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
@@ -234,9 +244,9 @@
         <Parameter Name="maxTokens" Type="System.Int32" />
       </Parameters>
       <Docs>
-        <param name="maxTokens" />
+        <param name="maxTokens">The maximum output tokens per response.</param>
         <summary>
-            Creates a ResponseMaxOutputTokensOptions class from an integer value.
+            Converts an integer to a fixed output-token limit.
             </summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
@@ -255,6 +265,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
@@ -287,6 +298,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -318,6 +330,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentMaxOutputTokens</ReturnType>
@@ -350,6 +363,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -379,6 +393,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>

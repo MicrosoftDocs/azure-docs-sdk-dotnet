@@ -1,12 +1,13 @@
 <Type Name="VoiceAgentSubagentConfiguration" FullName="Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration">
-  <TypeSignature Language="C#" Value="public class VoiceAgentSubagentConfiguration : System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;" />
-  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit VoiceAgentSubagentConfiguration extends System.Object implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;" />
+  <TypeSignature Language="C#" Value="public abstract class VoiceAgentSubagentConfiguration : System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi abstract beforefieldinit VoiceAgentSubagentConfiguration extends System.Object implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration&gt;" />
   <TypeSignature Language="DocId" Value="T:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration" />
-  <TypeSignature Language="VB.NET" Value="Public Class VoiceAgentSubagentConfiguration&#xA;Implements IJsonModel(Of VoiceAgentSubagentConfiguration), IPersistableModel(Of VoiceAgentSubagentConfiguration)" />
+  <TypeSignature Language="VB.NET" Value="Public MustInherit Class VoiceAgentSubagentConfiguration&#xA;Implements IJsonModel(Of VoiceAgentSubagentConfiguration), IPersistableModel(Of VoiceAgentSubagentConfiguration)" />
   <TypeSignature Language="F#" Value="type VoiceAgentSubagentConfiguration = class&#xA;    interface IJsonModel&lt;VoiceAgentSubagentConfiguration&gt;&#xA;    interface IPersistableModel&lt;VoiceAgentSubagentConfiguration&gt;" />
   <AssemblyInfo>
     <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
     <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -22,33 +23,21 @@
       <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
     </Interface>
   </Interfaces>
+  <Attributes>
+    <Attribute>
+      <AttributeName Language="C#">[System.ClientModel.Primitives.PersistableModelProxy(typeof(Azure.AI.Projects.Agents.UnknownVoiceAgentSubagentConfiguration))]</AttributeName>
+      <AttributeName Language="F#">[&lt;System.ClientModel.Primitives.PersistableModelProxy(typeof(Azure.AI.Projects.Agents.UnknownVoiceAgentSubagentConfiguration))&gt;]</AttributeName>
+    </Attribute>
+  </Attributes>
   <Docs>
-    <summary> Configuration for sibling Foundry text agents that a voice agent may consult. </summary>
+    <summary>
+            Configuration for delegated background specialists or inline voice subagents. For compatibility with existing
+            delegate configurations, the service treats an omitted `subagent_type` as `delegate`.
+            Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="T:Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfiguration" /> and <see cref="T:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration" />.
+            </summary>
     <remarks>To be added.</remarks>
   </Docs>
   <Members>
-    <Member MemberName=".ctor">
-      <MemberSignature Language="C#" Value="public VoiceAgentSubagentConfiguration (System.Collections.Generic.IEnumerable&lt;Azure.AI.Projects.Agents.VoiceAgentSubagent&gt; subagents);" />
-      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(class System.Collections.Generic.IEnumerable`1&lt;class Azure.AI.Projects.Agents.VoiceAgentSubagent&gt; subagents) cil managed" />
-      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.#ctor(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.VoiceAgentSubagent})" />
-      <MemberSignature Language="VB.NET" Value="Public Sub New (subagents As IEnumerable(Of VoiceAgentSubagent))" />
-      <MemberSignature Language="F#" Value="new Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration : seq&lt;Azure.AI.Projects.Agents.VoiceAgentSubagent&gt; -&gt; Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration" Usage="new Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration subagents" />
-      <MemberType>Constructor</MemberType>
-      <AssemblyInfo>
-        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
-      </AssemblyInfo>
-      <Parameters>
-        <Parameter Name="subagents" Type="System.Collections.Generic.IEnumerable&lt;Azure.AI.Projects.Agents.VoiceAgentSubagent&gt;" />
-      </Parameters>
-      <Docs>
-        <param name="subagents"> The sibling Foundry text agents, in the same project, that this voice agent may consult. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration" />. </summary>
-        <remarks>To be added.</remarks>
-        <exception cref="T:System.ArgumentNullException">
-          <paramref name="subagents" /> is null. </exception>
-      </Docs>
-    </Member>
     <Member MemberName="JsonModelCreateCore">
       <MemberSignature Language="C#" Value="protected virtual Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration JsonModelCreateCore (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
       <MemberSignature Language="ILAsm" Value=".method familyhidebysig newslot virtual instance class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration JsonModelCreateCore(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
@@ -58,7 +47,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</ReturnType>
@@ -84,7 +73,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -109,7 +98,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</ReturnType>
@@ -135,7 +124,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>
@@ -150,22 +139,22 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
-    <Member MemberName="Subagents">
-      <MemberSignature Language="C#" Value="public System.Collections.Generic.IList&lt;Azure.AI.Projects.Agents.VoiceAgentSubagent&gt; Subagents { get; }" />
-      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IList`1&lt;class Azure.AI.Projects.Agents.VoiceAgentSubagent&gt; Subagents" />
-      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.Subagents" />
-      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Subagents As IList(Of VoiceAgentSubagent)" />
-      <MemberSignature Language="F#" Value="member this.Subagents : System.Collections.Generic.IList&lt;Azure.AI.Projects.Agents.VoiceAgentSubagent&gt;" Usage="Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.Subagents" />
+    <Member MemberName="SubagentType">
+      <MemberSignature Language="C#" Value="public Azure.AI.Projects.Agents.VoiceAgentSubagentType SubagentType { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype Azure.AI.Projects.Agents.VoiceAgentSubagentType SubagentType" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.SubagentType" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property SubagentType As VoiceAgentSubagentType" />
+      <MemberSignature Language="F#" Value="member this.SubagentType : Azure.AI.Projects.Agents.VoiceAgentSubagentType" Usage="Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration.SubagentType" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>System.Collections.Generic.IList&lt;Azure.AI.Projects.Agents.VoiceAgentSubagent&gt;</ReturnType>
+        <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentType</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> The sibling Foundry text agents, in the same project, that this voice agent may consult. </summary>
+        <summary> The subagent mode. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -182,7 +171,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</ReturnType>
@@ -211,7 +200,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -239,7 +228,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</ReturnType>
@@ -268,7 +257,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -295,7 +284,7 @@
       </Implements>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
-        <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>

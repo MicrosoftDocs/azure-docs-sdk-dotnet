@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
     <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -37,6 +38,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -57,12 +59,33 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Int32</ReturnType>
       </ReturnValue>
       <Docs>
         <summary> The number of provider attempts created so far. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="CampaignName">
+      <MemberSignature Language="C#" Value="public string CampaignName { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance string CampaignName" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.TelephonyCallJob.CampaignName" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property CampaignName As String" />
+      <MemberSignature Language="F#" Value="member this.CampaignName : string" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.CampaignName" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Owning Campaign, absent for direct calls. Instance-bound despite name reuse; Campaign deletion hides then removes its jobs. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -77,6 +100,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJobCancellation</ReturnType>
@@ -97,12 +121,33 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> The Foundry connection name in the current project used to originate the call. Its category selects Twilio or Azure Communication Services / Teams Phone extensibility. No inbound telephony binding is required. </summary>
+        <summary> Same-project Twilio, ACS/Teams Phone extensibility or SipOutbound connection; no inbound binding needed. SIP requires CustomKeys and a DNS target, revalidated before dialing, not a connectivity guarantee. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="CreatedAt">
+      <MemberSignature Language="C#" Value="public DateTimeOffset CreatedAt { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.DateTimeOffset CreatedAt" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.TelephonyCallJob.CreatedAt" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property CreatedAt As DateTimeOffset" />
+      <MemberSignature Language="F#" Value="member this.CreatedAt : DateTimeOffset" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.CreatedAt" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.DateTimeOffset</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The Unix timestamp in seconds when the call job was created. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -128,18 +173,24 @@
       </Docs>
     </Member>
     <Member MemberName="Destination">
-      <MemberSignature Language="C#" Value="public Azure.AI.Projects.Agents.TelephonyOutboundDestination Destination { get; }" />
-      <MemberSignature Language="ILAsm" Value=".property instance class Azure.AI.Projects.Agents.TelephonyOutboundDestination Destination" />
+      <MemberSignature Language="C#" Value="public Azure.AI.Projects.Agents.TelephonyAddress Destination { get; }" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.AI.Projects.Agents.TelephonyAddress Destination" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.TelephonyCallJob.Destination" />
-      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Destination As TelephonyOutboundDestination" />
-      <MemberSignature Language="F#" Value="member this.Destination : Azure.AI.Projects.Agents.TelephonyOutboundDestination" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.Destination" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Destination As TelephonyAddress" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="F#" Value="member this.Destination : Azure.AI.Projects.Agents.TelephonyAddress" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.Destination" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="C#" Value="public Azure.AI.Projects.Agents.TelephonyOutboundDestination Destination { get; }" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.AI.Projects.Agents.TelephonyOutboundDestination Destination" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Destination As TelephonyOutboundDestination" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="F#" Value="member this.Destination : Azure.AI.Projects.Agents.TelephonyOutboundDestination" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.Destination" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Azure.AI.Projects.Agents.TelephonyOutboundDestination</ReturnType>
+        <ReturnType FrameworkAlternate="azure-dotnet">Azure.AI.Projects.Agents.TelephonyAddress</ReturnType>
+        <ReturnType FrameworkAlternate="azure-dotnet-preview">Azure.AI.Projects.Agents.TelephonyOutboundDestination</ReturnType>
       </ReturnValue>
       <Docs>
         <summary> The phone destination to call. </summary>
@@ -157,6 +208,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -177,6 +229,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJob</ReturnType>
@@ -203,6 +256,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -215,6 +269,26 @@
         <param name="writer"> The JSON writer. </param>
         <param name="options"> The client options for reading and writing models. </param>
         <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="NextAttemptAt">
+      <MemberSignature Language="C#" Value="public DateTimeOffset? NextAttemptAt { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; NextAttemptAt" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.TelephonyCallJob.NextAttemptAt" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property NextAttemptAt As Nullable(Of DateTimeOffset)" />
+      <MemberSignature Language="F#" Value="member this.NextAttemptAt : Nullable&lt;DateTimeOffset&gt;" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.NextAttemptAt" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Nullable&lt;System.DateTimeOffset&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The Unix timestamp in seconds at which the next retry becomes eligible. </summary>
+        <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -268,6 +342,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJob</ReturnType>
@@ -292,6 +367,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJob</ReturnType>
@@ -318,6 +394,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>
@@ -342,6 +419,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -362,12 +440,13 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyOutboundRetryPolicy</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> The frozen provider-attempt retry policy. </summary>
+        <summary> Frozen retry policy. Omission at creation returns fixed_interval with max_attempts=1 and interval=0 seconds: one initial attempt, no retry. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -382,6 +461,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Int64</ReturnType>
@@ -402,6 +482,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJobSchedule</ReturnType>
@@ -413,21 +494,27 @@
       </Docs>
     </Member>
     <Member MemberName="Source">
-      <MemberSignature Language="C#" Value="public string Source { get; }" />
-      <MemberSignature Language="ILAsm" Value=".property instance string Source" />
+      <MemberSignature Language="C#" Value="public Azure.AI.Projects.Agents.TelephonyAddress Source { get; }" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.AI.Projects.Agents.TelephonyAddress Source" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.TelephonyCallJob.Source" />
-      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Source As String" />
-      <MemberSignature Language="F#" Value="member this.Source : string" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.Source" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Source As TelephonyAddress" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="F#" Value="member this.Source : Azure.AI.Projects.Agents.TelephonyAddress" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.Source" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="C#" Value="public string Source { get; }" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="ILAsm" Value=".property instance string Source" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Source As String" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="F#" Value="member this.Source : string" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.Source" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>System.String</ReturnType>
+        <ReturnType FrameworkAlternate="azure-dotnet">Azure.AI.Projects.Agents.TelephonyAddress</ReturnType>
+        <ReturnType FrameworkAlternate="azure-dotnet-preview">System.String</ReturnType>
       </ReturnValue>
       <Docs>
-        <summary> The caller identity used to originate the call. For a Twilio connection, provide an authorized E.164 phone number. For an Azure Communication Services / Teams Phone extensibility connection, provide the Teams Resource Account object ID. The identity type is inferred from the connection category; originating does not change inbound routing. </summary>
+        <summary> Caller identity: phone_number for Twilio/SIP, or a teams resource-account GUID for ACS/Teams Phone extensibility. No sip source URI. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>
@@ -442,6 +529,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJobStatus</ReturnType>
@@ -462,13 +550,14 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Collections.Generic.IDictionary&lt;System.String,System.BinaryData&gt;</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>
-            Structured input values available to the agent and greeting for this call. Agent-declared inputs are validated against their schemas; omitted optional inputs may use their Agent-defined default values, while omitted required inputs are rejected. Additional inputs remain available as dynamic template variables.
+            Agent/greeting inputs, including nested JSON and null. Agent schemas, required fields and defaults apply.
             <para> To assign an object to the value of this property use <see cref="M:System.BinaryData.FromObjectAsJson``1(``0,System.Text.Json.JsonSerializerOptions)" />. </para><para> To assign an already formatted json string to this property use <see cref="M:System.BinaryData.FromString(System.String)" />. </para><para>
             Examples:
             <list type="bullet"><item><term> BinaryData.FromObjectAsJson("foo"). </term><description> Creates a payload of "foo". </description></item><item><term> BinaryData.FromString("\"foo\""). </term><description> Creates a payload of "foo". </description></item><item><term> BinaryData.FromObjectAsJson(new { key = "value" }). </term><description> Creates a payload of { "key": "value" }. </description></item><item><term> BinaryData.FromString("{\"key\": \"value\"}"). </term><description> Creates a payload of { "key": "value" }. </description></item></list></para></summary>
@@ -489,6 +578,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJob</ReturnType>
@@ -518,6 +608,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
@@ -546,6 +637,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.AI.Projects.Agents.TelephonyCallJob</ReturnType>
@@ -575,6 +667,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.String</ReturnType>
@@ -602,6 +695,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.BinaryData</ReturnType>
@@ -626,12 +720,33 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Nullable&lt;Azure.AI.Projects.Agents.TelephonyCallJobTerminalReason&gt;</ReturnType>
       </ReturnValue>
       <Docs>
         <summary> The stable service-generated reason for the overall outbound call job, which can span multiple provider attempts, when available. Interpret this with `status`: a queued job can retain a temporary dispatch-deferral reason. Additional string codes may be returned. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="UpdatedAt">
+      <MemberSignature Language="C#" Value="public DateTimeOffset UpdatedAt { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.DateTimeOffset UpdatedAt" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.TelephonyCallJob.UpdatedAt" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property UpdatedAt As DateTimeOffset" />
+      <MemberSignature Language="F#" Value="member this.UpdatedAt : DateTimeOffset" Usage="Azure.AI.Projects.Agents.TelephonyCallJob.UpdatedAt" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.DateTimeOffset</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> The Unix timestamp in seconds when the call job was last updated. </summary>
         <value>To be added.</value>
         <remarks>To be added.</remarks>
       </Docs>

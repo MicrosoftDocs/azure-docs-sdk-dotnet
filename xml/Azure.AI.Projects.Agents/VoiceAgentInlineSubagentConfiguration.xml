@@ -1,0 +1,342 @@
+<Type Name="VoiceAgentInlineSubagentConfiguration" FullName="Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration">
+  <TypeSignature Language="C#" Value="public class VoiceAgentInlineSubagentConfiguration : Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration, System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;, System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit VoiceAgentInlineSubagentConfiguration extends Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration implements class System.ClientModel.Primitives.IJsonModel`1&lt;class Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;, class System.ClientModel.Primitives.IPersistableModel`1&lt;class Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;" />
+  <TypeSignature Language="DocId" Value="T:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration" />
+  <TypeSignature Language="VB.NET" Value="Public Class VoiceAgentInlineSubagentConfiguration&#xA;Inherits VoiceAgentSubagentConfiguration&#xA;Implements IJsonModel(Of VoiceAgentInlineSubagentConfiguration), IPersistableModel(Of VoiceAgentInlineSubagentConfiguration)" />
+  <TypeSignature Language="F#" Value="type VoiceAgentInlineSubagentConfiguration = class&#xA;    inherit VoiceAgentSubagentConfiguration&#xA;    interface IJsonModel&lt;VoiceAgentInlineSubagentConfiguration&gt;&#xA;    interface IPersistableModel&lt;VoiceAgentInlineSubagentConfiguration&gt;" />
+  <AssemblyInfo>
+    <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</BaseTypeName>
+  </Base>
+  <Interfaces>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;</InterfaceName>
+    </Interface>
+    <Interface>
+      <InterfaceName>System.ClientModel.Primitives.IPersistableModel&lt;T&gt;</InterfaceName>
+    </Interface>
+  </Interfaces>
+  <Docs>
+    <summary> Configuration for inline voice subagents that may become active through Handoff. </summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public VoiceAgentInlineSubagentConfiguration (System.Collections.Generic.IEnumerable&lt;Azure.AI.Projects.Agents.InlineVoiceSubagent&gt; subagents);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(class System.Collections.Generic.IEnumerable`1&lt;class Azure.AI.Projects.Agents.InlineVoiceSubagent&gt; subagents) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.#ctor(System.Collections.Generic.IEnumerable{Azure.AI.Projects.Agents.InlineVoiceSubagent})" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (subagents As IEnumerable(Of InlineVoiceSubagent))" />
+      <MemberSignature Language="F#" Value="new Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration : seq&lt;Azure.AI.Projects.Agents.InlineVoiceSubagent&gt; -&gt; Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration" Usage="new Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration subagents" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="subagents" Type="System.Collections.Generic.IEnumerable&lt;Azure.AI.Projects.Agents.InlineVoiceSubagent&gt;" />
+      </Parameters>
+      <Docs>
+        <param name="subagents">
+            Inline voice subagents owned and versioned with the parent Voice Agent. `$entrypoint` must be first, followed
+            by at least one specialist and at most 31 additional subagents. Each subagent declares its outgoing
+            `handoff_conditions`; condition identifiers and the 128-condition limit apply across the entire Agent.
+            </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration" />. </summary>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentNullException">
+          <paramref name="subagents" /> is null. </exception>
+      </Docs>
+    </Member>
+    <Member MemberName="HandoffPolicy">
+      <MemberSignature Language="C#" Value="public Azure.AI.Projects.Agents.VoiceAgentHandoffPolicy HandoffPolicy { get; set; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class Azure.AI.Projects.Agents.VoiceAgentHandoffPolicy HandoffPolicy" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.HandoffPolicy" />
+      <MemberSignature Language="VB.NET" Value="Public Property HandoffPolicy As VoiceAgentHandoffPolicy" />
+      <MemberSignature Language="F#" Value="member this.HandoffPolicy : Azure.AI.Projects.Agents.VoiceAgentHandoffPolicy with get, set" Usage="Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.HandoffPolicy" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.AI.Projects.Agents.VoiceAgentHandoffPolicy</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary> Session-wide Handoff limits. Requires `$entrypoint` with at least one outgoing condition. When omitted, the service permits up to 16 completed and 16 attempted handoffs. </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelCreateCore">
+      <MemberSignature Language="C#" Value="protected override Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration JsonModelCreateCore (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration JsonModelCreateCore(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function JsonModelCreateCore (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As VoiceAgentSubagentConfiguration" />
+      <MemberSignature Language="F#" Value="override this.JsonModelCreateCore : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration" Usage="voiceAgentInlineSubagentConfiguration.JsonModelCreateCore (reader, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="JsonModelWriteCore">
+      <MemberSignature Language="C#" Value="protected override void JsonModelWriteCore (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance void JsonModelWriteCore(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Sub JsonModelWriteCore (writer As Utf8JsonWriter, options As ModelReaderWriterOptions)" />
+      <MemberSignature Language="F#" Value="override this.JsonModelWriteCore : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="voiceAgentInlineSubagentConfiguration.JsonModelWriteCore (writer, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelCreateCore">
+      <MemberSignature Language="C#" Value="protected override Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration PersistableModelCreateCore (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration PersistableModelCreateCore(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function PersistableModelCreateCore (data As BinaryData, options As ModelReaderWriterOptions) As VoiceAgentSubagentConfiguration" />
+      <MemberSignature Language="F#" Value="override this.PersistableModelCreateCore : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration" Usage="voiceAgentInlineSubagentConfiguration.PersistableModelCreateCore (data, options)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PersistableModelWriteCore">
+      <MemberSignature Language="C#" Value="protected override BinaryData PersistableModelWriteCore (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method familyhidebysig virtual instance class System.BinaryData PersistableModelWriteCore(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Protected Overrides Function PersistableModelWriteCore (options As ModelReaderWriterOptions) As BinaryData" />
+      <MemberSignature Language="F#" Value="override this.PersistableModelWriteCore : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="voiceAgentInlineSubagentConfiguration.PersistableModelWriteCore options" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Subagents">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IList&lt;Azure.AI.Projects.Agents.InlineVoiceSubagent&gt; Subagents { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IList`1&lt;class Azure.AI.Projects.Agents.InlineVoiceSubagent&gt; Subagents" />
+      <MemberSignature Language="DocId" Value="P:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.Subagents" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Subagents As IList(Of InlineVoiceSubagent)" />
+      <MemberSignature Language="F#" Value="member this.Subagents : System.Collections.Generic.IList&lt;Azure.AI.Projects.Agents.InlineVoiceSubagent&gt;" Usage="Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.Subagents" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IList&lt;Azure.AI.Projects.Agents.InlineVoiceSubagent&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Inline voice subagents owned and versioned with the parent Voice Agent. `$entrypoint` must be first, followed
+            by at least one specialist and at most 31 additional subagents. Each subagent declares its outgoing
+            `handoff_conditions`; condition identifiers and the 128-condition limit apply across the entire Agent.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration IJsonModel&lt;VoiceAgentInlineSubagentConfiguration&gt;.Create (ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create(valuetype System.Text.Json.Utf8JsonReader&amp; reader, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#Projects#Agents#VoiceAgentInlineSubagentConfiguration&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (ByRef reader As Utf8JsonReader, options As ModelReaderWriterOptions) As VoiceAgentInlineSubagentConfiguration Implements IJsonModel(Of VoiceAgentInlineSubagentConfiguration).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create : Utf8JsonReader * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration" Usage="voiceAgentInlineSubagentConfiguration.System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create (reader, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="reader" Type="System.Text.Json.Utf8JsonReader" RefType="ref" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="reader"> The JSON reader. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write">
+      <MemberSignature Language="C#" Value="void IJsonModel&lt;VoiceAgentInlineSubagentConfiguration&gt;.Write (System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance void System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write(class System.Text.Json.Utf8JsonWriter writer, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.System#ClientModel#Primitives#IJsonModel&lt;Azure#AI#Projects#Agents#VoiceAgentInlineSubagentConfiguration&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Sub Write (writer As Utf8JsonWriter, options As ModelReaderWriterOptions) Implements IJsonModel(Of VoiceAgentInlineSubagentConfiguration).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit&#xA;override this.System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write : System.Text.Json.Utf8JsonWriter * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; unit" Usage="voiceAgentInlineSubagentConfiguration.System.ClientModel.Primitives.IJsonModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write (writer, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IJsonModel`1.Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="writer" Type="System.Text.Json.Utf8JsonWriter" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="writer"> The JSON writer. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create">
+      <MemberSignature Language="C#" Value="Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration IPersistableModel&lt;VoiceAgentInlineSubagentConfiguration&gt;.Create (BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create(class System.BinaryData data, class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#Projects#Agents#VoiceAgentInlineSubagentConfiguration&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Create (data As BinaryData, options As ModelReaderWriterOptions) As VoiceAgentInlineSubagentConfiguration Implements IPersistableModel(Of VoiceAgentInlineSubagentConfiguration).Create" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create : BinaryData * System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration" Usage="voiceAgentInlineSubagentConfiguration.System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Create (data, options)" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="data" Type="System.BinaryData" />
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="data"> The data to parse. </param>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.GetFormatFromOptions">
+      <MemberSignature Language="C#" Value="string IPersistableModel&lt;VoiceAgentInlineSubagentConfiguration&gt;.GetFormatFromOptions (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance string System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.GetFormatFromOptions(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#Projects#Agents#VoiceAgentInlineSubagentConfiguration&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function GetFormatFromOptions (options As ModelReaderWriterOptions) As String Implements IPersistableModel(Of VoiceAgentInlineSubagentConfiguration).GetFormatFromOptions" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.GetFormatFromOptions : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; string" Usage="voiceAgentInlineSubagentConfiguration.System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.GetFormatFromOptions options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write">
+      <MemberSignature Language="C#" Value="BinaryData IPersistableModel&lt;VoiceAgentInlineSubagentConfiguration&gt;.Write (System.ClientModel.Primitives.ModelReaderWriterOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method hidebysig newslot virtual instance class System.BinaryData System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write(class System.ClientModel.Primitives.ModelReaderWriterOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration.System#ClientModel#Primitives#IPersistableModel&lt;Azure#AI#Projects#Agents#VoiceAgentInlineSubagentConfiguration&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <MemberSignature Language="VB.NET" Value="Function Write (options As ModelReaderWriterOptions) As BinaryData Implements IPersistableModel(Of VoiceAgentInlineSubagentConfiguration).Write" />
+      <MemberSignature Language="F#" Value="abstract member System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData&#xA;override this.System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write : System.ClientModel.Primitives.ModelReaderWriterOptions -&gt; BinaryData" Usage="voiceAgentInlineSubagentConfiguration.System.ClientModel.Primitives.IPersistableModel&lt;Azure.AI.Projects.Agents.VoiceAgentInlineSubagentConfiguration&gt;.Write options" />
+      <MemberType>Method</MemberType>
+      <Implements>
+        <InterfaceMember>M:System.ClientModel.Primitives.IPersistableModel`1.Write(System.ClientModel.Primitives.ModelReaderWriterOptions)</InterfaceMember>
+      </Implements>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects.Agents</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.BinaryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.ModelReaderWriterOptions" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The client options for reading and writing models. </param>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

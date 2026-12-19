@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.AI.Projects</AssemblyName>
     <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>OpenAI.Realtime.RealtimeClient</BaseTypeName>
@@ -14,9 +15,13 @@
   <Interfaces />
   <Docs>
     <summary>
-            The extended real time client.
+            Connects to Realtime sessions for Foundry voice agents.
             </summary>
-    <remarks>To be added.</remarks>
+    <remarks>
+            Connections use the project's Microsoft Entra ID credentials. Inherited client-secret creation
+            methods are not mapped to Voice Agent endpoints. <see cref="P:OpenAI.Realtime.RealtimeSessionClientOptions.ClientSecret" />
+            does not provide ephemeral authentication for these Voice Agent connections.
+            </remarks>
   </Docs>
   <Members>
     <Member MemberName=".ctor">
@@ -28,11 +33,12 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters />
       <Docs>
         <summary>
-            Internal empty constructor for mocking.
+            Initializes a new instance for mocking.
             </summary>
         <remarks>To be added.</remarks>
       </Docs>
@@ -48,6 +54,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task&lt;OpenAI.Realtime.RealtimeSessionClient&gt;</ReturnType>
@@ -59,26 +66,20 @@
         <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
       </Parameters>
       <Docs>
-        <param name="model">The name of the voice agent to connect to (used as the <c>{agentName}</c> path segment).</param>
+        <param name="model">The voice agent name, not a model deployment name.</param>
         <param name="intent">The client intent.</param>
         <param name="options">
-            Additional connection options. Use <see cref="P:Azure.AI.Projects.ProjectsRealtimeSessionClientOptions.Transport" />
-            to select a Voice Agent transport, or <see cref="P:OpenAI.Realtime.RealtimeSessionClientOptions.QueryString" />
-            to pass Foundry's "store" option as <c>"store=true"</c> or <c>"store=false"</c>.
+            Connection options. Use <see cref="P:Azure.AI.Projects.ProjectsRealtimeSessionClientOptions.Transport" /> to select
+            a transport and <see cref="P:OpenAI.Realtime.RealtimeSessionClientOptions.QueryString" /> to set <c>store=true</c>
+            or <c>store=false</c>.
             </param>
-        <param name="cancellationToken" />
+        <param name="cancellationToken">Cancels authentication and connection.</param>
         <summary>
-            Starts and connects a realtime session for the named voice agent. Overrides
-            <see cref="M:OpenAI.Realtime.RealtimeClient.StartSessionAsync(System.String,System.String,OpenAI.Realtime.RealtimeSessionClientOptions,System.Threading.CancellationToken)" />
-            rather than introducing a differently-named method: this is the public, documented way to
-            start a voice-agent session -- get a <see cref="T:Azure.AI.Projects.ProjectsRealtimeClient" /> from
-            <see cref="P:Azure.AI.Projects.AIProjectClient.ProjectsRealtimeClient" />, then call this (inherited/overridden)
-            method on it, the same way an OpenAI <see cref="T:OpenAI.Realtime.RealtimeClient" /> consumer would.
+            Starts a Realtime session for the named Foundry voice agent.
             </summary>
         <returns>
-            An already-connected <see cref="T:Azure.AI.Projects.ProjectsRealtimeSessionClient" /> (returned as the base
-            <see cref="T:OpenAI.Realtime.RealtimeSessionClient" /> type: <c>Task&lt;T&gt;</c> isn't covariant in <c>T</c>
-            even under C# 9+ override covariance, unlike a method's own direct return type).
+            A connected <see cref="T:Azure.AI.Projects.ProjectsRealtimeSessionClient" />, returned as <see cref="T:OpenAI.Realtime.RealtimeSessionClient" />.
+            Dispose the session when finished.
             </returns>
         <remarks>To be added.</remarks>
         <exception cref="T:System.ArgumentException">The selected transport has no value.</exception>

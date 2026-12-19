@@ -33,7 +33,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -50,7 +49,7 @@
         <param name="startedOn"> Start time of a database level validation. </param>
         <param name="endedOn"> End time of a database level validation. </param>
         <param name="summary"> Summary of database level validations. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.DbLevelValidationStatus" />. </summary>
+        <summary> Validation status summary for a database. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.DbLevelValidationStatus" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -94,7 +93,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -135,7 +133,7 @@
         <param name="incomingChanges"> Change Data Capture incoming changes counter. </param>
         <param name="latency"> Lag in seconds between source and target during online phase. </param>
         <param name="message"> Error message, if any, for the migration state. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.DbMigrationStatus" />. </summary>
+        <summary> Migration state of a database. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.DbMigrationStatus" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -437,7 +435,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -498,15 +495,15 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ObjectRecommendationAnalyzedWorkload</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="startOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="endOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="queryCount" Type="System.Nullable&lt;System.Int32&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="startOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" />
+        <Parameter Name="endOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" />
+        <Parameter Name="queryCount" Type="System.Nullable&lt;System.Int32&gt;" />
       </Parameters>
       <Docs>
         <param name="startOn"> Start time (UTC) of the workload analyzed. </param>
         <param name="endOn"> End time (UTC) of the workload analyzed. </param>
         <param name="queryCount"> Number of queries from the workload that were examined to produce this recommendation. For DROP INDEX recommendations it's 0 (zero). </param>
-        <summary>To be added.</summary>
+        <summary> Workload information for the recommended action. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ObjectRecommendationAnalyzedWorkload" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -520,7 +517,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -543,7 +539,7 @@
         <param name="indexName"> Index name. </param>
         <param name="indexColumns"> Index columns. </param>
         <param name="includedColumns"> Index included columns. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ObjectRecommendationDetails" />. </summary>
+        <summary> Recommendation details for the recommended action. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ObjectRecommendationDetails" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -563,13 +559,13 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ObjectRecommendationImplementationDetails</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="method" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="script" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="method" Type="System.String" />
+        <Parameter Name="script" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="method"> Method of implementation for recommended action. </param>
         <param name="script"> Implementation script for the recommended action. </param>
-        <summary>To be added.</summary>
+        <summary> Implementation details for the recommended action. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ObjectRecommendationImplementationDetails" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -589,7 +585,7 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlBackupContent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="backupName" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="backupName" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="backupName"> Backup Name for the current backup. </param>
@@ -609,7 +605,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -622,7 +617,7 @@
       <Docs>
         <param name="capabilityStatus"> Status of the capability. </param>
         <param name="reason"> Reason for the capability not being available. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlBaseCapability" />. </summary>
+        <summary> Base object for representing capability. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlBaseCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -636,7 +631,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -655,7 +649,7 @@
         <param name="isNameAvailable"> Indicates if the migration name is available. </param>
         <param name="reason"> Migration name availability reason. </param>
         <param name="message"> Migration name availability message. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlCheckMigrationNameAvailabilityContent" />. </summary>
+        <summary> Availability of a migration name. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlCheckMigrationNameAvailabilityContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -669,7 +663,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -724,15 +717,15 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerAuthConfig</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="activeDirectoryAuth" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerActiveDirectoryAuthEnum&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="passwordAuth" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerPasswordAuthEnum&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="tenantId" Type="System.Nullable&lt;System.Guid&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="activeDirectoryAuth" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerActiveDirectoryAuthEnum&gt;" />
+        <Parameter Name="passwordAuth" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerPasswordAuthEnum&gt;" />
+        <Parameter Name="tenantId" Type="System.Nullable&lt;System.Guid&gt;" />
       </Parameters>
       <Docs>
         <param name="activeDirectoryAuth"> Indicates if the server supports Microsoft Entra authentication. </param>
         <param name="passwordAuth"> Indicates if the server supports password based authentication. </param>
         <param name="tenantId"> Identifier of the tenant of the delegated resource. </param>
-        <summary>To be added.</summary>
+        <summary> Authentication configuration properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerAuthConfig" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -746,7 +739,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -775,17 +767,24 @@
       </Docs>
     </Member>
     <Member MemberName="PostgreSqlFlexibleServerBackupProperties">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties (int? backupRetentionDays = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup = default, DateTimeOffset? earliestRestoreOn = default);" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties (int? backupRetentionDays, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup, DateTimeOffset? earliestRestoreOn);" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties(valuetype System.Nullable`1&lt;int32&gt; backupRetentionDays, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum&gt; geoRedundantBackup, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; earliestRestoreOn) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerBackupProperties(System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum},System.Nullable{System.DateTimeOffset})" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerBackupProperties (Optional backupRetentionDays As Nullable(Of Integer) = Nothing, Optional geoRedundantBackup As Nullable(Of PostgreSqlFlexibleServerGeoRedundantBackupEnum) = Nothing, Optional earliestRestoreOn As Nullable(Of DateTimeOffset) = Nothing) As PostgreSqlFlexibleServerBackupProperties" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerBackupProperties (backupRetentionDays As Nullable(Of Integer), geoRedundantBackup As Nullable(Of PostgreSqlFlexibleServerGeoRedundantBackupEnum), earliestRestoreOn As Nullable(Of DateTimeOffset)) As PostgreSqlFlexibleServerBackupProperties" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerBackupProperties : Nullable&lt;int&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum&gt; * Nullable&lt;DateTimeOffset&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerBackupProperties (backupRetentionDays, geoRedundantBackup, earliestRestoreOn)" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties (int? backupRetentionDays = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup = default, DateTimeOffset? earliestRestoreOn = default);" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerBackupProperties (Optional backupRetentionDays As Nullable(Of Integer) = Nothing, Optional geoRedundantBackup As Nullable(Of PostgreSqlFlexibleServerGeoRedundantBackupEnum) = Nothing, Optional earliestRestoreOn As Nullable(Of DateTimeOffset) = Nothing) As PostgreSqlFlexibleServerBackupProperties" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties</ReturnType>
       </ReturnValue>
@@ -798,7 +797,37 @@
         <param name="backupRetentionDays"> Backup retention days for the server. </param>
         <param name="geoRedundantBackup"> Indicates if the server is configured to create geographically redundant backups. </param>
         <param name="earliestRestoreOn"> Earliest restore point time (ISO8601 format) for a server. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties" />. </summary>
+        <summary> Backup properties of a server. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerBackupProperties">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties (int? backupRetentionDays = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum? geoRedundantBackup = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerImmutableBackupMode? immutableBackup = default, DateTimeOffset? earliestRestoreOn = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties PostgreSqlFlexibleServerBackupProperties(valuetype System.Nullable`1&lt;int32&gt; backupRetentionDays, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum&gt; geoRedundantBackup, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerImmutableBackupMode&gt; immutableBackup, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; earliestRestoreOn) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerBackupProperties(System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerImmutableBackupMode},System.Nullable{System.DateTimeOffset})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerBackupProperties (Optional backupRetentionDays As Nullable(Of Integer) = Nothing, Optional geoRedundantBackup As Nullable(Of PostgreSqlFlexibleServerGeoRedundantBackupEnum) = Nothing, Optional immutableBackup As Nullable(Of PostgreSqlFlexibleServerImmutableBackupMode) = Nothing, Optional earliestRestoreOn As Nullable(Of DateTimeOffset) = Nothing) As PostgreSqlFlexibleServerBackupProperties" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerBackupProperties : Nullable&lt;int&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerImmutableBackupMode&gt; * Nullable&lt;DateTimeOffset&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerBackupProperties (backupRetentionDays, geoRedundantBackup, immutableBackup, earliestRestoreOn)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="backupRetentionDays" Type="System.Nullable&lt;System.Int32&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="geoRedundantBackup" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerGeoRedundantBackupEnum&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="immutableBackup" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerImmutableBackupMode&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="earliestRestoreOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="backupRetentionDays"> Backup retention days for the server. </param>
+        <param name="geoRedundantBackup"> Indicates if the server is configured to create geographically redundant backups. </param>
+        <param name="immutableBackup"> Indicates if the server is configured to create immutable backups. </param>
+        <param name="earliestRestoreOn"> Earliest restore point time (ISO8601 format) for a server. </param>
+        <summary> Backup properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupProperties" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -818,11 +847,11 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupSettings</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="backupName" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="backupName" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="backupName"> Backup Name for the current backup. </param>
-        <summary>To be added.</summary>
+        <summary> Settings for the long term backup. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupSettings" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -842,11 +871,11 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupStoreDetails</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="sasUriList" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="sasUriList" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
       </Parameters>
       <Docs>
         <param name="sasUriList"> List of SAS uri of storage containers where backup data is to be streamed/copied. </param>
-        <summary>To be added.</summary>
+        <summary> Details about the target where the backup content will be stored. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupStoreDetails" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -860,7 +889,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -909,7 +937,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -964,7 +991,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1001,7 +1027,7 @@
         <param name="storageAutoGrowthSupported"> Indicates if storage autogrow is supported in this location. 'Enabled' means storage autogrow is supported. 'Disabled' stands for storage autogrow is not supported. Will be deprecated in the future. Look to Supported Features for 'StorageAutoGrowth'. </param>
         <param name="onlineResizeSupported"> Indicates if resizing the storage, without interrupting the operation of the database engine, is supported in this location for the given subscription. 'Enabled' means resizing the storage without interrupting the operation of the database engine is supported. 'Disabled' means resizing the storage without interrupting the operation of the database engine is not supported. Will be deprecated in the future. Look to Supported Features for 'OnlineResize'. </param>
         <param name="restricted"> Indicates if this location is restricted. 'Enabled' means location is restricted. 'Disabled' stands for location is not restricted. Will be deprecated in the future. Look to Supported Features for 'Restricted'. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerCapabilityProperties" />. </summary>
+        <summary> Capability for the Azure Database for PostgreSQL flexible server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerCapabilityProperties" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1021,13 +1047,13 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerClusterProperties</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="clusterSize" Type="System.Nullable&lt;System.Int32&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="defaultDatabaseName" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="clusterSize" Type="System.Nullable&lt;System.Int32&gt;" />
+        <Parameter Name="defaultDatabaseName" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="clusterSize"> Number of nodes assigned to the elastic cluster. </param>
         <param name="defaultDatabaseName"> Default database name for the elastic cluster. </param>
-        <summary>To be added.</summary>
+        <summary> Cluster properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerClusterProperties" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1041,11 +1067,10 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -1092,7 +1117,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1145,7 +1169,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1187,34 +1210,34 @@
         <Parameter Name="createMode" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerCreateMode&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> The id. </param>
-        <param name="name"> The name. </param>
-        <param name="resourceType"> The resourceType. </param>
-        <param name="systemData"> The systemData. </param>
-        <param name="tags"> The tags. </param>
-        <param name="location"> The location. </param>
-        <param name="sku"> The SKU (pricing tier) of the server. </param>
-        <param name="identity"> Describes the identity of the application. </param>
-        <param name="administratorLogin"> The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). </param>
-        <param name="administratorLoginPassword"> The administrator login password (required for server creation). </param>
-        <param name="version"> PostgreSQL Server version. </param>
-        <param name="minorVersion"> The minor version of the server. </param>
-        <param name="state"> A state of a server that is visible to user. </param>
-        <param name="fullyQualifiedDomainName"> The fully qualified domain name of a server. </param>
-        <param name="storageSizeInGB"> Storage size in GB. </param>
-        <param name="authConfig"> AuthConfig properties of a server. </param>
+        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        <param name="name"> The name of the resource. </param>
+        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        <param name="tags"> Resource tags. </param>
+        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="sku"> Compute tier and size of a server. </param>
+        <param name="identity"> User assigned managed identities assigned to the server. </param>
+        <param name="administratorLogin"> Name of the login designated as the first password based administrator assigned to your instance of PostgreSQL. Must be specified the first time that you enable password based authentication on a server. Once set to a given value, it cannot be changed for the rest of the life of a server. If you disable password based authentication on a server which had it enabled, this password based role isn't deleted. </param>
+        <param name="administratorLoginPassword"> Password assigned to the administrator login. As long as password authentication is enabled, this password can be changed at any time. </param>
+        <param name="version"> Major version of PostgreSQL database engine. </param>
+        <param name="minorVersion"> Minor version of PostgreSQL database engine. </param>
+        <param name="state"> Possible states of a server. </param>
+        <param name="fullyQualifiedDomainName"> Fully qualified domain name of a server. </param>
+        <param name="storageSizeInGB"> Size of storage assigned to a server. </param>
+        <param name="authConfig"> Authentication configuration properties of a server. </param>
         <param name="dataEncryption"> Data encryption properties of a server. </param>
         <param name="backup"> Backup properties of a server. </param>
-        <param name="network"> Network properties of a server. This Network property is required to be passed only in case you want the server to be Private access server. </param>
+        <param name="network"> Network properties of a server. Only required if you want your server to be integrated into a virtual network provided by customer. </param>
         <param name="highAvailability"> High availability properties of a server. </param>
         <param name="maintenanceWindow"> Maintenance window properties of a server. </param>
-        <param name="sourceServerResourceId"> The source server resource ID to restore from. It's required when 'createMode' is 'PointInTimeRestore' or 'GeoRestore' or 'Replica' or 'ReviveDropped'. This property is returned only for Replica server. </param>
-        <param name="pointInTimeUtc"> Restore point creation time (ISO8601 format), specifying the time to restore from. It's required when 'createMode' is 'PointInTimeRestore' or 'GeoRestore' or 'ReviveDropped'. </param>
-        <param name="availabilityZone"> availability zone information of the server. </param>
-        <param name="replicationRole"> Replication role of the server. </param>
-        <param name="replicaCapacity"> Replicas allowed for a server. </param>
-        <param name="createMode"> The mode to create a new PostgreSQL server. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerData" />. </summary>
+        <param name="sourceServerResourceId"> Identifier of the server to be used as the source of the new server. Required when 'createMode' is 'PointInTimeRestore', 'GeoRestore', 'Replica', or 'ReviveDropped'. This property is returned only when the target server is a read replica. </param>
+        <param name="pointInTimeUtc"> Creation time (in ISO8601 format) of the backup which you want to restore in the new server. It's required when 'createMode' is 'PointInTimeRestore', 'GeoRestore', or 'ReviveDropped'. </param>
+        <param name="availabilityZone"> Availability zone of a server. </param>
+        <param name="replicationRole"> Role of the server in a replication set. </param>
+        <param name="replicaCapacity"> Maximum number of read replicas allowed for a server. </param>
+        <param name="createMode"> Creation mode of a new server. </param>
+        <summary> Properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1228,7 +1251,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1272,36 +1294,36 @@
         <Parameter Name="privateEndpointConnections" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServersPrivateEndpointConnectionData&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> The id. </param>
-        <param name="name"> The name. </param>
-        <param name="resourceType"> The resourceType. </param>
-        <param name="systemData"> The systemData. </param>
-        <param name="tags"> The tags. </param>
-        <param name="location"> The location. </param>
-        <param name="sku"> The SKU (pricing tier) of the server. </param>
-        <param name="identity"> Describes the identity of the application. </param>
-        <param name="administratorLogin"> The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). </param>
-        <param name="administratorLoginPassword"> The administrator login password (required for server creation). </param>
-        <param name="version"> PostgreSQL Server version. </param>
-        <param name="minorVersion"> The minor version of the server. </param>
-        <param name="state"> A state of a server that is visible to user. </param>
-        <param name="fullyQualifiedDomainName"> The fully qualified domain name of a server. </param>
+        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        <param name="name"> The name of the resource. </param>
+        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        <param name="tags"> Resource tags. </param>
+        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="sku"> Compute tier and size of a server. </param>
+        <param name="identity"> User assigned managed identities assigned to the server. </param>
+        <param name="administratorLogin"> Name of the login designated as the first password based administrator assigned to your instance of PostgreSQL. Must be specified the first time that you enable password based authentication on a server. Once set to a given value, it cannot be changed for the rest of the life of a server. If you disable password based authentication on a server which had it enabled, this password based role isn't deleted. </param>
+        <param name="administratorLoginPassword"> Password assigned to the administrator login. As long as password authentication is enabled, this password can be changed at any time. </param>
+        <param name="version"> Major version of PostgreSQL database engine. </param>
+        <param name="minorVersion"> Minor version of PostgreSQL database engine. </param>
+        <param name="state"> Possible states of a server. </param>
+        <param name="fullyQualifiedDomainName"> Fully qualified domain name of a server. </param>
         <param name="storage"> Storage properties of a server. </param>
-        <param name="authConfig"> AuthConfig properties of a server. </param>
+        <param name="authConfig"> Authentication configuration properties of a server. </param>
         <param name="dataEncryption"> Data encryption properties of a server. </param>
         <param name="backup"> Backup properties of a server. </param>
-        <param name="network"> Network properties of a server. This Network property is required to be passed only in case you want the server to be Private access server. </param>
+        <param name="network"> Network properties of a server. Only required if you want your server to be integrated into a virtual network provided by customer. </param>
         <param name="highAvailability"> High availability properties of a server. </param>
         <param name="maintenanceWindow"> Maintenance window properties of a server. </param>
-        <param name="sourceServerResourceId"> The source server resource ID to restore from. It's required when 'createMode' is 'PointInTimeRestore' or 'GeoRestore' or 'Replica' or 'ReviveDropped'. This property is returned only for Replica server. </param>
-        <param name="pointInTimeUtc"> Restore point creation time (ISO8601 format), specifying the time to restore from. It's required when 'createMode' is 'PointInTimeRestore' or 'GeoRestore' or 'ReviveDropped'. </param>
-        <param name="availabilityZone"> availability zone information of the server. </param>
-        <param name="replicationRole"> Replication role of the server. </param>
-        <param name="replicaCapacity"> Replicas allowed for a server. </param>
-        <param name="replica"> Replica properties of a server. These Replica properties are required to be passed only in case you want to Promote a server. </param>
-        <param name="createMode"> The mode to create a new PostgreSQL server. </param>
-        <param name="privateEndpointConnections"> List of private endpoint connections associated with the specified resource. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerData" />. </summary>
+        <param name="sourceServerResourceId"> Identifier of the server to be used as the source of the new server. Required when 'createMode' is 'PointInTimeRestore', 'GeoRestore', 'Replica', or 'ReviveDropped'. This property is returned only when the target server is a read replica. </param>
+        <param name="pointInTimeUtc"> Creation time (in ISO8601 format) of the backup which you want to restore in the new server. It's required when 'createMode' is 'PointInTimeRestore', 'GeoRestore', or 'ReviveDropped'. </param>
+        <param name="availabilityZone"> Availability zone of a server. </param>
+        <param name="replicationRole"> Role of the server in a replication set. </param>
+        <param name="replicaCapacity"> Maximum number of read replicas allowed for a server. </param>
+        <param name="replica"> Read replica properties of a server. Required only in case that you want to promote a server. </param>
+        <param name="createMode"> Creation mode of a new server. </param>
+        <param name="privateEndpointConnections"> List of private endpoint connections associated with the specified server. </param>
+        <summary> Properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1317,7 +1339,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1362,36 +1383,36 @@
         <Parameter Name="cluster" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerClusterProperties" />
       </Parameters>
       <Docs>
-        <param name="id"> The id. </param>
-        <param name="name"> The name. </param>
-        <param name="resourceType"> The resourceType. </param>
-        <param name="systemData"> The systemData. </param>
-        <param name="tags"> The tags. </param>
-        <param name="location"> The location. </param>
-        <param name="sku"> Compute tier and size of a server. </param>
-        <param name="identity"> User assigned managed identities assigned to the server. </param>
-        <param name="administratorLogin"> Name of the login designated as the first password based administrator assigned to your instance of PostgreSQL. Must be specified the first time that you enable password based authentication on a server. Once set to a given value, it cannot be changed for the rest of the life of a server. If you disable password based authentication on a server which had it enabled, this password based role isn't deleted. </param>
-        <param name="administratorLoginPassword"> Password assigned to the administrator login. As long as password authentication is enabled, this password can be changed at any time. </param>
-        <param name="version"> Major version of PostgreSQL database engine. </param>
-        <param name="minorVersion"> Minor version of PostgreSQL database engine. </param>
-        <param name="state"> Possible states of a server. </param>
-        <param name="fullyQualifiedDomainName"> Fully qualified domain name of a server. </param>
-        <param name="storage"> Storage properties of a server. </param>
-        <param name="authConfig"> Authentication configuration properties of a server. </param>
-        <param name="dataEncryption"> Data encryption properties of a server. </param>
-        <param name="backup"> Backup properties of a server. </param>
-        <param name="network"> Network properties of a server. Only required if you want your server to be integrated into a virtual network provided by customer. </param>
-        <param name="highAvailability"> High availability properties of a server. </param>
-        <param name="maintenanceWindow"> Maintenance window properties of a server. </param>
-        <param name="sourceServerResourceId"> Identifier of the server to be used as the source of the new server. Required when 'createMode' is 'PointInTimeRestore', 'GeoRestore', 'Replica', or 'ReviveDropped'. This property is returned only when the target server is a read replica. </param>
-        <param name="pointInTimeUtc"> Creation time (in ISO8601 format) of the backup which you want to restore in the new server. It's required when 'createMode' is 'PointInTimeRestore', 'GeoRestore', or 'ReviveDropped'. </param>
-        <param name="availabilityZone"> Availability zone of a server. </param>
-        <param name="replicationRole"> Role of the server in a replication set. </param>
-        <param name="replicaCapacity"> Maximum number of read replicas allowed for a server. </param>
-        <param name="replica"> Read replica properties of a server. Required only in case that you want to promote a server. </param>
-        <param name="createMode"> Creation mode of a new server. </param>
-        <param name="privateEndpointConnections"> List of private endpoint connections associated with the specified server. </param>
-        <param name="cluster"> Cluster properties of a server. </param>
+        <param name="id"> The resource identifier. </param>
+        <param name="name"> The resource name. </param>
+        <param name="resourceType"> The resource type. </param>
+        <param name="systemData"> Resource metadata. </param>
+        <param name="tags"> Resource tags. </param>
+        <param name="location"> The resource location. </param>
+        <param name="sku"> Compute tier and size. </param>
+        <param name="identity"> User assigned managed identities. </param>
+        <param name="administratorLogin"> Administrator login name. </param>
+        <param name="administratorLoginPassword"> Administrator password. </param>
+        <param name="version"> Major PostgreSQL version. </param>
+        <param name="minorVersion"> Minor PostgreSQL version. </param>
+        <param name="state"> Server state. </param>
+        <param name="fullyQualifiedDomainName"> Fully qualified server domain name. </param>
+        <param name="storage"> Storage properties. </param>
+        <param name="authConfig"> Authentication configuration. </param>
+        <param name="dataEncryption"> Data encryption properties. </param>
+        <param name="backup"> Backup properties. </param>
+        <param name="network"> Network properties. </param>
+        <param name="highAvailability"> High availability properties. </param>
+        <param name="maintenanceWindow"> Maintenance window properties. </param>
+        <param name="sourceServerResourceId"> Source server identifier. </param>
+        <param name="pointInTimeUtc"> Restore point in time. </param>
+        <param name="availabilityZone"> Availability zone. </param>
+        <param name="replicationRole"> Replication role. </param>
+        <param name="replicaCapacity"> Maximum number of read replicas. </param>
+        <param name="replica"> Replica properties. </param>
+        <param name="createMode"> Server creation mode. </param>
+        <param name="privateEndpointConnections"> Private endpoint connections. </param>
+        <param name="cluster"> Cluster properties. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
@@ -1488,7 +1509,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1509,10 +1529,10 @@
         <Parameter Name="collation" Type="System.String" />
       </Parameters>
       <Docs>
-        <param name="id"> The id. </param>
-        <param name="name"> The name. </param>
-        <param name="resourceType"> The resourceType. </param>
-        <param name="systemData"> The systemData. </param>
+        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        <param name="name"> The name of the resource. </param>
+        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         <param name="charset"> Character set of the database. </param>
         <param name="collation"> Collation of the database. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerDatabaseData" />. </summary>
@@ -1535,15 +1555,15 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerDataEncryption</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="primaryKeyUri" Type="System.Uri" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="primaryUserAssignedIdentityId" Type="Azure.Core.ResourceIdentifier" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="geoBackupKeyUri" Type="System.Uri" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="geoBackupUserAssignedIdentityId" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="keyType" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerKeyType&gt;" Index="4" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="primaryEncryptionKeyStatus" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlKeyStatus&gt;" Index="5" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="geoBackupEncryptionKeyStatus" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlKeyStatus&gt;" Index="6" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="primaryFederatedIdentityClientId" Type="System.Nullable&lt;System.Guid&gt;" Index="7" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="geoBackupFederatedIdentityClientId" Type="System.Nullable&lt;System.Guid&gt;" Index="8" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="primaryKeyUri" Type="System.Uri" />
+        <Parameter Name="primaryUserAssignedIdentityId" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="geoBackupKeyUri" Type="System.Uri" />
+        <Parameter Name="geoBackupUserAssignedIdentityId" Type="System.String" />
+        <Parameter Name="keyType" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerKeyType&gt;" />
+        <Parameter Name="primaryEncryptionKeyStatus" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlKeyStatus&gt;" />
+        <Parameter Name="geoBackupEncryptionKeyStatus" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlKeyStatus&gt;" />
+        <Parameter Name="primaryFederatedIdentityClientId" Type="System.Nullable&lt;System.Guid&gt;" />
+        <Parameter Name="geoBackupFederatedIdentityClientId" Type="System.Nullable&lt;System.Guid&gt;" />
       </Parameters>
       <Docs>
         <param name="primaryKeyUri"> URI of the key in Azure Key Vault used for data encryption of the primary storage associated to a server. </param>
@@ -1555,7 +1575,7 @@
         <param name="geoBackupEncryptionKeyStatus"> Status of key used by a server configured with data encryption based on customer managed key, to encrypt the geographically redundant storage associated to the server when it is configured to support geographically redundant backups. </param>
         <param name="primaryFederatedIdentityClientId"> Client id of multi-tenant Microsoft Entra application. </param>
         <param name="geoBackupFederatedIdentityClientId"> Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups. </param>
-        <summary>To be added.</summary>
+        <summary> Data encryption properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerDataEncryption" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1569,7 +1589,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1582,7 +1601,7 @@
       <Docs>
         <param name="subnetName"> Name of the delegated subnet for which IP addresses are in use. </param>
         <param name="usage"> Number of IP addresses used by the delegated subnet. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerDelegatedSubnetUsage" />. </summary>
+        <summary> Delegated subnet usage data. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerDelegatedSubnetUsage" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1596,7 +1615,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1633,7 +1651,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1654,7 +1671,7 @@
         <param name="defaultSkuName"> Default compute name (SKU) for this computer tier. </param>
         <param name="supportedStorageEditions"> List of storage editions supported by this compute tier and compute name. </param>
         <param name="supportedServerSkus"> List of supported compute names (SKUs). </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerEditionCapability" />. </summary>
+        <summary> Capabilities in terms of compute tier. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerEditionCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1668,7 +1685,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1703,7 +1719,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1726,7 +1741,7 @@
         <param name="supportedStorageGb"> Storage size (in GB) supporting fast provisioning. </param>
         <param name="supportedServerVersions"> Major version of PostgreSQL database engine supporting fast provisioning. </param>
         <param name="serverCount"> Count of servers in cache matching this specification. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerFastProvisioningEditionCapability" />. </summary>
+        <summary> Capability of a fast provisioning compute tier. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerFastProvisioningEditionCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1740,7 +1755,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1777,7 +1791,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1792,7 +1805,7 @@
         <param name="mode"> High availability mode for a server. </param>
         <param name="state"> Possible states of the standby server created when high availability is set to SameZone or ZoneRedundant. </param>
         <param name="standbyAvailabilityZone"> Availability zone associated to the standby server created when high availability is set to SameZone or ZoneRedundant. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerHighAvailability" />. </summary>
+        <summary> High availability properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerHighAvailability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1806,7 +1819,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1845,7 +1857,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1892,8 +1903,8 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerLtrBackupContent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="backupSettings" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupSettings" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="targetDetailsSasUriList" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="backupSettings" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerBackupSettings" />
+        <Parameter Name="targetDetailsSasUriList" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
       </Parameters>
       <Docs>
         <param name="backupSettings"> Backup Settings. </param>
@@ -1912,7 +1923,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1961,7 +1971,7 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerLtrPreBackupContent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="backupName" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="backupName" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="backupName"> Backup Name for the current backup. </param>
@@ -1981,7 +1991,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1994,6 +2003,144 @@
         <param name="numberOfContainers"> Number of storage containers the plugin will use during backup. More than one containers may be used for size limitations, parallelism, or redundancy etc. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerLtrPreBackupResult" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerLtrPreBackupResult" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMaintenanceEventActionResult">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventActionResult PostgreSqlFlexibleServerMaintenanceEventActionResult (string maintenanceEventId = default, Azure.Core.ResourceIdentifier serverId = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus? status = default, DateTimeOffset? plannedStartsOn = default, DateTimeOffset? plannedEndsOn = default, bool? isAppliedNow = default, DateTimeOffset? lastUpdatedOn = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventActionResult PostgreSqlFlexibleServerMaintenanceEventActionResult(string maintenanceEventId, class Azure.Core.ResourceIdentifier serverId, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus&gt; status, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; plannedStartsOn, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; plannedEndsOn, valuetype System.Nullable`1&lt;bool&gt; isAppliedNow, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; lastUpdatedOn) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventActionResult(System.String,Azure.Core.ResourceIdentifier,System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.Boolean},System.Nullable{System.DateTimeOffset})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMaintenanceEventActionResult (Optional maintenanceEventId As String = Nothing, Optional serverId As ResourceIdentifier = Nothing, Optional status As Nullable(Of PostgreSqlFlexibleServerMaintenanceEventStatus) = Nothing, Optional plannedStartsOn As Nullable(Of DateTimeOffset) = Nothing, Optional plannedEndsOn As Nullable(Of DateTimeOffset) = Nothing, Optional isAppliedNow As Nullable(Of Boolean) = Nothing, Optional lastUpdatedOn As Nullable(Of DateTimeOffset) = Nothing) As PostgreSqlFlexibleServerMaintenanceEventActionResult" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMaintenanceEventActionResult : string * Azure.Core.ResourceIdentifier * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus&gt; * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;bool&gt; * Nullable&lt;DateTimeOffset&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventActionResult" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventActionResult (maintenanceEventId, serverId, status, plannedStartsOn, plannedEndsOn, isAppliedNow, lastUpdatedOn)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventActionResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="maintenanceEventId" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="serverId" Type="Azure.Core.ResourceIdentifier" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="plannedStartsOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="plannedEndsOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isAppliedNow" Type="System.Nullable&lt;System.Boolean&gt;" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="lastUpdatedOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="6" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="maintenanceEventId"> The maintenance event name (maintenance ID). </param>
+        <param name="serverId"> The full Azure resource ID of the server. </param>
+        <param name="status"> The status of the maintenance event. </param>
+        <param name="plannedStartsOn"> The planned start time of the maintenance event (UTC). </param>
+        <param name="plannedEndsOn"> The planned end time of the maintenance event (UTC). </param>
+        <param name="isAppliedNow"> A value indicating whether this was an apply-now (immediate) action. True for ApplyNow; false for Reschedule. </param>
+        <param name="lastUpdatedOn"> The time this maintenance event record was last updated (UTC). </param>
+        <summary> Response model for maintenance event reschedule and apply-now actions. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventActionResult" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMaintenanceEventData">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMaintenanceEventData PostgreSqlFlexibleServerMaintenanceEventData (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties properties = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMaintenanceEventData PostgreSqlFlexibleServerMaintenanceEventData(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData, class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties properties) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMaintenanceEventData (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional properties As PostgreSqlFlexibleServerMaintenanceEventProperties = Nothing) As PostgreSqlFlexibleServerMaintenanceEventData" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMaintenanceEventData : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData * Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMaintenanceEventData" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventData (id, name, resourceType, systemData, properties)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMaintenanceEventData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="name" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="resourceType" Type="Azure.Core.ResourceType" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="systemData" Type="Azure.ResourceManager.Models.SystemData" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="properties" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties" Index="4" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        <param name="name"> The name of the resource. </param>
+        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        <param name="properties"> The resource-specific properties for this resource. </param>
+        <summary> Maintenance event resource for a PostgreSQL flexible server. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMaintenanceEventData" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMaintenanceEventProperties">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties PostgreSqlFlexibleServerMaintenanceEventProperties (string maintenanceEventId = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceType maintenanceType = default, string description = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus status = default, DateTimeOffset startsOn = default, DateTimeOffset endsOn = default, TimeSpan? estimatedDowntime = default, bool isDeferrable = false, DateTimeOffset? deferralDeadlineOn = default, DateTimeOffset? rescheduledFromOn = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset originalStartsOn = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties PostgreSqlFlexibleServerMaintenanceEventProperties(string maintenanceEventId, valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceType maintenanceType, string description, valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus status, valuetype System.DateTimeOffset startsOn, valuetype System.DateTimeOffset endsOn, valuetype System.Nullable`1&lt;valuetype System.TimeSpan&gt; estimatedDowntime, bool isDeferrable, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; deferralDeadlineOn, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; rescheduledFromOn, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; lastUpdatedOn, valuetype System.DateTimeOffset originalStartsOn) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventProperties(System.String,Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceType,System.String,Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus,System.DateTimeOffset,System.DateTimeOffset,System.Nullable{System.TimeSpan},System.Boolean,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.DateTimeOffset)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMaintenanceEventProperties (Optional maintenanceEventId As String = Nothing, Optional maintenanceType As PostgreSqlFlexibleServerMaintenanceType = Nothing, Optional description As String = Nothing, Optional status As PostgreSqlFlexibleServerMaintenanceEventStatus = Nothing, Optional startsOn As DateTimeOffset = Nothing, Optional endsOn As DateTimeOffset = Nothing, Optional estimatedDowntime As Nullable(Of TimeSpan) = Nothing, Optional isDeferrable As Boolean = false, Optional deferralDeadlineOn As Nullable(Of DateTimeOffset) = Nothing, Optional rescheduledFromOn As Nullable(Of DateTimeOffset) = Nothing, Optional lastUpdatedOn As Nullable(Of DateTimeOffset) = Nothing, Optional originalStartsOn As DateTimeOffset = Nothing) As PostgreSqlFlexibleServerMaintenanceEventProperties" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMaintenanceEventProperties : string * Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceType * string * Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus * DateTimeOffset * DateTimeOffset * Nullable&lt;TimeSpan&gt; * bool * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;DateTimeOffset&gt; * DateTimeOffset -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventProperties (maintenanceEventId, maintenanceType, description, status, startsOn, endsOn, estimatedDowntime, isDeferrable, deferralDeadlineOn, rescheduledFromOn, lastUpdatedOn, originalStartsOn)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="maintenanceEventId" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="maintenanceType" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceType" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="description" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="status" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventStatus" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="startsOn" Type="System.DateTimeOffset" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="endsOn" Type="System.DateTimeOffset" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="estimatedDowntime" Type="System.Nullable&lt;System.TimeSpan&gt;" Index="6" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isDeferrable" Type="System.Boolean" Index="7" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="deferralDeadlineOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="8" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="rescheduledFromOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="9" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="lastUpdatedOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="10" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="originalStartsOn" Type="System.DateTimeOffset" Index="11" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="maintenanceEventId"> A service-generated identifier for this maintenance event, assigned by the platform (e.g., 'YL1T-HFG'). The format is not contractual and clients should not attempt to parse or construct this value. </param>
+        <param name="maintenanceType"> The maintenance type (e.g., 'PlannedMaintenance'). </param>
+        <param name="description"> The human-readable description of the maintenance event. </param>
+        <param name="status"> The customer-facing status of the maintenance event. </param>
+        <param name="startsOn"> The scheduled start time of the maintenance event (UTC). </param>
+        <param name="endsOn"> The scheduled end time of the maintenance event (UTC). </param>
+        <param name="estimatedDowntime"> The estimated downtime as an ISO 8601 duration string (e.g., 'PT60S' = 60 seconds). </param>
+        <param name="isDeferrable"> A value indicating whether this maintenance event can be rescheduled by the customer. </param>
+        <param name="deferralDeadlineOn"> The latest date/time this maintenance event can be postponed to (UTC). Present only when deferrable is true. </param>
+        <param name="rescheduledFromOn"> The previous scheduled start time before the most recent reschedule (UTC). Null if the event has never been rescheduled. </param>
+        <param name="lastUpdatedOn"> The time this maintenance event record was last updated (UTC). </param>
+        <param name="originalStartsOn"> The initial scheduled start time before any reschedule (UTC). Equals startTime when the event has never been rescheduled. </param>
+        <summary> Properties of a maintenance event resource. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventProperties" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMaintenanceEventRescheduleContent">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent PostgreSqlFlexibleServerMaintenanceEventRescheduleContent (DateTimeOffset postponeToOn = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent PostgreSqlFlexibleServerMaintenanceEventRescheduleContent(valuetype System.DateTimeOffset postponeToOn) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent(System.DateTimeOffset)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMaintenanceEventRescheduleContent (Optional postponeToOn As DateTimeOffset = Nothing) As PostgreSqlFlexibleServerMaintenanceEventRescheduleContent" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMaintenanceEventRescheduleContent : DateTimeOffset -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent postponeToOn" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="postponeToOn" Type="System.DateTimeOffset" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="postponeToOn"> New start time in RFC3339 format. </param>
+        <summary> Parameters to reschedule a maintenance event. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceEventRescheduleContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -2012,18 +2159,168 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceWindow</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="customWindow" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="startHour" Type="System.Nullable&lt;System.Int32&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="startMinute" Type="System.Nullable&lt;System.Int32&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="dayOfWeek" Type="System.Nullable&lt;System.Int32&gt;" Index="3" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="customWindow" Type="System.String" />
+        <Parameter Name="startHour" Type="System.Nullable&lt;System.Int32&gt;" />
+        <Parameter Name="startMinute" Type="System.Nullable&lt;System.Int32&gt;" />
+        <Parameter Name="dayOfWeek" Type="System.Nullable&lt;System.Int32&gt;" />
       </Parameters>
       <Docs>
         <param name="customWindow"> Indicates whether custom window is enabled or disabled. </param>
         <param name="startHour"> Start hour to be used for maintenance window. </param>
         <param name="startMinute"> Start minute to be used for maintenance window. </param>
         <param name="dayOfWeek"> Day of the week to be used for maintenance window. </param>
-        <summary>To be added.</summary>
+        <summary> Maintenance window properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMaintenanceWindow" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties properties = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData, class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties properties) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional properties As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties = Nothing) As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData * Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData (id, name, resourceType, systemData, properties)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="name" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="resourceType" Type="Azure.Core.ResourceType" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="systemData" Type="Azure.ResourceManager.Models.SystemData" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="properties" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties" Index="4" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        <param name="name"> The name of the resource. </param>
+        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        <param name="properties"> The resource-specific properties for this resource. </param>
+        <summary> Major version upgrade precheck resource for a PostgreSQL flexible server. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError (int? errorCode = default, string errorMessage = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError(valuetype System.Nullable`1&lt;int32&gt; errorCode, string errorMessage) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError(System.Nullable{System.Int32},System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError (Optional errorCode As Nullable(Of Integer) = Nothing, Optional errorMessage As String = Nothing) As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError : Nullable&lt;int&gt; * string -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError (errorCode, errorMessage)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="errorCode" Type="System.Nullable&lt;System.Int32&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="errorMessage" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="errorCode"> The error code. </param>
+        <param name="errorMessage"> The error message. </param>
+        <summary> Error information from precheck validation. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail (string policyName = default, bool? isPassed = default, int? errorCode = default, string errorMessage = default, string policyDescription = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail(string policyName, valuetype System.Nullable`1&lt;bool&gt; isPassed, valuetype System.Nullable`1&lt;int32&gt; errorCode, string errorMessage, string policyDescription) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail(System.String,System.Nullable{System.Boolean},System.Nullable{System.Int32},System.String,System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail (Optional policyName As String = Nothing, Optional isPassed As Nullable(Of Boolean) = Nothing, Optional errorCode As Nullable(Of Integer) = Nothing, Optional errorMessage As String = Nothing, Optional policyDescription As String = Nothing) As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail : string * Nullable&lt;bool&gt; * Nullable&lt;int&gt; * string * string -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail (policyName, isPassed, errorCode, errorMessage, policyDescription)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="policyName" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isPassed" Type="System.Nullable&lt;System.Boolean&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="errorCode" Type="System.Nullable&lt;System.Int32&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="errorMessage" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="policyDescription" Type="System.String" Index="4" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="policyName"> The name of the policy. </param>
+        <param name="isPassed"> Whether the policy validation passed. </param>
+        <param name="errorCode"> The error code if validation failed. </param>
+        <param name="errorMessage"> The error message if validation failed. </param>
+        <param name="policyDescription"> Description of what the policy validates. </param>
+        <summary> Policy validation details. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties (DateTimeOffset? createdOn = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus? status = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult precheckResult = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion? targetVersion = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail&gt; policyDetails = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties(valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; createdOn, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus&gt; status, class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult precheckResult, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt; targetVersion, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail&gt; policyDetails) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties(System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus},Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult,System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion},System.Collections.Generic.IEnumerable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties (Optional createdOn As Nullable(Of DateTimeOffset) = Nothing, Optional status As Nullable(Of PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus) = Nothing, Optional precheckResult As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult = Nothing, Optional targetVersion As Nullable(Of PostgreSqlFlexibleServerVersion) = Nothing, Optional policyDetails As IEnumerable(Of PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail) = Nothing) As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties : Nullable&lt;DateTimeOffset&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus&gt; * Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt; * seq&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties (createdOn, status, precheckResult, targetVersion, policyDetails)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="createdOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="precheckResult" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="targetVersion" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="policyDetails" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckPolicyDetail&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="createdOn"> The time when the precheck was created. </param>
+        <param name="status"> The status of the precheck validation. </param>
+        <param name="precheckResult"> The detailed result of the precheck operation. </param>
+        <param name="targetVersion"> The target PostgreSQL major version for the upgrade. </param>
+        <param name="policyDetails"> Array of policy validation details. </param>
+        <summary> Major version upgrade precheck resource with validation results. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult (string action = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence upgradeSequence = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError&gt; errors = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult(string action, class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence upgradeSequence, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError&gt; errors) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult(System.String,Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence,System.Collections.Generic.IEnumerable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult (Optional action As String = Nothing, Optional upgradeSequence As PostgreSqlMajorVersionUpgradeSequence = Nothing, Optional errors As IEnumerable(Of PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError) = Nothing) As PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult : string * Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence * seq&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult (action, upgradeSequence, errors)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="action" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="upgradeSequence" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="errors" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="action"> The action performed. </param>
+        <param name="upgradeSequence"> The upgrade sequence information. </param>
+        <param name="errors"> Array of error information. </param>
+        <summary> Precheck result details. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -2042,9 +2339,9 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMicrosoftEntraAdministratorCreateOrUpdateContent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="principalType" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerPrincipalType&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="principalName" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="tenantId" Type="System.Nullable&lt;System.Guid&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="principalType" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerPrincipalType&gt;" />
+        <Parameter Name="principalName" Type="System.String" />
+        <Parameter Name="tenantId" Type="System.Nullable&lt;System.Guid&gt;" />
       </Parameters>
       <Docs>
         <param name="principalType"> Type of Microsoft Entra principal to which the server administrator is associated. </param>
@@ -2064,7 +2361,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2103,11 +2399,10 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -2136,11 +2431,10 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -2171,11 +2465,10 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -2210,7 +2503,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2236,6 +2528,36 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="PostgreSqlFlexibleServerNetworkMigrationStatus">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationStatus PostgreSqlFlexibleServerNetworkMigrationStatus (Guid? subscriptionId = default, string resourceGroupName = default, string serverName = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationState? state = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationStatus PostgreSqlFlexibleServerNetworkMigrationStatus(valuetype System.Nullable`1&lt;valuetype System.Guid&gt; subscriptionId, string resourceGroupName, string serverName, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationState&gt; state) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerNetworkMigrationStatus(System.Nullable{System.Guid},System.String,System.String,System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationState})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerNetworkMigrationStatus (Optional subscriptionId As Nullable(Of Guid) = Nothing, Optional resourceGroupName As String = Nothing, Optional serverName As String = Nothing, Optional state As Nullable(Of PostgreSqlFlexibleServerNetworkMigrationState) = Nothing) As PostgreSqlFlexibleServerNetworkMigrationStatus" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerNetworkMigrationStatus : Nullable&lt;Guid&gt; * string * string * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationState&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationStatus" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerNetworkMigrationStatus (subscriptionId, resourceGroupName, serverName, state)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationStatus</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="subscriptionId" Type="System.Nullable&lt;System.Guid&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="resourceGroupName" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="serverName" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="state" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationState&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="subscriptionId"> Identifier of the subscription. </param>
+        <param name="resourceGroupName"> Name of the resource group. </param>
+        <param name="serverName"> Name of the server. </param>
+        <param name="state"> State of the network migration operation. </param>
+        <summary> Status of a network migration operation. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNetworkMigrationStatus" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="PostgreSqlFlexibleServerNodeTypeCapability">
       <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNodeTypeCapability PostgreSqlFlexibleServerNodeTypeCapability (string name = default, string nodeType = default, string status = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerNodeTypeCapability PostgreSqlFlexibleServerNodeTypeCapability(string name, string nodeType, string status) cil managed" />
@@ -2245,7 +2567,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2338,7 +2659,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2357,7 +2677,7 @@
         <param name="unit"> Quota unit. </param>
         <param name="currentValue"> Current Quota usage value. </param>
         <param name="id"> Fully qualified ARM resource Id. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerQuotaUsage" />. </summary>
+        <summary> Quota usage for servers. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerQuotaUsage" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2377,13 +2697,13 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerRestartParameter</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="restartWithFailover" Type="System.Nullable&lt;System.Boolean&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="failoverMode" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerFailoverMode&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="restartWithFailover" Type="System.Nullable&lt;System.Boolean&gt;" />
+        <Parameter Name="failoverMode" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerFailoverMode&gt;" />
       </Parameters>
       <Docs>
         <param name="restartWithFailover"> Indicates if restart the PostgreSQL database engine should failover or switch over from primary to standby. This only works if server has high availability enabled. </param>
         <param name="failoverMode"> Failover mode. </param>
-        <summary>To be added.</summary>
+        <summary> PostgreSQL database engine restart parameters. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerRestartParameter" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2397,7 +2717,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2434,7 +2753,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2471,7 +2789,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2490,7 +2807,7 @@
         <param name="name"> Major version of PostgreSQL database engine. </param>
         <param name="supportedVersionsToUpgrade"> Major versions of PostgreSQL database engine to which this version can be automatically upgraded. </param>
         <param name="supportedFeatures"> Features supported. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerServerVersionCapability" />. </summary>
+        <summary> Capabilities in terms of major versions of PostgreSQL database engine. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerServerVersionCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2510,13 +2827,13 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSku</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="name" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="tier" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSkuTier" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="name" Type="System.String" />
+        <Parameter Name="tier" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSkuTier" />
       </Parameters>
       <Docs>
         <param name="name"> Name by which is known a given compute size assigned to a server. </param>
         <param name="tier"> Tier of the compute assigned to a server. </param>
-        <summary>To be added.</summary>
+        <summary> Compute information of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSku" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2530,7 +2847,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2575,7 +2891,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2604,7 +2919,7 @@
         <param name="supportedHaMode"> Modes of high availability supported for this compute. </param>
         <param name="supportedFeatures"> Features supported. </param>
         <param name="securityProfile"> Security profile of the compute. Indicates if it's a Confidential Compute virtual machine. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSkuCapability" />. </summary>
+        <summary> Capabilities in terms of compute. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSkuCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2618,11 +2933,10 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -2663,7 +2977,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2706,15 +3019,15 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersPrivateLinkServiceConnectionState</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersPrivateEndpointServiceConnectionStatus&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="description" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="actionsRequired" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersPrivateEndpointServiceConnectionStatus&gt;" />
+        <Parameter Name="description" Type="System.String" />
+        <Parameter Name="actionsRequired" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="status"> Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service. </param>
         <param name="description"> The reason for approval/rejection of the connection. </param>
         <param name="actionsRequired"> A message indicating if changes on the service provider require any updates on the consumer. </param>
-        <summary>To be added.</summary>
+        <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersPrivateLinkServiceConnectionState" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2728,7 +3041,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2747,7 +3059,7 @@
         <param name="replicationState"> Indicates the replication state of a read replica. This property is returned only when the target server is a read replica. Possible  values are Active, Broken, Catchup, Provisioning, Reconfiguring, and Updating. </param>
         <param name="promoteMode"> Type of operation to apply on the read replica. This property is write only. Standalone means that the read replica will be promoted to a standalone server, and will become a completely independent entity from the replication set. Switchover means that the read replica will roles with the primary server. </param>
         <param name="promoteOption"> Data synchronization option to use when processing the operation specified in the promoteMode property. This property is write only. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersReplica" />. </summary>
+        <summary> Replica properties of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersReplica" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2761,7 +3073,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2774,8 +3085,60 @@
       <Docs>
         <param name="name"> Compute tier and size of the database server. This object is empty for an Azure Database for PostgreSQL single server. </param>
         <param name="tier"> Tier of the compute assigned to a server. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersServerSku" />. </summary>
+        <summary> Compute information of a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersServerSku" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent (Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion targetVersion = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent(valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion targetVersion) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent(Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent (Optional targetVersion As PostgreSqlFlexibleServerVersion = Nothing) As PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent : Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent targetVersion" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="targetVersion" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="targetVersion"> The target major version to upgrade to. </param>
+        <summary> Request model for starting a major version upgrade precheck. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult (string name = default, DateTimeOffset? createdOn = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus? status = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult(string name, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; createdOn, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus&gt; status) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult (Optional name As String = Nothing, Optional createdOn As Nullable(Of DateTimeOffset) = Nothing, Optional status As Nullable(Of PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus) = Nothing) As PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult : string * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult (name, createdOn, status)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="name" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="createdOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckStatus&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="name"> The precheck validation ID. </param>
+        <param name="createdOn"> The time when the precheck was created. </param>
+        <param name="status"> The status of the precheck validation. </param>
+        <summary> Response model for starting a major version upgrade precheck. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -2813,6 +3176,44 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
+    <Member MemberName="PostgreSqlFlexibleServerStorage">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorage PostgreSqlFlexibleServerStorage (int? storageSizeInGB = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.StorageAutoGrow? autoGrow = default, int? autoGrowMaxSizeInMB = default, int? autoGrowIncrementPercent = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlManagedDiskPerformanceTier? tier = default, int? iops = default, int? throughput = default, Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersStorageType? storageType = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorage PostgreSqlFlexibleServerStorage(valuetype System.Nullable`1&lt;int32&gt; storageSizeInGB, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.StorageAutoGrow&gt; autoGrow, valuetype System.Nullable`1&lt;int32&gt; autoGrowMaxSizeInMB, valuetype System.Nullable`1&lt;int32&gt; autoGrowIncrementPercent, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlManagedDiskPerformanceTier&gt; tier, valuetype System.Nullable`1&lt;int32&gt; iops, valuetype System.Nullable`1&lt;int32&gt; throughput, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersStorageType&gt; storageType) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerStorage(System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.StorageAutoGrow},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlManagedDiskPerformanceTier},System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersStorageType})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerStorage (Optional storageSizeInGB As Nullable(Of Integer) = Nothing, Optional autoGrow As Nullable(Of StorageAutoGrow) = Nothing, Optional autoGrowMaxSizeInMB As Nullable(Of Integer) = Nothing, Optional autoGrowIncrementPercent As Nullable(Of Integer) = Nothing, Optional tier As Nullable(Of PostgreSqlManagedDiskPerformanceTier) = Nothing, Optional iops As Nullable(Of Integer) = Nothing, Optional throughput As Nullable(Of Integer) = Nothing, Optional storageType As Nullable(Of PostgreSqlFlexibleServersStorageType) = Nothing) As PostgreSqlFlexibleServerStorage" />
+      <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerStorage : Nullable&lt;int&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.StorageAutoGrow&gt; * Nullable&lt;int&gt; * Nullable&lt;int&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlManagedDiskPerformanceTier&gt; * Nullable&lt;int&gt; * Nullable&lt;int&gt; * Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersStorageType&gt; -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorage" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerStorage (storageSizeInGB, autoGrow, autoGrowMaxSizeInMB, autoGrowIncrementPercent, tier, iops, throughput, storageType)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorage</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="storageSizeInGB" Type="System.Nullable&lt;System.Int32&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="autoGrow" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.StorageAutoGrow&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="autoGrowMaxSizeInMB" Type="System.Nullable&lt;System.Int32&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="autoGrowIncrementPercent" Type="System.Nullable&lt;System.Int32&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="tier" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlManagedDiskPerformanceTier&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="iops" Type="System.Nullable&lt;System.Int32&gt;" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="throughput" Type="System.Nullable&lt;System.Int32&gt;" Index="6" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="storageType" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersStorageType&gt;" Index="7" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="storageSizeInGB"> Size of storage assigned to a server. </param>
+        <param name="autoGrow"> Flag to enable or disable the automatic growth of storage size of a server when available space is nearing zero and conditions allow for automatically growing storage size. </param>
+        <param name="autoGrowMaxSizeInMB"> Maximum allocated storage size to which storage autogrow may grow, in MB. This value is not a disk-utilization trigger threshold and must be at least the effective current or requested storage size. Storage conversion uses 1 GB = 1,024 MB. </param>
+        <param name="autoGrowIncrementPercent"> Storage autogrow increment as a percentage of the current allocated storage size. This value is not an absolute size increment or a utilization threshold. </param>
+        <param name="tier"> Storage tier of a server. </param>
+        <param name="iops"> Maximum IOPS supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS. </param>
+        <param name="throughput"> Maximum throughput supported for storage. Required when type of storage is PremiumV2_LRS or UltraSSD_LRS. </param>
+        <param name="storageType"> Type of storage assigned to a server. Allowed values are Premium_LRS, PremiumV2_LRS, or UltraSSD_LRS. If not specified, it defaults to Premium_LRS. </param>
+        <summary> Storage properties of a server. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorage" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
     <Member MemberName="PostgreSqlFlexibleServerStorageCapability">
       <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageCapability PostgreSqlFlexibleServerStorageCapability (string name = default, long? supportedIops = default, long? storageSizeInMB = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageTierCapability&gt; supportedUpgradableTierList = default, string status = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageCapability PostgreSqlFlexibleServerStorageCapability(string name, valuetype System.Nullable`1&lt;int64&gt; supportedIops, valuetype System.Nullable`1&lt;int64&gt; storageSizeInMB, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageTierCapability&gt; supportedUpgradableTierList, string status) cil managed" />
@@ -2822,7 +3223,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2861,7 +3261,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2890,7 +3289,7 @@
         <param name="supportedMaximumThroughput"> Maximum supported throughput (in MB/s) of storage. </param>
         <param name="defaultIopsTier"> Default IOPS for this tier and storage size. </param>
         <param name="supportedIopsTiers"> List of all supported storage tiers for this tier and storage size. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageCapability" />. </summary>
+        <summary> Storage size (in MB) capability. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2904,7 +3303,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2939,7 +3337,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2958,7 +3355,7 @@
         <param name="name"> Name of storage tier. </param>
         <param name="defaultStorageSizeMb"> Default storage size (in MB) for this storage tier. </param>
         <param name="supportedStorageCapabilities"> Configurations of storage supported for this storage tier. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageEditionCapability" />. </summary>
+        <summary> Capabilities in terms of storage tier. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageEditionCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2972,7 +3369,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2989,7 +3385,7 @@
         <param name="reason"> Reason for the capability not being available. </param>
         <param name="name"> Name of the storage tier. </param>
         <param name="iops"> Supported IOPS for the storage tier. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageTierCapability" />. </summary>
+        <summary> Capability of a storage tier. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerStorageTierCapability" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3003,7 +3399,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -3042,7 +3437,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3055,7 +3449,7 @@
       <Docs>
         <param name="name"> Name of the feature. </param>
         <param name="status"> Status of the feature. Indicates if the feature is enabled or not. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSupportedFeature" />. </summary>
+        <summary> Features supported. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerSupportedFeature" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3069,7 +3463,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3088,7 +3481,7 @@
         <param name="validationEndTimeInUtc"> End time (UTC) for validation. </param>
         <param name="serverLevelValidationDetails"> Details of server level validations. </param>
         <param name="dbLevelValidationDetails"> Details of server level validations. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersValidationDetails" />. </summary>
+        <summary> Details for the validation for migration. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersValidationDetails" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3102,7 +3495,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3115,25 +3507,26 @@
       <Docs>
         <param name="state"> Severity of validation message. </param>
         <param name="message"> Validation message string. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersValidationMessage" />. </summary>
+        <summary> Validation message object. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServersValidationMessage" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="PostgreSqlFlexibleServerTuningOptionData">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default);" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData (Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData);" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerTuningOptionData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData)" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerTuningOptionData (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing) As PostgreSqlFlexibleServerTuningOptionData" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerTuningOptionData (id As ResourceIdentifier, name As String, resourceType As ResourceType, systemData As SystemData) As PostgreSqlFlexibleServerTuningOptionData" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="F#" Value="static member PostgreSqlFlexibleServerTuningOptionData : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData -&gt; Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerTuningOptionData" Usage="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerTuningOptionData (id, name, resourceType, systemData)" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerTuningOptionData PostgreSqlFlexibleServerTuningOptionData (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default);" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function PostgreSqlFlexibleServerTuningOptionData (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing) As PostgreSqlFlexibleServerTuningOptionData" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -3172,11 +3565,11 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlFlexibleServerTuningOptionData</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="name" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="resourceType" Type="Azure.Core.ResourceType" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="systemData" Type="Azure.ResourceManager.Models.SystemData" Index="3" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="tuningOptionsState" Type="System.String" Index="4" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="name" Type="System.String" />
+        <Parameter Name="resourceType" Type="Azure.Core.ResourceType" />
+        <Parameter Name="systemData" Type="Azure.ResourceManager.Models.SystemData" />
+        <Parameter Name="tuningOptionsState" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3198,7 +3591,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -3233,7 +3625,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3250,7 +3641,7 @@
         <param name="principalId"> Identifier of the object of the service principal associated to the user assigned managed identity. </param>
         <param name="identityType"> Types of identities associated with a server. </param>
         <param name="tenantId"> Identifier of the tenant of a server. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerUserAssignedIdentity" />. </summary>
+        <summary> Identities associated with a server. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerUserAssignedIdentity" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3264,7 +3655,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -3309,11 +3699,11 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVirtualNetworkSubnetUsageParameter</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="virtualNetworkArmResourceId" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="virtualNetworkArmResourceId" Type="Azure.Core.ResourceIdentifier" />
       </Parameters>
       <Docs>
         <param name="virtualNetworkArmResourceId"> Virtual network resource id. </param>
-        <summary>To be added.</summary>
+        <summary> Virtual network subnet usage parameter. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVirtualNetworkSubnetUsageParameter" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3327,7 +3717,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3342,7 +3731,7 @@
         <param name="delegatedSubnetsUsage" />
         <param name="location"> location of the delegated subnet usage. </param>
         <param name="subscriptionId"> subscriptionId of the delegated subnet usage. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVirtualNetworkSubnetUsageResult" />. </summary>
+        <summary> Virtual network subnet usage data. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVirtualNetworkSubnetUsageResult" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3356,7 +3745,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3413,13 +3801,13 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="sourceVersion" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="targetVersion" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="sourceVersion" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt;" />
+        <Parameter Name="targetVersion" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlFlexibleServerVersion&gt;" />
       </Parameters>
       <Docs>
         <param name="sourceVersion"> The source PostgreSQL version. </param>
         <param name="targetVersion"> The target PostgreSQL version. </param>
-        <summary>To be added.</summary>
+        <summary> Upgrade sequence information. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMajorVersionUpgradeSequence" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3439,13 +3827,13 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationAdminCredentials</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="sourceServerPassword" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="targetServerPassword" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="sourceServerPassword" Type="System.String" />
+        <Parameter Name="targetServerPassword" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="sourceServerPassword"> Password for the user of the source server. </param>
         <param name="targetServerPassword"> Password for the user of the target server. </param>
-        <summary>To be added.</summary>
+        <summary> Credentials of administrator users for source and target servers. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationAdminCredentials" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3459,7 +3847,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3499,37 +3886,37 @@
         <Parameter Name="dbsToCancelMigrationOn" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        <param name="id"> The resource identifier. </param>
+        <param name="name"> The resource name. </param>
+        <param name="resourceType"> The resource type. </param>
+        <param name="systemData"> Resource metadata. </param>
         <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
-        <param name="migrationId"> Identifier of a migration. </param>
+        <param name="location"> The resource location. </param>
+        <param name="migrationId"> ID for migration, a GUID. </param>
         <param name="currentStatus"> Current status of a migration. </param>
         <param name="migrationInstanceResourceId"> Identifier of the private endpoint migration instance. </param>
         <param name="migrationMode"> Mode used to perform the migration: Online or Offline. </param>
         <param name="migrationOption"> Supported option for a migration. </param>
-        <param name="sourceType"> Source server type used for the migration: ApsaraDB_RDS, AWS, AWS_AURORA, AWS_EC2, AWS_RDS, AzureVM, Crunchy_PostgreSQL, Digital_Ocean_Droplets, Digital_Ocean_PostgreSQL, EDB, EDB_Oracle_Server, EDB_PostgreSQL, GCP, GCP_AlloyDB, GCP_CloudSQL, GCP_Compute, Heroku_PostgreSQL, Huawei_Compute, Huawei_RDS, OnPremises, PostgreSQLCosmosDB, PostgreSQLFlexibleServer, PostgreSQLSingleServer, or Supabase_PostgreSQL. </param>
-        <param name="sslMode"> SSL mode used by a migration. Default SSL mode for 'PostgreSQLSingleServer' is 'VerifyFull'. Default SSL mode for other source types is 'Prefer'. </param>
+        <param name="sourceType"> Source server type used for the migration. </param>
+        <param name="sslMode"> SSL mode used by a migration. </param>
         <param name="sourceDbServerMetadata"> Metadata of source database server. </param>
         <param name="targetDbServerMetadata"> Metadata of target database server. </param>
-        <param name="sourceDbServerResourceId"> Identifier of the source database server resource, when 'sourceType' is 'PostgreSQLSingleServer'. For other source types this must be set to ipaddress:port@username or hostname:port@username. </param>
-        <param name="sourceDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the source server. This property is optional. When provided, the migration service will always use it to connect to the source server. </param>
+        <param name="sourceDbServerResourceId"> Identifier of the source database server resource. </param>
+        <param name="sourceDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the source server. </param>
         <param name="targetDbServerResourceId"> Identifier of the target database server resource. </param>
-        <param name="targetDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the target server. This property is optional. When provided, the migration service will always use it to connect to the target server. </param>
+        <param name="targetDbServerFullyQualifiedDomainName"> Fully qualified domain name (FQDN) or IP address of the target server. </param>
         <param name="secretParameters"> Migration secret parameters. </param>
         <param name="dbsToMigrate"> Names of databases to migrate. </param>
         <param name="setupLogicalReplicationOnSourceDbIfNeeded"> Indicates whether to setup logical replication on source server, if needed. </param>
-        <param name="overwriteDbsInTarget"> Indicates if databases on the target server can be overwritten when already present. If set to 'False', when the migration workflow detects that the database already exists on the target server, it will wait for a confirmation. </param>
+        <param name="overwriteDbsInTarget"> Indicates if databases on the target server can be overwritten when already present. </param>
         <param name="migrationWindowStartTimeInUtc"> Start time (UTC) for migration window. </param>
         <param name="migrationWindowEndTimeInUtc"> End time (UTC) for migration window. </param>
         <param name="migrateRoles"> Indicates if roles and permissions must be migrated. </param>
         <param name="startDataMigration"> Indicates if data migration must start right away. </param>
         <param name="triggerCutover"> Indicates if cutover must be triggered for the entire migration. </param>
-        <param name="dbsToTriggerCutoverOn"> When you want to trigger cutover for specific databases set 'triggerCutover' to 'True' and the names of the specific databases in this array. </param>
+        <param name="dbsToTriggerCutoverOn"> Names of databases to trigger cutover on. </param>
         <param name="cancel"> Indicates if cancel must be triggered for the entire migration. </param>
-        <param name="dbsToCancelMigrationOn"> When you want to trigger cancel for specific databases set 'triggerCutover' to 'True' and the names of the specific databases in this array. </param>
+        <param name="dbsToCancelMigrationOn"> Names of databases to cancel migration on. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlMigrationData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.PostgreSqlMigrationData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
@@ -3550,22 +3937,22 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationPatch</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="sourceDbServerResourceId" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="sourceDbServerFullyQualifiedDomainName" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="targetDbServerFullyQualifiedDomainName" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="secretParameters" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationSecretParameters" Index="3" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="dbsToMigrate" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="4" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="setupLogicalReplicationOnSourceDbIfNeeded" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationLogicalReplicationOnSourceDb&gt;" Index="5" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="overwriteDbsInTarget" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationOverwriteDbsInTarget&gt;" Index="6" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="migrationWindowStartTimeInUtc" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="7" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="migrateRoles" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.MigrateRolesEnum&gt;" Index="8" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="startDataMigration" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationStartDataMigration&gt;" Index="9" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="triggerCutover" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationTriggerCutover&gt;" Index="10" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="dbsToTriggerCutoverOn" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="11" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="cancel" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationCancel&gt;" Index="12" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="dbsToCancelMigrationOn" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="13" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="migrationMode" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationMode&gt;" Index="14" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="15" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="sourceDbServerResourceId" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="sourceDbServerFullyQualifiedDomainName" Type="System.String" />
+        <Parameter Name="targetDbServerFullyQualifiedDomainName" Type="System.String" />
+        <Parameter Name="secretParameters" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationSecretParameters" />
+        <Parameter Name="dbsToMigrate" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
+        <Parameter Name="setupLogicalReplicationOnSourceDbIfNeeded" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationLogicalReplicationOnSourceDb&gt;" />
+        <Parameter Name="overwriteDbsInTarget" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationOverwriteDbsInTarget&gt;" />
+        <Parameter Name="migrationWindowStartTimeInUtc" Type="System.Nullable&lt;System.DateTimeOffset&gt;" />
+        <Parameter Name="migrateRoles" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.MigrateRolesEnum&gt;" />
+        <Parameter Name="startDataMigration" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationStartDataMigration&gt;" />
+        <Parameter Name="triggerCutover" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationTriggerCutover&gt;" />
+        <Parameter Name="dbsToTriggerCutoverOn" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
+        <Parameter Name="cancel" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationCancel&gt;" />
+        <Parameter Name="dbsToCancelMigrationOn" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
+        <Parameter Name="migrationMode" Type="System.Nullable&lt;Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationMode&gt;" />
+        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" />
       </Parameters>
       <Docs>
         <param name="sourceDbServerResourceId">To be added.</param>
@@ -3604,15 +3991,15 @@
         <ReturnType>Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationSecretParameters</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="adminCredentials" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationAdminCredentials" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="sourceServerUsername" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="targetServerUsername" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="adminCredentials" Type="Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationAdminCredentials" />
+        <Parameter Name="sourceServerUsername" Type="System.String" />
+        <Parameter Name="targetServerUsername" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="adminCredentials"> Credentials of administrator users for source and target servers. </param>
         <param name="sourceServerUsername"> Gets or sets the name of the user for the source server. This user doesn't need to be an administrator. </param>
         <param name="targetServerUsername"> Gets or sets the name of the user for the target server. This user doesn't need to be an administrator. </param>
-        <summary>To be added.</summary>
+        <summary> Migration secret parameters. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationSecretParameters" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3626,7 +4013,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3641,7 +4027,7 @@
         <param name="state"> State of migration. </param>
         <param name="error"> Error message, if any, for the migration state. </param>
         <param name="currentSubStateDetails"> Current migration sub state details. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationStatus" />. </summary>
+        <summary> State of migration. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationStatus" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3655,7 +4041,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3670,7 +4055,7 @@
         <param name="currentSubState"> Substate of migration. </param>
         <param name="dbDetails" />
         <param name="validationDetails" />
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationSubStateDetails" />. </summary>
+        <summary> Details of migration substate. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlMigrationSubStateDetails" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3684,7 +4069,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3701,7 +4085,7 @@
         <param name="version"> Major version of PostgreSQL database engine. </param>
         <param name="storageMb"> Storage size (in MB) for database server. </param>
         <param name="sku"> Compute tier and size of the database server. This object is empty for an Azure Database for PostgreSQL single server. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlServerMetadata" />. </summary>
+        <summary> Database server metadata. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.PostgreSqlServerMetadata" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3715,7 +4099,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3728,7 +4111,7 @@
       <Docs>
         <param name="value"> Name value. </param>
         <param name="localizedValue"> Localized name. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.QuotaUsageNameProperty" />. </summary>
+        <summary> Name property for quota usage. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.QuotaUsageNameProperty" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3742,7 +4125,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3759,7 +4141,7 @@
         <param name="unit"> Dimension unit. </param>
         <param name="queryId"> Optional property that can be used to store the identifier of the query, if the metric is for a specific query. </param>
         <param name="absoluteValue"> Absolute value. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.RecommendationImpactRecord" />. </summary>
+        <summary> Impact on some metric if this recommended action is applied. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.RecommendationImpactRecord" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3773,7 +4155,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3860,7 +4241,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3875,7 +4255,7 @@
         <param name="validationSummaryItemType"> Validation type. </param>
         <param name="state"> Validation status for migration. </param>
         <param name="messages"> Validation messages. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ValidationSummaryItem" />. </summary>
+        <summary> Validation summary object. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.PostgreSql.FlexibleServers.Models.ValidationSummaryItem" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3889,7 +4269,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3926,11 +4305,10 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.PostgreSql</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>

@@ -7,6 +7,7 @@
   <AssemblyInfo>
     <AssemblyName>Azure.AI.Projects</AssemblyName>
     <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <AssemblyVersion>3.1.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>OpenAI.Realtime.RealtimeSessionClient</BaseTypeName>
@@ -14,22 +15,12 @@
   <Interfaces />
   <Docs>
     <summary>
-            Realtime session client, using bearer token authentication.
+            A Realtime WebSocket session for a Foundry voice agent.
             </summary>
     <remarks>
-            This type extends OpenAI's <see cref="T:OpenAI.Realtime.RealtimeSessionClient" /> so that voice-agent sessions
-            reuse its command and event model (for example
-            <see cref="M:OpenAI.Realtime.RealtimeSessionClient.SendInputAudioAsync(System.BinaryData,System.Threading.CancellationToken)" />,
-            <see cref="M:OpenAI.Realtime.RealtimeSessionClient.AddItemAsync(OpenAI.Realtime.RealtimeItem,System.String,System.Threading.CancellationToken)" />, or
-            <see cref="M:OpenAI.Realtime.RealtimeSessionClient.ReceiveUpdatesAsync(System.Threading.CancellationToken)" /> for OpenAI's
-            strongly-typed <see cref="T:OpenAI.Realtime.RealtimeServerUpdate" /> sequence). Only the query string/header
-            values are Foundry-specific here (see the <see cref="M:Azure.AI.Projects.ProjectsRealtimeSessionClient.ConnectAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.Threading.CancellationToken)" /> override below); the
-            WebSocket handshake itself is performed by the base <see cref="M:OpenAI.Realtime.RealtimeSessionClient.ConnectAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.Threading.CancellationToken)" />
-            implementation, targeting the Foundry voice-agent endpoint
-            (<c>/agents/{agentName}/endpoint/protocols/voice</c>) this instance was constructed with instead
-            of OpenAI's generic <c>/realtime</c> endpoint. Use
-            <see cref="M:Azure.AI.Projects.ProjectsRealtimeClient.StartSessionAsync(System.String,System.String,OpenAI.Realtime.RealtimeSessionClientOptions,System.Threading.CancellationToken)" /> (via <see cref="P:Azure.AI.Projects.AIProjectClient.ProjectsRealtimeClient" />)
-            to obtain an already-connected instance.
+            Create a connected session with <see cref="P:Azure.AI.Projects.AIProjectClient.ProjectsRealtimeClient" /> and
+            <see cref="M:Azure.AI.Projects.ProjectsRealtimeClient.StartSessionAsync(System.String,System.String,OpenAI.Realtime.RealtimeSessionClientOptions,System.Threading.CancellationToken)" />. Use the inherited
+            <see cref="T:OpenAI.Realtime.RealtimeSessionClient" /> methods to send messages or audio and receive updates.
             </remarks>
   </Docs>
   <Members>
@@ -42,11 +33,12 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Parameters />
       <Docs>
         <summary>
-            Internal empty constructor for mocking.
+            Initializes a new instance for mocking.
             </summary>
         <remarks>To be added.</remarks>
       </Docs>
@@ -62,6 +54,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.AI.Projects</AssemblyName>
         <AssemblyVersion>3.0.0.0</AssemblyVersion>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>System.Threading.Tasks.Task</ReturnType>
@@ -72,20 +65,62 @@
         <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" />
       </Parameters>
       <Docs>
-        <param name="queryString">An additional query string merged in after api-version.</param>
-        <param name="headers">Additional headers to merge with the ones this override computes.</param>
-        <param name="cancellationToken" />
+        <param name="queryString">Additional query parameters, such as <c>store=true</c>.</param>
+        <param name="headers">Additional WebSocket headers.</param>
+        <param name="cancellationToken">Cancels authentication and connection.</param>
         <summary>
-            Connects to the Foundry voice-agent endpoint this instance was constructed with. Only the
-            Foundry-specific query string (api-version, merged with any caller-supplied query string --
-            see <paramref name="queryString" /> -- such as ProjectsRealtimeClient.StartSessionAsync's
-            "store" option) and headers (Foundry-Features, bearer Authorization) are computed here; the
-            WebSocket handshake itself (subprotocol negotiation, applying the headers, connecting,
-            assigning <see cref="P:OpenAI.Realtime.RealtimeSessionClient.WebSocket" />) is entirely delegated to
-            <see cref="M:OpenAI.Realtime.RealtimeSessionClient.ConnectAsync(System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.Threading.CancellationToken)" />.
+            Connects to the Foundry voice agent using the project's authentication, API version, and explicit feature opt-ins.
             </summary>
         <returns>To be added.</returns>
         <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ReceiveUpdates">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IEnumerable&lt;System.ClientModel.ClientResult&gt; ReceiveUpdates (System.ClientModel.Primitives.RequestOptions options);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class System.Collections.Generic.IEnumerable`1&lt;class System.ClientModel.ClientResult&gt; ReceiveUpdates(class System.ClientModel.Primitives.RequestOptions options) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.ProjectsRealtimeSessionClient.ReceiveUpdates(System.ClientModel.Primitives.RequestOptions)" />
+      <MemberSignature Language="VB.NET" Value="Public Function ReceiveUpdates (options As RequestOptions) As IEnumerable(Of ClientResult)" />
+      <MemberSignature Language="F#" Value="member this.ReceiveUpdates : System.ClientModel.Primitives.RequestOptions -&gt; seq&lt;System.ClientModel.ClientResult&gt;" Usage="projectsRealtimeSessionClient.ReceiveUpdates options" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IEnumerable&lt;System.ClientModel.ClientResult&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="options" Type="System.ClientModel.Primitives.RequestOptions" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="options"> The request options, including the cancellation token. </param>
+        <summary> Receives raw Realtime updates synchronously. </summary>
+        <returns> The raw updates received from the service. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ReceiveUpdates">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IEnumerable&lt;OpenAI.Realtime.RealtimeServerUpdate&gt; ReceiveUpdates (System.Threading.CancellationToken cancellationToken = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig instance class System.Collections.Generic.IEnumerable`1&lt;class OpenAI.Realtime.RealtimeServerUpdate&gt; ReceiveUpdates(valuetype System.Threading.CancellationToken cancellationToken) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.AI.Projects.ProjectsRealtimeSessionClient.ReceiveUpdates(System.Threading.CancellationToken)" />
+      <MemberSignature Language="VB.NET" Value="Public Function ReceiveUpdates (Optional cancellationToken As CancellationToken = Nothing) As IEnumerable(Of RealtimeServerUpdate)" />
+      <MemberSignature Language="F#" Value="member this.ReceiveUpdates : System.Threading.CancellationToken -&gt; seq&lt;OpenAI.Realtime.RealtimeServerUpdate&gt;" Usage="projectsRealtimeSessionClient.ReceiveUpdates cancellationToken" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.AI.Projects</AssemblyName>
+        <AssemblyVersion>3.1.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IEnumerable&lt;OpenAI.Realtime.RealtimeServerUpdate&gt;</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="cancellationToken" Type="System.Threading.CancellationToken" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="cancellationToken"> Cancels receiving updates. </param>
+        <summary> Receives typed Realtime updates synchronously. </summary>
+        <returns> The updates received from the service. </returns>
+        <remarks> This method blocks its calling thread. Use <see cref="M:OpenAI.Realtime.RealtimeSessionClient.ReceiveUpdatesAsync(System.Threading.CancellationToken)" /> for nonblocking consumption. </remarks>
       </Docs>
     </Member>
   </Members>
