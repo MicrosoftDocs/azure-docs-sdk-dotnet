@@ -1,7 +1,7 @@
 ---
 title: 
 keywords: Azure, dotnet, SDK, API, Azure.ResourceManager.Compute.BulkActions, compute
-ms.date: 07/07/2026
+ms.date: 12/21/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: compute
@@ -28,13 +28,19 @@ Install the Azure.ResourceManager.Compute.BulkActions management library for .NE
 dotnet add package Azure.ResourceManager.Compute.BulkActions
 ```
 
+### Compute library dependency
+
+Starting with version 1.2.0, BulkActions depends on [Azure.ResourceManager.Compute](https://www.nuget.org/packages/Azure.ResourceManager.Compute/) version 1.19.1 or later. NuGet installs this dependency automatically; you don't need to install it separately or create a separate Compute client. If your project directly references an older Compute version, update that reference (or its centrally managed version) to at least 1.19.1.
+
+Bulk-create requests reuse types from `Azure.ResourceManager.Compute.Models`, including `VirtualMachineHardwareProfile`, `VirtualMachineStorageProfile`, `VirtualMachineOSDisk`, `VirtualMachineDataDisk`, `SecurityProfile`, `VirtualMachinePriorityType`, and `VirtualMachineNetworkInterfaceConfiguration`. Use the Compute models to configure storage and new NICs. To mark an existing NIC as primary, set `VirtualMachineNetworkInterfaceReference.Primary` directly.
+
 ### Prerequisites
 
 * You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).
 
 ### Authenticate the Client
 
-To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.1.0/doc/dev/mgmt_quickstart.md).
+To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.2.0/doc/dev/mgmt_quickstart.md).
 
 ## Key concepts
 
@@ -44,9 +50,9 @@ Key concepts of the Microsoft Azure SDK for .NET can be found [here](https://azu
 
 Documentation is available to help you learn how to use this package:
 
-- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.1.0/doc/dev/mgmt_quickstart.md).
+- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.2.0/doc/dev/mgmt_quickstart.md).
 - [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).
-- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.1.0/sdk/identity/Azure.Identity/README.md).
+- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.2.0/sdk/identity/Azure.Identity/README.md).
 
 ## Examples
 
@@ -83,7 +89,7 @@ more information, see the [Code of Conduct FAQ][coc_faq] or contact
 <opencode@microsoft.com> with any other questions or comments.
 
 <!-- LINKS -->
-[cg]: https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.1.0/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
+[cg]: https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.Compute.BulkActions_1.2.0/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
 [coc]: https://opensource.microsoft.com/codeofconduct/
 [coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/
 
