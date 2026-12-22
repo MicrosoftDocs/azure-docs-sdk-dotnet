@@ -12,6 +12,7 @@
     <AssemblyVersion>1.4.0.0</AssemblyVersion>
     <AssemblyVersion>1.4.1.0</AssemblyVersion>
     <AssemblyVersion>1.4.2.0</AssemblyVersion>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>
     <BaseTypeName>System.Object</BaseTypeName>
@@ -31,7 +32,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.BackendPoolsSettings</ReturnType>
@@ -43,7 +44,7 @@
       <Docs>
         <param name="enforceCertificateNameCheck"> Whether to enforce certificate name check on HTTPS requests to all backend pools. No effect on non-HTTPS requests. </param>
         <param name="sendRecvTimeoutInSeconds"> Send and receive timeout on forwarding request to the backend. When timeout is reached, the request fails and returns. </param>
-        <summary>To be added.</summary>
+        <summary> Settings that apply to all backend pools. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.BackendPoolsSettings" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -57,7 +58,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.CustomHttpsConfiguration</ReturnType>
@@ -93,7 +94,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ForwardingConfiguration</ReturnType>
@@ -124,7 +125,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorBackend</ReturnType>
@@ -156,7 +157,7 @@
         <param name="priority"> Priority to use for load balancing. Higher priorities will not be used for load balancing if any lower priority backend is healthy. </param>
         <param name="weight"> Weight of this endpoint for load balancing purposes. </param>
         <param name="backendHostHeader"> The value to use as the host header sent to the backend. If blank or unspecified, this defaults to the incoming host. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorBackend" />. </summary>
+        <summary> Backend address of a frontDoor load balancer. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorBackend" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -171,7 +172,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorBackendPool</ReturnType>
@@ -207,7 +208,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorCacheConfiguration</ReturnType>
@@ -223,7 +224,7 @@
         <param name="queryParameters"> query parameters to include or exclude (comma separated). </param>
         <param name="dynamicCompression"> Whether to use dynamic compression for cached content. </param>
         <param name="cacheDuration"> The duration for which the content needs to be cached. Allowed format is in ISO 8601 format (http://en.wikipedia.org/wiki/ISO_8601#Durations). HTTP requires the value to be no more than a year. </param>
-        <summary>To be added.</summary>
+        <summary> Caching settings for a caching-type route. To disable caching, do not provide a cacheConfiguration object. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorCacheConfiguration" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -238,7 +239,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.FrontDoorData</ReturnType>
@@ -266,12 +267,12 @@
         <Parameter Name="extendedProperties" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.String&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="friendlyName"> A friendly name for the frontDoor. </param>
         <param name="routingRules"> Routing rules associated with this Front Door. </param>
         <param name="loadBalancingSettings"> Load balancing settings associated with this Front Door instance. </param>
@@ -300,7 +301,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorEndpointPurgeContent</ReturnType>
@@ -310,7 +311,7 @@
       </Parameters>
       <Docs>
         <param name="contentPaths"> The path to the content to be purged. Can describe a file path or a wild card directory. </param>
-        <summary>To be added.</summary>
+        <summary> Parameters required for content purge. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorEndpointPurgeContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -325,7 +326,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.FrontDoorExperimentData</ReturnType>
@@ -346,12 +347,12 @@
         <Parameter Name="scriptFileUri" Type="System.Uri" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="description"> The description of the details or intents of the Experiment. </param>
         <param name="experimentEndpointA"> The endpoint A of an experiment. </param>
         <param name="experimentEndpointB"> The endpoint B of an experiment. </param>
@@ -373,7 +374,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorExperimentEndpointProperties</ReturnType>
@@ -385,7 +386,7 @@
       <Docs>
         <param name="name"> The name of the endpoint. </param>
         <param name="endpoint"> The endpoint URL. </param>
-        <summary>To be added.</summary>
+        <summary> Defines the endpoint properties. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorExperimentEndpointProperties" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -399,7 +400,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorExperimentPatch</ReturnType>
@@ -428,7 +429,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorHealthProbeSettingsData</ReturnType>
@@ -469,7 +470,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorLoadBalancingSettingsData</ReturnType>
@@ -505,7 +506,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorManagedRuleSetException</ReturnType>
@@ -532,7 +533,7 @@
         <param name="valueMatchOperator"> Comparison operator to apply to the value to be matched. </param>
         <param name="matchValues"> List of values to be matched with. </param>
         <param name="scopes"> Scope(s) of the exception. </param>
-        <summary>To be added.</summary>
+        <summary> Excludes whole requests from managed rule evaluation according to match conditions. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorManagedRuleSetException" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -546,7 +547,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorManagedRuleSetScope</ReturnType>
@@ -564,7 +565,7 @@
             </param>
         <param name="ruleSetVersion"> Defines the version of the rule set. </param>
         <param name="ruleGroupScopes"> List of rule group scopes. </param>
-        <summary>To be added.</summary>
+        <summary> Defines the scope of the managed rules. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorManagedRuleSetScope" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -578,7 +579,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorNameAvailabilityContent</ReturnType>
@@ -590,7 +591,7 @@
       <Docs>
         <param name="name"> The resource name to validate. </param>
         <param name="resourceType"> The type of the resource whose name is to be validated. </param>
-        <summary>To be added.</summary>
+        <summary> Input of CheckNameAvailability API. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorNameAvailabilityContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -605,7 +606,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorNameAvailabilityResult</ReturnType>
@@ -619,7 +620,7 @@
         <param name="nameAvailability"> Indicates whether the name is available. </param>
         <param name="reason"> The reason why the name is not available. </param>
         <param name="message"> The detailed error message describing why the name is not available. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorNameAvailabilityResult" />. </summary>
+        <summary> Output of check name availability API. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorNameAvailabilityResult" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -634,7 +635,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
         <Attribute FrameworkAlternate="azure-dotnet">
@@ -680,7 +681,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.FrontDoorNetworkExperimentProfileData</ReturnType>
@@ -697,16 +698,16 @@
         <Parameter Name="eTag" Type="System.Nullable&lt;Azure.ETag&gt;" Index="8" FrameworkAlternate="azure-dotnet" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="resourceState"> Resource status. </param>
         <param name="enabledState"> The state of the Experiment. </param>
         <param name="eTag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        <summary>To be added.</summary>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.FrontDoorNetworkExperimentProfileData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.FrontDoorNetworkExperimentProfileData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -720,7 +721,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorNetworkExperimentProfilePatch</ReturnType>
@@ -747,7 +748,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorResourceData</ReturnType>
@@ -761,7 +762,7 @@
         <param name="id"> Resource ID. </param>
         <param name="name"> Resource name. </param>
         <param name="resourceType"> Resource type. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorResourceData" />. </summary>
+        <summary> Common resource representation. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorResourceData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -775,7 +776,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorRuleGroupScope</ReturnType>
@@ -787,7 +788,7 @@
       <Docs>
         <param name="ruleGroupName"> Defines the rule group name. </param>
         <param name="ruleScopes"> List of rule scopes. </param>
-        <summary>To be added.</summary>
+        <summary> Defines the scope of the rule group. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorRuleGroupScope" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -801,7 +802,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorRuleScope</ReturnType>
@@ -811,7 +812,7 @@
       </Parameters>
       <Docs>
         <param name="ruleId"> Defines the rule id. </param>
-        <summary>To be added.</summary>
+        <summary> Defines the scope of the rule. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorRuleScope" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -826,7 +827,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.FrontDoorRulesEngineData</ReturnType>
@@ -840,10 +841,10 @@
         <Parameter Name="resourceState" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorResourceState&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
         <param name="rules"> A list of rules that define a particular Rules Engine Configuration. </param>
         <param name="resourceState"> Resource status. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.FrontDoorRulesEngineData" />. </summary>
@@ -860,7 +861,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorTimeSeriesDataPoint</ReturnType>
@@ -872,7 +873,7 @@
       <Docs>
         <param name="dateTimeUtc"> The DateTime of the Timeseries data point in UTC. </param>
         <param name="value"> The Value of the Timeseries data point. </param>
-        <summary>To be added.</summary>
+        <summary> Defines a timeseries datapoint used in a timeseries. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorTimeSeriesDataPoint" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -887,7 +888,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorTimeSeriesInfo</ReturnType>
@@ -908,12 +909,12 @@
         <Parameter Name="timeSeriesData" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorTimeSeriesDataPoint&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="endpoint"> The endpoint associated with the Timeseries data point. </param>
         <param name="startOn"> The start DateTime of the Timeseries in UTC. </param>
         <param name="endOn"> The end DateTime of the Timeseries in UTC. </param>
@@ -935,7 +936,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorValidateCustomDomainContent</ReturnType>
@@ -945,7 +946,7 @@
       </Parameters>
       <Docs>
         <param name="hostName"> The host name of the custom domain. Must be a domain name. </param>
-        <summary>To be added.</summary>
+        <summary> Input of the custom domain to be validated for DNS mapping. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorValidateCustomDomainContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -960,7 +961,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorValidateCustomDomainResult</ReturnType>
@@ -974,7 +975,7 @@
         <param name="isCustomDomainValidated"> Indicates whether the custom domain is valid or not. </param>
         <param name="reason"> The reason why the custom domain is not valid. </param>
         <param name="message"> Error message describing why the custom domain is not valid. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorValidateCustomDomainResult" />. </summary>
+        <summary> Output of custom domain validation. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorValidateCustomDomainResult" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -989,7 +990,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
         <Attribute FrameworkAlternate="azure-dotnet">
@@ -1026,10 +1027,10 @@
         <param name="tags"> The tags. </param>
         <param name="location"> The location. </param>
         <param name="etag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
-        <param name="skuName"> The pricing tier of web application firewall policy. Defaults to Classic_AzureFrontDoor if not specified. </param>
+        <param name="skuName"> Name of the pricing tier. </param>
         <param name="policySettings"> Describes settings for the policy. </param>
-        <param name="rules"> Describes custom rules inside the policy. </param>
-        <param name="managedRuleSets"> Describes managed rules inside the policy. </param>
+        <param name="rules"> List of rules. </param>
+        <param name="managedRuleSets"> List of rule sets. </param>
         <param name="frontendEndpointLinks"> Describes Frontend Endpoints associated with this Web Application Firewall policy. </param>
         <param name="routingRuleLinks"> Describes Routing Rules associated with this Web Application Firewall policy. </param>
         <param name="securityPolicyLinks"> Describes Security Policy associated with this Web Application Firewall policy. </param>
@@ -1049,7 +1050,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.FrontDoorWebApplicationFirewallPolicyData</ReturnType>
@@ -1074,12 +1075,12 @@
         <Parameter Name="skuName" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorSkuName&gt;" Index="16" FrameworkAlternate="azure-dotnet" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="policySettings"> Describes settings for the policy. </param>
         <param name="frontendEndpointLinks"> Describes Frontend Endpoints associated with this Web Application Firewall policy. </param>
         <param name="routingRuleLinks"> Describes Routing Rules associated with this Web Application Firewall policy. </param>
@@ -1091,7 +1092,7 @@
         <param name="exceptions"> List of exceptions. </param>
         <param name="eTag"> Gets a unique read-only string that changes whenever the resource is updated. </param>
         <param name="skuName"> Name of the pricing tier. </param>
-        <summary>To be added.</summary>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.FrontDoorWebApplicationFirewallPolicyData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.FrontDoorWebApplicationFirewallPolicyData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1105,7 +1106,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorWebApplicationFirewallPolicyGroupByVariable</ReturnType>
@@ -1115,7 +1116,7 @@
       </Parameters>
       <Docs>
         <param name="variableName"> Describes the supported variable for group by. </param>
-        <summary>To be added.</summary>
+        <summary> Describes the variables available to group the rate limit requests. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorWebApplicationFirewallPolicyGroupByVariable" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1129,7 +1130,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorWebApplicationFirewallPolicyPatch</ReturnType>
@@ -1139,7 +1140,7 @@
       </Parameters>
       <Docs>
         <param name="tags"> Resource tags. </param>
-        <summary>To be added.</summary>
+        <summary> Tags object for patch operations. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.FrontDoorWebApplicationFirewallPolicyPatch" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1153,7 +1154,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.FrontDoorWebApplicationFirewallPolicySettings</ReturnType>
@@ -1196,7 +1197,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.FrontendEndpointData</ReturnType>
@@ -1241,7 +1242,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.LatencyMetric</ReturnType>
@@ -1269,7 +1270,7 @@
         <param name="ahUpper95CI"> The upper end of the 95% confidence interval for endpoint A. </param>
         <param name="bcLower95CI"> The lower end of the 95% confidence interval for endpoint B. </param>
         <param name="bUpper95CI"> The upper end of the 95% confidence interval for endpoint B. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.LatencyMetric" />. </summary>
+        <summary> Defines the properties of a latency metric used in the latency scorecard. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.LatencyMetric" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1284,7 +1285,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.LatencyScorecard</ReturnType>
@@ -1307,12 +1308,12 @@
         <Parameter Name="latencyMetrics" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.LatencyMetric&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="latencyScorecardId"> The unique identifier of the Latency Scorecard. </param>
         <param name="latencyScorecardName"> The name of the Latency Scorecard. </param>
         <param name="description"> The description of the Latency Scorecard. </param>
@@ -1328,16 +1329,18 @@
       </Docs>
     </Member>
     <Member MemberName="ManagedRuleDefinition">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition (string ruleId = default, Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState? defaultState = default, Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType? defaultAction = default, string description = default);" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition (string ruleId, Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState? defaultState, Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType? defaultAction, string description);" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition(string ruleId, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt; defaultState, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt; defaultAction, string description) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleDefinition(System.String,System.Nullable{Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState},System.Nullable{Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType},System.String)" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleDefinition (Optional ruleId As String = Nothing, Optional defaultState As Nullable(Of ManagedRuleEnabledState) = Nothing, Optional defaultAction As Nullable(Of RuleMatchActionType) = Nothing, Optional description As String = Nothing) As ManagedRuleDefinition" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleDefinition (ruleId As String, defaultState As Nullable(Of ManagedRuleEnabledState), defaultAction As Nullable(Of RuleMatchActionType), description As String) As ManagedRuleDefinition" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="F#" Value="static member ManagedRuleDefinition : string * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt; * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt; * string -&gt; Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" Usage="Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleDefinition (ruleId, defaultState, defaultAction, description)" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition (string ruleId = default, Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState? defaultState = default, Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType? defaultAction = default, string description = default);" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleDefinition (Optional ruleId As String = Nothing, Optional defaultState As Nullable(Of ManagedRuleEnabledState) = Nothing, Optional defaultAction As Nullable(Of RuleMatchActionType) = Nothing, Optional description As String = Nothing) As ManagedRuleDefinition" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
         <Attribute FrameworkAlternate="azure-dotnet">
@@ -1359,22 +1362,28 @@
         <param name="defaultState"> Describes the default state for the managed rule. </param>
         <param name="defaultAction"> Describes the default action to be applied when the managed rule matches. </param>
         <param name="description"> Describes the functionality of the managed rule. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" />. </summary>
+        <summary> Describes a managed rule definition. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="ManagedRuleDefinition">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition (string ruleId = default, Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState? defaultState = default, Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType? defaultAction = default, Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType? defaultSensitivity = default, string description = default);" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition (string ruleId, Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState? defaultState, Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType? defaultAction, Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType? defaultSensitivity, string description);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition(string ruleId, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt; defaultState, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt; defaultAction, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType&gt; defaultSensitivity, string description) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleDefinition(System.String,System.Nullable{Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState},System.Nullable{Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType},System.Nullable{Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType},System.String)" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleDefinition (Optional ruleId As String = Nothing, Optional defaultState As Nullable(Of ManagedRuleEnabledState) = Nothing, Optional defaultAction As Nullable(Of RuleMatchActionType) = Nothing, Optional defaultSensitivity As Nullable(Of FrontDoorSensitivityType) = Nothing, Optional description As String = Nothing) As ManagedRuleDefinition" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleDefinition (ruleId As String, defaultState As Nullable(Of ManagedRuleEnabledState), defaultAction As Nullable(Of RuleMatchActionType), defaultSensitivity As Nullable(Of FrontDoorSensitivityType), description As String) As ManagedRuleDefinition" />
       <MemberSignature Language="F#" Value="static member ManagedRuleDefinition : string * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt; * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt; * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType&gt; * string -&gt; Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" Usage="Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleDefinition (ruleId, defaultState, defaultAction, defaultSensitivity, description)" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition</ReturnType>
       </ReturnValue>
@@ -1391,7 +1400,41 @@
         <param name="defaultAction"> Describes the default action to be applied when the managed rule matches. </param>
         <param name="defaultSensitivity"> Describes the default sensitivity to be applied when the managed rule matches. </param>
         <param name="description"> Describes the functionality of the managed rule. </param>
-        <summary>To be added.</summary>
+        <summary> Describes a managed rule definition. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ManagedRuleDefinition">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition (string ruleId = default, Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState? defaultState = default, Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType? defaultAction = default, Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType? defaultSensitivity = default, string description = default, Azure.ResourceManager.FrontDoor.Models.FrontDoorParanoiaLevel? paranoiaLevel = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition ManagedRuleDefinition(string ruleId, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt; defaultState, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt; defaultAction, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType&gt; defaultSensitivity, string description, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.FrontDoorParanoiaLevel&gt; paranoiaLevel) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleDefinition(System.String,System.Nullable{Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState},System.Nullable{Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType},System.Nullable{Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType},System.String,System.Nullable{Azure.ResourceManager.FrontDoor.Models.FrontDoorParanoiaLevel})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleDefinition (Optional ruleId As String = Nothing, Optional defaultState As Nullable(Of ManagedRuleEnabledState) = Nothing, Optional defaultAction As Nullable(Of RuleMatchActionType) = Nothing, Optional defaultSensitivity As Nullable(Of FrontDoorSensitivityType) = Nothing, Optional description As String = Nothing, Optional paranoiaLevel As Nullable(Of FrontDoorParanoiaLevel) = Nothing) As ManagedRuleDefinition" />
+      <MemberSignature Language="F#" Value="static member ManagedRuleDefinition : string * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt; * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt; * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType&gt; * string * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorParanoiaLevel&gt; -&gt; Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" Usage="Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleDefinition (ruleId, defaultState, defaultAction, defaultSensitivity, description, paranoiaLevel)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="ruleId" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="defaultState" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleEnabledState&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="defaultAction" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.RuleMatchActionType&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="defaultSensitivity" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorSensitivityType&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="description" Type="System.String" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="paranoiaLevel" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.FrontDoorParanoiaLevel&gt;" Index="5" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="ruleId"> Identifier for the managed rule. </param>
+        <param name="defaultState"> Describes the default state for the managed rule. </param>
+        <param name="defaultAction"> Describes the default action to be applied when the managed rule matches. </param>
+        <param name="defaultSensitivity"> Describes the default sensitivity to be applied when the managed rule matches. </param>
+        <param name="description"> Describes the functionality of the managed rule. </param>
+        <param name="paranoiaLevel"> Describes the paranoia level of the managed rule. Applicable only for DRS rules. Omitted for Bot Manager, DDoS, and AI rules. </param>
+        <summary> Describes a managed rule definition. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleDefinition" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1405,7 +1448,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleExclusion</ReturnType>
@@ -1419,7 +1462,7 @@
         <param name="matchVariable"> The variable type to be excluded. </param>
         <param name="selectorMatchOperator"> Comparison operator to apply to the selector when specifying which elements in the collection this exclusion applies to. </param>
         <param name="selector"> Selector value for which elements in the collection this exclusion applies to. </param>
-        <summary>To be added.</summary>
+        <summary> Exclude variables from managed rule evaluation. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleExclusion" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1434,7 +1477,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition</ReturnType>
@@ -1448,7 +1491,7 @@
         <param name="ruleGroupName"> Name of the managed rule group. </param>
         <param name="description"> Description of the managed rule group. </param>
         <param name="rules"> List of rules within the managed rule group. </param>
-        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition" />. </summary>
+        <summary> Describes a managed rule group. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1462,7 +1505,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupOverride</ReturnType>
@@ -1476,7 +1519,7 @@
         <param name="ruleGroupName"> Describes the managed rule group to override. </param>
         <param name="exclusions"> Describes the exclusions that are applied to all rules in the group. </param>
         <param name="rules"> List of rules that will be disabled. If none specified, all rules in the group will be disabled. </param>
-        <summary>To be added.</summary>
+        <summary> Defines a managed rule group override setting. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupOverride" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1490,7 +1533,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleOverride</ReturnType>
@@ -1508,7 +1551,7 @@
         <param name="action"> Describes the override action to be applied when rule matches. </param>
         <param name="sensitivity"> Describes the override sensitivity to be applied when rule matches. </param>
         <param name="exclusions"> Describes the exclusions that are applied to this specific rule. </param>
-        <summary>To be added.</summary>
+        <summary> Defines a managed rule group override setting. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleOverride" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1522,7 +1565,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleSet</ReturnType>
@@ -1540,23 +1583,31 @@
         <param name="ruleSetAction"> Defines the rule set action. </param>
         <param name="exclusions"> Describes the exclusions that are applied to all rules in the set. </param>
         <param name="ruleGroupOverrides"> Defines the rule group overrides to apply to the rule set. </param>
-        <summary>To be added.</summary>
+        <summary> Defines a managed rule set. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleSet" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
     <Member MemberName="ManagedRuleSetDefinition">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition ManagedRuleSetDefinition (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, System.Collections.Generic.IDictionary&lt;string,string&gt; tags = default, Azure.Core.AzureLocation location = default, string provisioningState = default, string ruleSetId = default, string ruleSetType = default, string ruleSetVersion = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; ruleGroups = default);" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition ManagedRuleSetDefinition (Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary&lt;string,string&gt; tags, Azure.Core.AzureLocation location, string provisioningState, string ruleSetId, string ruleSetType, string ruleSetVersion, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; ruleGroups);" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition ManagedRuleSetDefinition(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData, class System.Collections.Generic.IDictionary`2&lt;string, string&gt; tags, valuetype Azure.Core.AzureLocation location, string provisioningState, string ruleSetId, string ruleSetType, string ruleSetVersion, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; ruleGroups) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleSetDefinition(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition})" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleSetDefinition (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional tags As IDictionary(Of String, String) = Nothing, Optional location As AzureLocation = Nothing, Optional provisioningState As String = Nothing, Optional ruleSetId As String = Nothing, Optional ruleSetType As String = Nothing, Optional ruleSetVersion As String = Nothing, Optional ruleGroups As IEnumerable(Of ManagedRuleGroupDefinition) = Nothing) As ManagedRuleSetDefinition" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleSetDefinition (id As ResourceIdentifier, name As String, resourceType As ResourceType, systemData As SystemData, tags As IDictionary(Of String, String), location As AzureLocation, provisioningState As String, ruleSetId As String, ruleSetType As String, ruleSetVersion As String, ruleGroups As IEnumerable(Of ManagedRuleGroupDefinition)) As ManagedRuleSetDefinition" FrameworkAlternate="azure-dotnet" />
       <MemberSignature Language="F#" Value="static member ManagedRuleSetDefinition : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData * System.Collections.Generic.IDictionary&lt;string, string&gt; * Azure.Core.AzureLocation * string * string * string * string * seq&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; -&gt; Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition" Usage="Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleSetDefinition (id, name, resourceType, systemData, tags, location, provisioningState, ruleSetId, ruleSetType, ruleSetVersion, ruleGroups)" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition ManagedRuleSetDefinition (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, System.Collections.Generic.IDictionary&lt;string,string&gt; tags = default, Azure.Core.AzureLocation location = default, string provisioningState = default, string ruleSetId = default, string ruleSetType = default, string ruleSetVersion = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; ruleGroups = default);" FrameworkAlternate="azure-dotnet-preview" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleSetDefinition (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional tags As IDictionary(Of String, String) = Nothing, Optional location As AzureLocation = Nothing, Optional provisioningState As String = Nothing, Optional ruleSetId As String = Nothing, Optional ruleSetType As String = Nothing, Optional ruleSetVersion As String = Nothing, Optional ruleGroups As IEnumerable(Of ManagedRuleGroupDefinition) = Nothing) As ManagedRuleSetDefinition" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition</ReturnType>
       </ReturnValue>
@@ -1574,17 +1625,65 @@
         <Parameter Name="ruleGroups" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt;" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="provisioningState"> Provisioning state of the managed rule set. </param>
         <param name="ruleSetId"> Id of the managed rule set. </param>
         <param name="ruleSetType"> Type of the managed rule set. </param>
         <param name="ruleSetVersion"> Version of the managed rule set type. </param>
         <param name="ruleGroups"> Rule groups of the managed rule set. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition" />. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ManagedRuleSetDefinition">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition ManagedRuleSetDefinition (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, System.Collections.Generic.IDictionary&lt;string,string&gt; tags = default, Azure.Core.AzureLocation location = default, string provisioningState = default, string ruleSetId = default, string ruleSetType = default, string ruleSetVersion = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; ruleGroups = default, string displayName = default, Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetStatus? status = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition ManagedRuleSetDefinition(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData, class System.Collections.Generic.IDictionary`2&lt;string, string&gt; tags, valuetype Azure.Core.AzureLocation location, string provisioningState, string ruleSetId, string ruleSetType, string ruleSetVersion, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; ruleGroups, string displayName, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetStatus&gt; status) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleSetDefinition(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition},System.String,System.Nullable{Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetStatus})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ManagedRuleSetDefinition (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional tags As IDictionary(Of String, String) = Nothing, Optional location As AzureLocation = Nothing, Optional provisioningState As String = Nothing, Optional ruleSetId As String = Nothing, Optional ruleSetType As String = Nothing, Optional ruleSetVersion As String = Nothing, Optional ruleGroups As IEnumerable(Of ManagedRuleGroupDefinition) = Nothing, Optional displayName As String = Nothing, Optional status As Nullable(Of ManagedRuleSetStatus) = Nothing) As ManagedRuleSetDefinition" />
+      <MemberSignature Language="F#" Value="static member ManagedRuleSetDefinition : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData * System.Collections.Generic.IDictionary&lt;string, string&gt; * Azure.Core.AzureLocation * string * string * string * string * seq&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt; * string * Nullable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetStatus&gt; -&gt; Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition" Usage="Azure.ResourceManager.FrontDoor.Models.ArmFrontDoorModelFactory.ManagedRuleSetDefinition (id, name, resourceType, systemData, tags, location, provisioningState, ruleSetId, ruleSetType, ruleSetVersion, ruleGroups, displayName, status)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="name" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="resourceType" Type="Azure.Core.ResourceType" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="systemData" Type="Azure.ResourceManager.Models.SystemData" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="location" Type="Azure.Core.AzureLocation" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="provisioningState" Type="System.String" Index="6" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="ruleSetId" Type="System.String" Index="7" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="ruleSetType" Type="System.String" Index="8" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="ruleSetVersion" Type="System.String" Index="9" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="ruleGroups" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleGroupDefinition&gt;" Index="10" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="displayName" Type="System.String" Index="11" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetStatus&gt;" Index="12" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
+        <param name="provisioningState"> Provisioning state of the managed rule set. </param>
+        <param name="ruleSetId"> Id of the managed rule set. </param>
+        <param name="ruleSetType"> Type of the managed rule set. </param>
+        <param name="ruleSetVersion"> Version of the managed rule set type. </param>
+        <param name="ruleGroups"> Rule groups of the managed rule set. </param>
+        <param name="displayName"> Human-readable display name for the managed rule set version (e.g., 'Default Ruleset 2.2 (Latest, Recommended)'). </param>
+        <param name="status"> Describes the lifecycle status of the managed rule set version. </param>
         <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.ManagedRuleSetDefinition" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
@@ -1600,7 +1699,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.PreconfiguredEndpoint</ReturnType>
@@ -1618,12 +1717,12 @@
         <Parameter Name="backend" Type="System.String" />
       </Parameters>
       <Docs>
-        <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the resource. </param>
-        <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        <param name="tags"> Resource tags. </param>
-        <param name="location"> The geo-location where the resource lives. </param>
+        <param name="id"> The id. </param>
+        <param name="name"> The name. </param>
+        <param name="resourceType"> The resourceType. </param>
+        <param name="systemData"> The systemData. </param>
+        <param name="tags"> The tags. </param>
+        <param name="location"> The location. </param>
         <param name="description"> The description of the endpoint. </param>
         <param name="endpoint"> The endpoint that is preconfigured. </param>
         <param name="endpointType"> The type of endpoint. </param>
@@ -1642,7 +1741,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RedirectConfiguration</ReturnType>
@@ -1662,7 +1761,7 @@
         <param name="customPath"> The full path to redirect. Path cannot be empty and must start with /. Leave empty to use the incoming path as destination path. </param>
         <param name="customFragment"> Fragment to add to the redirect URL. Fragment is the part of the URL that comes after #. Do not include the #. </param>
         <param name="customQueryString"> The set of query strings to be placed in the redirect URL. Setting this value would replace any existing query string; leave empty to preserve the incoming query string. Query string must be in &lt;key&gt;=&lt;value&gt; format. The first ? and &amp; will be added automatically so do not include them in the front, but do separate multiple query strings with &amp;. </param>
-        <summary>To be added.</summary>
+        <summary> Describes Redirect Route. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.RedirectConfiguration" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1676,7 +1775,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RouteConfiguration</ReturnType>
@@ -1686,7 +1785,10 @@
       </Parameters>
       <Docs>
         <param name="odataType" />
-        <summary>To be added.</summary>
+        <summary>
+            Base class for all types of Route.
+            Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="T:Azure.ResourceManager.FrontDoor.Models.ForwardingConfiguration" /> and <see cref="T:Azure.ResourceManager.FrontDoor.Models.RedirectConfiguration" />.
+            </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.RouteConfiguration" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1701,7 +1803,7 @@
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
         <AssemblyVersion>1.2.0.0</AssemblyVersion>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RoutingRuleData</ReturnType>
@@ -1745,7 +1847,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RulesEngineAction</ReturnType>
@@ -1759,7 +1861,7 @@
         <param name="requestHeaderActions"> A list of header actions to apply from the request from AFD to the origin. </param>
         <param name="responseHeaderActions"> A list of header actions to apply from the response from AFD to the client. </param>
         <param name="routeConfigurationOverride"> Override the route configuration. </param>
-        <summary>To be added.</summary>
+        <summary> One or more actions that will execute, modifying the request and/or response. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.RulesEngineAction" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1773,7 +1875,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RulesEngineHeaderAction</ReturnType>
@@ -1787,7 +1889,7 @@
         <param name="headerActionType"> Which type of manipulation to apply to the header. </param>
         <param name="headerName"> The name of the header this action will apply to. </param>
         <param name="value"> The value to update the given header name with. This value is not used if the actionType is Delete. </param>
-        <summary>To be added.</summary>
+        <summary> An action that can manipulate an http header. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.RulesEngineHeaderAction" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1801,7 +1903,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RulesEngineMatchCondition</ReturnType>
@@ -1821,7 +1923,7 @@
         <param name="isNegateCondition"> Describes if this is negate condition or not. </param>
         <param name="rulesEngineMatchValue"> Match values to match against. The operator will apply to each value in here with OR semantics. If any of them match the variable with the given operator this match condition is considered a match. </param>
         <param name="transforms"> List of transforms. </param>
-        <summary>To be added.</summary>
+        <summary> Define a match condition. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.RulesEngineMatchCondition" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1835,7 +1937,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.RulesEngineRule</ReturnType>
@@ -1853,7 +1955,7 @@
         <param name="action"> Actions to perform on the request and response if all of the match conditions are met. </param>
         <param name="matchConditions"> A list of match conditions that must meet in order for the actions of this rule to run. Having no match conditions means the actions will always run. </param>
         <param name="matchProcessingBehavior"> If this rule is a match should the rules engine continue running the remaining rules or stop. If not present, defaults to Continue. </param>
-        <summary>To be added.</summary>
+        <summary> Contains a list of match conditions, and an action on how to modify the request/response. If multiple rules match, the actions from one rule that conflict with a previous rule overwrite for a singular action, or append in the case of headers manipulation. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.RulesEngineRule" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1867,7 +1969,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.WebApplicationCustomRule</ReturnType>
@@ -1893,7 +1995,7 @@
         <param name="groupBy"> Describes the list of variables to group the rate limit requests. </param>
         <param name="matchConditions"> List of match conditions. </param>
         <param name="action"> Describes what action to be applied when rule matches. </param>
-        <summary>To be added.</summary>
+        <summary> Defines contents of a web application rule. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.WebApplicationCustomRule" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1907,7 +2009,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.WebApplicationFirewallScrubbingRules</ReturnType>
@@ -1923,7 +2025,7 @@
         <param name="selectorMatchOperator"> When matchVariable is a collection, operate on the selector to specify which elements in the collection this rule applies to. </param>
         <param name="selector"> When matchVariable is a collection, operator used to specify which elements in the collection this rule applies to. </param>
         <param name="state"> Defines the state of a log scrubbing rule. Default value is enabled. </param>
-        <summary>To be added.</summary>
+        <summary> Defines the contents of the log scrubbing rules. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.WebApplicationFirewallScrubbingRules" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1937,7 +2039,7 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.FrontDoor</AssemblyName>
-        <AssemblyVersion>1.4.2.0</AssemblyVersion>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.FrontDoor.Models.WebApplicationRuleMatchCondition</ReturnType>
@@ -1957,7 +2059,7 @@
         <param name="isNegateCondition"> Describes if the result of this condition should be negated. </param>
         <param name="matchValue"> List of possible match values. </param>
         <param name="transforms"> List of transforms. </param>
-        <summary>To be added.</summary>
+        <summary> Define a match condition. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.FrontDoor.Models.WebApplicationRuleMatchCondition" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>

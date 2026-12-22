@@ -142,7 +142,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -175,7 +174,7 @@
       </Parameters>
       <Docs>
         <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the private link resource. </param>
+        <param name="name"> The name of the resource. </param>
         <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         <param name="provisioningState"> Provisioning state of the resource. </param>
@@ -191,7 +190,7 @@
         <param name="statusDetails"> The list of current statuses of the connected registry. </param>
         <param name="notificationsList"> The list of notifications subscription information for the connected registry. </param>
         <param name="garbageCollection"> The garbage collection properties of the connected registry. </param>
-        <summary> An object that represents a connected registry for a container registry. </summary>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.ConnectedRegistryData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.ConnectedRegistryData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -271,8 +270,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogging</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="logLevel" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogLevel&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="auditLogStatus" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryAuditLogStatus&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="logLevel" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogLevel&gt;" />
+        <Parameter Name="auditLogStatus" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryAuditLogStatus&gt;" />
       </Parameters>
       <Docs>
         <param name="logLevel"> The verbosity of logs persisted on the connected registry. </param>
@@ -291,7 +290,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -324,14 +322,46 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryParent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="syncProperties" Type="Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncProperties" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="syncProperties" Type="Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncProperties" />
       </Parameters>
       <Docs>
         <param name="id"> The resource ID of the parent to which the connected registry will be associated. </param>
         <param name="syncProperties"> The sync properties of the connected registry with its parent. </param>
         <summary> The properties of the connected registry parent. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryParent" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ConnectedRegistryPatch">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryPatch ConnectedRegistryPatch (Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties syncProperties = default, Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogging logging = default, System.Collections.Generic.IEnumerable&lt;Azure.Core.ResourceIdentifier&gt; clientTokenIds = default, System.Collections.Generic.IEnumerable&lt;string&gt; notificationsList = default, Azure.ResourceManager.ContainerRegistry.Models.GarbageCollectionProperties garbageCollection = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryPatch ConnectedRegistryPatch(class Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties syncProperties, class Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogging logging, class System.Collections.Generic.IEnumerable`1&lt;class Azure.Core.ResourceIdentifier&gt; clientTokenIds, class System.Collections.Generic.IEnumerable`1&lt;string&gt; notificationsList, class Azure.ResourceManager.ContainerRegistry.Models.GarbageCollectionProperties garbageCollection) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ConnectedRegistryPatch(Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties,Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogging,System.Collections.Generic.IEnumerable{Azure.Core.ResourceIdentifier},System.Collections.Generic.IEnumerable{System.String},Azure.ResourceManager.ContainerRegistry.Models.GarbageCollectionProperties)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ConnectedRegistryPatch (Optional syncProperties As ConnectedRegistrySyncUpdateProperties = Nothing, Optional logging As ConnectedRegistryLogging = Nothing, Optional clientTokenIds As IEnumerable(Of ResourceIdentifier) = Nothing, Optional notificationsList As IEnumerable(Of String) = Nothing, Optional garbageCollection As GarbageCollectionProperties = Nothing) As ConnectedRegistryPatch" />
+      <MemberSignature Language="F#" Value="static member ConnectedRegistryPatch : Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties * Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogging * seq&lt;Azure.Core.ResourceIdentifier&gt; * seq&lt;string&gt; * Azure.ResourceManager.ContainerRegistry.Models.GarbageCollectionProperties -&gt; Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryPatch" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ConnectedRegistryPatch (syncProperties, logging, clientTokenIds, notificationsList, garbageCollection)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryPatch</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="syncProperties" Type="Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="logging" Type="Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryLogging" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="clientTokenIds" Type="System.Collections.Generic.IEnumerable&lt;Azure.Core.ResourceIdentifier&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="notificationsList" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="garbageCollection" Type="Azure.ResourceManager.ContainerRegistry.Models.GarbageCollectionProperties" Index="4" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="syncProperties"> The sync properties of the connected registry with its parent. </param>
+        <param name="logging"> The logging properties of the connected registry. </param>
+        <param name="clientTokenIds"> The list of the ACR token resource IDs used to authenticate clients to the connected registry. </param>
+        <param name="notificationsList"> The list of notifications subscription information for the connected registry. </param>
+        <param name="garbageCollection"> The garbage collection properties of the connected registry. </param>
+        <summary>To be added.</summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistryPatch" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -380,7 +410,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -457,7 +486,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -526,6 +554,34 @@
       </Docs>
     </Member>
     <Member MemberName="ConnectedRegistrySyncUpdateProperties">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties ConnectedRegistrySyncUpdateProperties (string schedule = default, TimeSpan? syncWindow = default, TimeSpan? messageTtl = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties ConnectedRegistrySyncUpdateProperties(string schedule, valuetype System.Nullable`1&lt;valuetype System.TimeSpan&gt; syncWindow, valuetype System.Nullable`1&lt;valuetype System.TimeSpan&gt; messageTtl) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ConnectedRegistrySyncUpdateProperties(System.String,System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ConnectedRegistrySyncUpdateProperties (Optional schedule As String = Nothing, Optional syncWindow As Nullable(Of TimeSpan) = Nothing, Optional messageTtl As Nullable(Of TimeSpan) = Nothing) As ConnectedRegistrySyncUpdateProperties" />
+      <MemberSignature Language="F#" Value="static member ConnectedRegistrySyncUpdateProperties : string * Nullable&lt;TimeSpan&gt; * Nullable&lt;TimeSpan&gt; -&gt; Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ConnectedRegistrySyncUpdateProperties (schedule, syncWindow, messageTtl)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="schedule" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="syncWindow" Type="System.Nullable&lt;System.TimeSpan&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="messageTtl" Type="System.Nullable&lt;System.TimeSpan&gt;" Index="2" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="schedule"> The cron expression indicating the schedule that the connected registry will sync with its parent. </param>
+        <param name="syncWindow"> The time window during which sync is enabled for each schedule occurrence. Specify the duration using the format P[n]Y[n]M[n]DT[n]H[n]M[n]S as per ISO8601. </param>
+        <param name="messageTtl"> The period of time for which a message is available to sync before it is expired. Specify the duration using the format P[n]Y[n]M[n]DT[n]H[n]M[n]S as per ISO8601. </param>
+        <summary> The parameters for updating the sync properties of the connected registry with its parent. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ConnectedRegistrySyncUpdateProperties">
       <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties ConnectedRegistrySyncUpdateProperties (string schedule = default, TimeSpan? syncWindow = default, TimeSpan? messageTtl = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryAuthType? authType = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ConnectedRegistrySyncUpdateProperties ConnectedRegistrySyncUpdateProperties(string schedule, valuetype System.Nullable`1&lt;valuetype System.TimeSpan&gt; syncWindow, valuetype System.Nullable`1&lt;valuetype System.TimeSpan&gt; messageTtl, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryAuthType&gt; authType) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ConnectedRegistrySyncUpdateProperties(System.String,System.Nullable{System.TimeSpan},System.Nullable{System.TimeSpan},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryAuthType})" />
@@ -564,15 +620,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -619,15 +674,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -778,7 +832,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -809,15 +862,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -852,15 +904,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -956,7 +1007,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1045,6 +1095,30 @@
       </Docs>
     </Member>
     <Member MemberName="ContainerRegistryCacheRulePatch">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch ContainerRegistryCacheRulePatch (Azure.Core.ResourceIdentifier credentialSetResourceId = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch ContainerRegistryCacheRulePatch(class Azure.Core.ResourceIdentifier credentialSetResourceId) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryCacheRulePatch(Azure.Core.ResourceIdentifier)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryCacheRulePatch (Optional credentialSetResourceId As ResourceIdentifier = Nothing) As ContainerRegistryCacheRulePatch" />
+      <MemberSignature Language="F#" Value="static member ContainerRegistryCacheRulePatch : Azure.Core.ResourceIdentifier -&gt; Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryCacheRulePatch credentialSetResourceId" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="credentialSetResourceId" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="credentialSetResourceId"> The ARM resource ID of the credential store which is associated with the Cache rule. </param>
+        <summary>To be added.</summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ContainerRegistryCacheRulePatch">
       <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch ContainerRegistryCacheRulePatch (Azure.Core.ResourceIdentifier credentialSetResourceId = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthenticationUpdateProperties additionalAuthenticationProperties = default, Azure.ResourceManager.Models.ManagedServiceIdentity identity = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheRulePatch ContainerRegistryCacheRulePatch(class Azure.Core.ResourceIdentifier credentialSetResourceId, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthenticationUpdateProperties additionalAuthenticationProperties, class Azure.ResourceManager.Models.ManagedServiceIdentity identity) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryCacheRulePatch(Azure.Core.ResourceIdentifier,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCacheAuthenticationUpdateProperties,Azure.ResourceManager.Models.ManagedServiceIdentity)" />
@@ -1086,7 +1160,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1121,7 +1194,7 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCredentialRegenerateContent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="name" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPasswordName" Index="0" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="name" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPasswordName" />
       </Parameters>
       <Docs>
         <param name="name"> Specifies name of the password which should be regenerated -- password or password2. </param>
@@ -1141,7 +1214,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1166,18 +1238,15 @@
       </Parameters>
       <Docs>
         <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        <param name="name"> The name of the private link resource. </param>
+        <param name="name"> The name of the resource. </param>
         <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         <param name="identity"> Identities associated with the resource. This is used to access the KeyVault secrets. </param>
         <param name="loginServer"> The credentials are stored for this upstream or login server. </param>
-        <param name="authCredentials">
-            List of authentication credentials stored for an upstream.
-            Usually consists of a primary and an optional secondary credential.
-            </param>
+        <param name="authCredentials"> List of authentication credentials stored for an upstream. Usually consists of a primary and an optional secondary credential. </param>
         <param name="createdOn"> The creation date of credential store resource. </param>
         <param name="provisioningState"> Provisioning state of the resource. </param>
-        <summary> An object that represents a credential set resource for a container registry. </summary>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryCredentialSetData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryCredentialSetData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1240,8 +1309,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryCredentialSetPatch</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="authCredentials" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryAuthCredential&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="identity" Type="Azure.ResourceManager.Models.ManagedServiceIdentity" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="authCredentials" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryAuthCredential&gt;" />
+        <Parameter Name="identity" Type="Azure.ResourceManager.Models.ManagedServiceIdentity" />
       </Parameters>
       <Docs>
         <param name="authCredentials">
@@ -1263,7 +1332,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1336,7 +1404,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -1403,21 +1470,18 @@
       </Docs>
     </Member>
     <Member MemberName="ContainerRegistryData">
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.ContainerRegistryData ContainerRegistryData (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, System.Collections.Generic.IDictionary&lt;string,string&gt; tags = default, Azure.Core.AzureLocation location = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku = default, Azure.ResourceManager.Models.ManagedServiceIdentity identity = default, string loginServer = default, DateTimeOffset? createdOn = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState? provisioningState = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus status = default, bool? isAdminUserEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption = default, bool? isDataEndpointEnabled = default, System.Collections.Generic.IEnumerable&lt;string&gt; dataEndpointHostNames = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; privateEndpointConnections = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess? publicNetworkAccess = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions = default, bool? isNetworkRuleBypassAllowedForTasks = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy? zoneRedundancy = default, bool? isAnonymousPullEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode? roleAssignmentMode = default);" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.ContainerRegistryData ContainerRegistryData (Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary&lt;string,string&gt; tags, Azure.Core.AzureLocation location, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku, Azure.ResourceManager.Models.ManagedServiceIdentity identity, string loginServer, DateTimeOffset? createdOn, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState? provisioningState, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus status, bool? isAdminUserEnabled, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption, bool? isDataEndpointEnabled, System.Collections.Generic.IEnumerable&lt;string&gt; dataEndpointHostNames, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; privateEndpointConnections, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess? publicNetworkAccess, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions, bool? isNetworkRuleBypassAllowedForTasks, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy? zoneRedundancy, bool? isAnonymousPullEnabled, Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode? roleAssignmentMode);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.ContainerRegistryData ContainerRegistryData(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData, class System.Collections.Generic.IDictionary`2&lt;string, string&gt; tags, valuetype Azure.Core.AzureLocation location, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku, class Azure.ResourceManager.Models.ManagedServiceIdentity identity, string loginServer, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; createdOn, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState&gt; provisioningState, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus status, valuetype System.Nullable`1&lt;bool&gt; isAdminUserEnabled, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption, valuetype System.Nullable`1&lt;bool&gt; isDataEndpointEnabled, class System.Collections.Generic.IEnumerable`1&lt;string&gt; dataEndpointHostNames, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; privateEndpointConnections, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt; publicNetworkAccess, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt; networkRuleBypassOptions, valuetype System.Nullable`1&lt;bool&gt; isNetworkRuleBypassAllowedForTasks, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy&gt; zoneRedundancy, valuetype System.Nullable`1&lt;bool&gt; isAnonymousPullEnabled, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope&gt; autoGeneratedDomainNameLabelScope, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt; roleAssignmentMode) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku,Azure.ResourceManager.Models.ManagedServiceIdentity,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus,System.Nullable{System.Boolean},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption,System.Nullable{System.Boolean},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption},System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy},System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode})" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryData (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional tags As IDictionary(Of String, String) = Nothing, Optional location As AzureLocation = Nothing, Optional sku As ContainerRegistrySku = Nothing, Optional identity As ManagedServiceIdentity = Nothing, Optional loginServer As String = Nothing, Optional createdOn As Nullable(Of DateTimeOffset) = Nothing, Optional provisioningState As Nullable(Of ContainerRegistryProvisioningState) = Nothing, Optional status As ContainerRegistryResourceStatus = Nothing, Optional isAdminUserEnabled As Nullable(Of Boolean) = Nothing, Optional networkRuleSet As ContainerRegistryNetworkRuleSet = Nothing, Optional policies As ContainerRegistryPolicies = Nothing, Optional encryption As ContainerRegistryEncryption = Nothing, Optional isDataEndpointEnabled As Nullable(Of Boolean) = Nothing, Optional dataEndpointHostNames As IEnumerable(Of String) = Nothing, Optional privateEndpointConnections As IEnumerable(Of ContainerRegistryPrivateEndpointConnectionData) = Nothing, Optional publicNetworkAccess As Nullable(Of ContainerRegistryPublicNetworkAccess) = Nothing, Optional networkRuleBypassOptions As Nullable(Of ContainerRegistryNetworkRuleBypassOption) = Nothing, Optional isNetworkRuleBypassAllowedForTasks As Nullable(Of Boolean) = Nothing, Optional zoneRedundancy As Nullable(Of ContainerRegistryZoneRedundancy) = Nothing, Optional isAnonymousPullEnabled As Nullable(Of Boolean) = Nothing, Optional autoGeneratedDomainNameLabelScope As Nullable(Of AutoGeneratedDomainNameLabelScope) = Nothing, Optional roleAssignmentMode As Nullable(Of ContainerRegistryRoleAssignmentMode) = Nothing) As ContainerRegistryData" FrameworkAlternate="azure-dotnet" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryData (id As ResourceIdentifier, name As String, resourceType As ResourceType, systemData As SystemData, tags As IDictionary(Of String, String), location As AzureLocation, sku As ContainerRegistrySku, identity As ManagedServiceIdentity, loginServer As String, createdOn As Nullable(Of DateTimeOffset), provisioningState As Nullable(Of ContainerRegistryProvisioningState), status As ContainerRegistryResourceStatus, isAdminUserEnabled As Nullable(Of Boolean), networkRuleSet As ContainerRegistryNetworkRuleSet, policies As ContainerRegistryPolicies, encryption As ContainerRegistryEncryption, isDataEndpointEnabled As Nullable(Of Boolean), dataEndpointHostNames As IEnumerable(Of String), privateEndpointConnections As IEnumerable(Of ContainerRegistryPrivateEndpointConnectionData), publicNetworkAccess As Nullable(Of ContainerRegistryPublicNetworkAccess), networkRuleBypassOptions As Nullable(Of ContainerRegistryNetworkRuleBypassOption), isNetworkRuleBypassAllowedForTasks As Nullable(Of Boolean), zoneRedundancy As Nullable(Of ContainerRegistryZoneRedundancy), isAnonymousPullEnabled As Nullable(Of Boolean), autoGeneratedDomainNameLabelScope As Nullable(Of AutoGeneratedDomainNameLabelScope), roleAssignmentMode As Nullable(Of ContainerRegistryRoleAssignmentMode)) As ContainerRegistryData" />
       <MemberSignature Language="F#" Value="static member ContainerRegistryData : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData * System.Collections.Generic.IDictionary&lt;string, string&gt; * Azure.Core.AzureLocation * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku * Azure.ResourceManager.Models.ManagedServiceIdentity * string * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus * Nullable&lt;bool&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption * Nullable&lt;bool&gt; * seq&lt;string&gt; * seq&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt; * Nullable&lt;bool&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy&gt; * Nullable&lt;bool&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt; -&gt; Azure.ResourceManager.ContainerRegistry.ContainerRegistryData" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryData (id, name, resourceType, systemData, tags, location, sku, identity, loginServer, createdOn, provisioningState, status, isAdminUserEnabled, networkRuleSet, policies, encryption, isDataEndpointEnabled, dataEndpointHostNames, privateEndpointConnections, publicNetworkAccess, networkRuleBypassOptions, isNetworkRuleBypassAllowedForTasks, zoneRedundancy, isAnonymousPullEnabled, autoGeneratedDomainNameLabelScope, roleAssignmentMode)" />
-      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.ContainerRegistryData ContainerRegistryData (Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary&lt;string,string&gt; tags, Azure.Core.AzureLocation location, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku, Azure.ResourceManager.Models.ManagedServiceIdentity identity, string loginServer, DateTimeOffset? createdOn, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState? provisioningState, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus status, bool? isAdminUserEnabled, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption, bool? isDataEndpointEnabled, System.Collections.Generic.IEnumerable&lt;string&gt; dataEndpointHostNames, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; privateEndpointConnections, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess? publicNetworkAccess, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions, bool? isNetworkRuleBypassAllowedForTasks, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy? zoneRedundancy, bool? isAnonymousPullEnabled, Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode? roleAssignmentMode);" FrameworkAlternate="azure-dotnet-preview" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryData (id As ResourceIdentifier, name As String, resourceType As ResourceType, systemData As SystemData, tags As IDictionary(Of String, String), location As AzureLocation, sku As ContainerRegistrySku, identity As ManagedServiceIdentity, loginServer As String, createdOn As Nullable(Of DateTimeOffset), provisioningState As Nullable(Of ContainerRegistryProvisioningState), status As ContainerRegistryResourceStatus, isAdminUserEnabled As Nullable(Of Boolean), networkRuleSet As ContainerRegistryNetworkRuleSet, policies As ContainerRegistryPolicies, encryption As ContainerRegistryEncryption, isDataEndpointEnabled As Nullable(Of Boolean), dataEndpointHostNames As IEnumerable(Of String), privateEndpointConnections As IEnumerable(Of ContainerRegistryPrivateEndpointConnectionData), publicNetworkAccess As Nullable(Of ContainerRegistryPublicNetworkAccess), networkRuleBypassOptions As Nullable(Of ContainerRegistryNetworkRuleBypassOption), isNetworkRuleBypassAllowedForTasks As Nullable(Of Boolean), zoneRedundancy As Nullable(Of ContainerRegistryZoneRedundancy), isAnonymousPullEnabled As Nullable(Of Boolean), autoGeneratedDomainNameLabelScope As Nullable(Of AutoGeneratedDomainNameLabelScope), roleAssignmentMode As Nullable(Of ContainerRegistryRoleAssignmentMode)) As ContainerRegistryData" FrameworkAlternate="azure-dotnet-preview" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
@@ -1478,9 +1542,89 @@
         <param name="isNetworkRuleBypassAllowedForTasks"> Whether or not Tasks allowed to bypass the network rules for this container registry. </param>
         <param name="zoneRedundancy"> Whether or not zone redundancy is enabled for this container registry. </param>
         <param name="isAnonymousPullEnabled"> Enables registry-wide pull from unauthenticated clients. </param>
-        <param name="autoGeneratedDomainNameLabelScope"> Determines the domain name label reuse scope. </param>
+        <param name="autoGeneratedDomainNameLabelScope" />
         <param name="roleAssignmentMode"> Determines registry role assignment mode. </param>
         <summary> An object that represents a container registry. </summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryData" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ContainerRegistryData">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.ContainerRegistryData ContainerRegistryData (Azure.Core.ResourceIdentifier id = default, string name = default, Azure.Core.ResourceType resourceType = default, Azure.ResourceManager.Models.SystemData systemData = default, System.Collections.Generic.IDictionary&lt;string,string&gt; tags = default, Azure.Core.AzureLocation location = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku = default, Azure.ResourceManager.Models.ManagedServiceIdentity identity = default, string loginServer = default, DateTimeOffset? createdOn = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState? provisioningState = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus status = default, bool? isAdminUserEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption = default, bool? isDataEndpointEnabled = default, System.Collections.Generic.IEnumerable&lt;string&gt; dataEndpointHostNames = default, System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; privateEndpointConnections = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess? publicNetworkAccess = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions = default, bool? isNetworkRuleBypassAllowedForTasks = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy? zoneRedundancy = default, bool? isAnonymousPullEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode? roleAssignmentMode = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus? regionalEndpoints = default, System.Collections.Generic.IEnumerable&lt;string&gt; regionalEndpointHostNames = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol? endpointProtocol = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.ContainerRegistryData ContainerRegistryData(class Azure.Core.ResourceIdentifier id, string name, valuetype Azure.Core.ResourceType resourceType, class Azure.ResourceManager.Models.SystemData systemData, class System.Collections.Generic.IDictionary`2&lt;string, string&gt; tags, valuetype Azure.Core.AzureLocation location, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku, class Azure.ResourceManager.Models.ManagedServiceIdentity identity, string loginServer, valuetype System.Nullable`1&lt;valuetype System.DateTimeOffset&gt; createdOn, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState&gt; provisioningState, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus status, valuetype System.Nullable`1&lt;bool&gt; isAdminUserEnabled, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption, valuetype System.Nullable`1&lt;bool&gt; isDataEndpointEnabled, class System.Collections.Generic.IEnumerable`1&lt;string&gt; dataEndpointHostNames, class System.Collections.Generic.IEnumerable`1&lt;class Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; privateEndpointConnections, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt; publicNetworkAccess, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt; networkRuleBypassOptions, valuetype System.Nullable`1&lt;bool&gt; isNetworkRuleBypassAllowedForTasks, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy&gt; zoneRedundancy, valuetype System.Nullable`1&lt;bool&gt; isAnonymousPullEnabled, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope&gt; autoGeneratedDomainNameLabelScope, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt; roleAssignmentMode, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus&gt; regionalEndpoints, class System.Collections.Generic.IEnumerable`1&lt;string&gt; regionalEndpointHostNames, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol&gt; endpointProtocol) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku,Azure.ResourceManager.Models.ManagedServiceIdentity,System.String,System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus,System.Nullable{System.Boolean},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption,System.Nullable{System.Boolean},System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption},System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy},System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus},System.Collections.Generic.IEnumerable{System.String},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryData (Optional id As ResourceIdentifier = Nothing, Optional name As String = Nothing, Optional resourceType As ResourceType = Nothing, Optional systemData As SystemData = Nothing, Optional tags As IDictionary(Of String, String) = Nothing, Optional location As AzureLocation = Nothing, Optional sku As ContainerRegistrySku = Nothing, Optional identity As ManagedServiceIdentity = Nothing, Optional loginServer As String = Nothing, Optional createdOn As Nullable(Of DateTimeOffset) = Nothing, Optional provisioningState As Nullable(Of ContainerRegistryProvisioningState) = Nothing, Optional status As ContainerRegistryResourceStatus = Nothing, Optional isAdminUserEnabled As Nullable(Of Boolean) = Nothing, Optional networkRuleSet As ContainerRegistryNetworkRuleSet = Nothing, Optional policies As ContainerRegistryPolicies = Nothing, Optional encryption As ContainerRegistryEncryption = Nothing, Optional isDataEndpointEnabled As Nullable(Of Boolean) = Nothing, Optional dataEndpointHostNames As IEnumerable(Of String) = Nothing, Optional privateEndpointConnections As IEnumerable(Of ContainerRegistryPrivateEndpointConnectionData) = Nothing, Optional publicNetworkAccess As Nullable(Of ContainerRegistryPublicNetworkAccess) = Nothing, Optional networkRuleBypassOptions As Nullable(Of ContainerRegistryNetworkRuleBypassOption) = Nothing, Optional isNetworkRuleBypassAllowedForTasks As Nullable(Of Boolean) = Nothing, Optional zoneRedundancy As Nullable(Of ContainerRegistryZoneRedundancy) = Nothing, Optional isAnonymousPullEnabled As Nullable(Of Boolean) = Nothing, Optional autoGeneratedDomainNameLabelScope As Nullable(Of AutoGeneratedDomainNameLabelScope) = Nothing, Optional roleAssignmentMode As Nullable(Of ContainerRegistryRoleAssignmentMode) = Nothing, Optional regionalEndpoints As Nullable(Of ContainerRegistryRegionalEndpointStatus) = Nothing, Optional regionalEndpointHostNames As IEnumerable(Of String) = Nothing, Optional endpointProtocol As Nullable(Of ContainerRegistryEndpointProtocol) = Nothing) As ContainerRegistryData" />
+      <MemberSignature Language="F#" Value="static member ContainerRegistryData : Azure.Core.ResourceIdentifier * string * Azure.Core.ResourceType * Azure.ResourceManager.Models.SystemData * System.Collections.Generic.IDictionary&lt;string, string&gt; * Azure.Core.AzureLocation * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku * Azure.ResourceManager.Models.ManagedServiceIdentity * string * Nullable&lt;DateTimeOffset&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus * Nullable&lt;bool&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption * Nullable&lt;bool&gt; * seq&lt;string&gt; * seq&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt; * Nullable&lt;bool&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy&gt; * Nullable&lt;bool&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus&gt; * seq&lt;string&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol&gt; -&gt; Azure.ResourceManager.ContainerRegistry.ContainerRegistryData" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryData (id, name, resourceType, systemData, tags, location, sku, identity, loginServer, createdOn, provisioningState, status, isAdminUserEnabled, networkRuleSet, policies, encryption, isDataEndpointEnabled, dataEndpointHostNames, privateEndpointConnections, publicNetworkAccess, networkRuleBypassOptions, isNetworkRuleBypassAllowedForTasks, zoneRedundancy, isAnonymousPullEnabled, autoGeneratedDomainNameLabelScope, roleAssignmentMode, regionalEndpoints, regionalEndpointHostNames, endpointProtocol)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.ContainerRegistryData</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="id" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="name" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="resourceType" Type="Azure.Core.ResourceType" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="systemData" Type="Azure.ResourceManager.Models.SystemData" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="location" Type="Azure.Core.AzureLocation" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="sku" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku" Index="6" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="identity" Type="Azure.ResourceManager.Models.ManagedServiceIdentity" Index="7" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="loginServer" Type="System.String" Index="8" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="createdOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="9" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="provisioningState" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryProvisioningState&gt;" Index="10" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="status" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryResourceStatus" Index="11" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isAdminUserEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="12" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="networkRuleSet" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet" Index="13" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="policies" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies" Index="14" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="encryption" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption" Index="15" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isDataEndpointEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="16" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="dataEndpointHostNames" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="17" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="privateEndpointConnections" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData&gt;" Index="18" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="publicNetworkAccess" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt;" Index="19" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="networkRuleBypassOptions" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt;" Index="20" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isNetworkRuleBypassAllowedForTasks" Type="System.Nullable&lt;System.Boolean&gt;" Index="21" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="zoneRedundancy" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryZoneRedundancy&gt;" Index="22" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isAnonymousPullEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="23" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="autoGeneratedDomainNameLabelScope" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope&gt;" Index="24" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="roleAssignmentMode" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt;" Index="25" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="regionalEndpoints" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus&gt;" Index="26" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="regionalEndpointHostNames" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="27" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="endpointProtocol" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol&gt;" Index="28" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="id"> The registry resource identifier. </param>
+        <param name="name"> The registry name. </param>
+        <param name="resourceType"> The registry resource type. </param>
+        <param name="systemData"> Resource system metadata. </param>
+        <param name="tags"> Resource tags. </param>
+        <param name="location"> The registry location. </param>
+        <param name="sku"> The registry SKU. </param>
+        <param name="identity"> The registry managed identity. </param>
+        <param name="loginServer"> The registry login server. </param>
+        <param name="createdOn"> The registry creation time. </param>
+        <param name="provisioningState"> The registry provisioning state. </param>
+        <param name="status"> The registry resource status. </param>
+        <param name="isAdminUserEnabled"> Whether the admin user is enabled. </param>
+        <param name="networkRuleSet"> The registry network rules. </param>
+        <param name="policies"> The registry policies. </param>
+        <param name="encryption"> The registry encryption settings. </param>
+        <param name="isDataEndpointEnabled"> Whether dedicated data endpoints are enabled. </param>
+        <param name="dataEndpointHostNames"> Dedicated data endpoint host names. </param>
+        <param name="privateEndpointConnections"> The registry private endpoint connections. </param>
+        <param name="publicNetworkAccess"> Public network access configuration. </param>
+        <param name="networkRuleBypassOptions"> Trusted service network rule bypass configuration. </param>
+        <param name="isNetworkRuleBypassAllowedForTasks"> Whether tasks can bypass network rules. </param>
+        <param name="zoneRedundancy"> Zone redundancy configuration. </param>
+        <param name="isAnonymousPullEnabled"> Whether anonymous pull is enabled. </param>
+        <param name="autoGeneratedDomainNameLabelScope"> The domain name label reuse scope. </param>
+        <param name="roleAssignmentMode"> The registry role assignment mode. </param>
+        <param name="regionalEndpoints"> Whether regional endpoints are enabled. </param>
+        <param name="regionalEndpointHostNames"> Regional endpoint host names. </param>
+        <param name="endpointProtocol"> The registry connectivity protocol. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -1578,15 +1722,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -1629,15 +1772,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -1680,8 +1822,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryptionStatus&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="keyVaultProperties" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryKeyVaultProperties" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryptionStatus&gt;" />
+        <Parameter Name="keyVaultProperties" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryKeyVaultProperties" />
       </Parameters>
       <Docs>
         <param name="status"> Indicates whether or not the encryption is enabled for container registry. </param>
@@ -1774,15 +1916,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -1825,9 +1966,9 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryGenerateCredentialsContent</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="tokenId" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="expireOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="name" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenPasswordName&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="tokenId" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="expireOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" />
+        <Parameter Name="name" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenPasswordName&gt;" />
       </Parameters>
       <Docs>
         <param name="tokenId"> The resource ID of the token for which credentials have to be generated. </param>
@@ -1847,7 +1988,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1874,7 +2014,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -1983,7 +2122,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2055,7 +2193,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2088,8 +2225,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRule</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="action" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRuleAction&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="ipAddressOrRange" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="action" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRuleAction&gt;" />
+        <Parameter Name="ipAddressOrRange" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="action"> The action of IP ACL rule. </param>
@@ -2108,7 +2245,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2141,7 +2277,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2168,7 +2303,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2201,9 +2335,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
+      <Attributes>
+        <Attribute FrameworkAlternate="azure-dotnet">
+          <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
       <ReturnValue>
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNameAvailabilityContent</ReturnType>
       </ReturnValue>
@@ -2214,11 +2353,11 @@
         <Parameter Name="autoGeneratedDomainNameLabelScope" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.AutoGeneratedDomainNameLabelScope&gt;" />
       </Parameters>
       <Docs>
-        <param name="name"> The name of the container registry. </param>
-        <param name="resourceType"> The resource type of the container registry. This field must be set to 'Microsoft.ContainerRegistry/registries'. </param>
-        <param name="resourceGroupName"> The resource group name of the container registry. </param>
-        <param name="autoGeneratedDomainNameLabelScope"> The auto generated domain name label of the container registry. This value defaults to "Unsecure". </param>
-        <summary> A request to check whether a container registry name is available. </summary>
+        <param name="name"> The registry name. </param>
+        <param name="resourceType"> The registry resource type. </param>
+        <param name="resourceGroupName"> The resource group used by earlier API versions. </param>
+        <param name="autoGeneratedDomainNameLabelScope"> The domain name label reuse scope used by earlier API versions. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNameAvailabilityContent" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNameAvailabilityContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2232,7 +2371,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2267,7 +2405,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2280,11 +2417,11 @@
         <Parameter Name="message" Type="System.String" />
       </Parameters>
       <Docs>
-        <param name="availableLoginServerName"> The complete login server name with domain name label (DNL) hash, if available. </param>
-        <param name="isNameAvailable"> The value that indicates whether the name is available. </param>
-        <param name="reason"> If any, the reason that the name is not available. </param>
-        <param name="message"> If any, the error message that provides more detail for the reason that the name is not available. </param>
-        <summary> The result of a request to check the availability of a container registry name. </summary>
+        <param name="availableLoginServerName"> The complete login server name with domain name label hash. </param>
+        <param name="isNameAvailable"> Whether the registry name is available. </param>
+        <param name="reason"> The reason the name is unavailable. </param>
+        <param name="message"> Additional details about name availability. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNameAvailableResult" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNameAvailableResult" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2304,9 +2441,9 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="defaultAction" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleDefaultAction" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="virtualNetworkRules" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryVirtualNetworkRule&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="ipRules" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRule&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="defaultAction" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleDefaultAction" />
+        <Parameter Name="virtualNetworkRules" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryVirtualNetworkRule&gt;" />
+        <Parameter Name="ipRules" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRule&gt;" />
       </Parameters>
       <Docs>
         <param name="defaultAction"> The default action of allow or deny when no other rules match. </param>
@@ -2326,7 +2463,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2341,6 +2477,58 @@
         <param name="value"> The password value. </param>
         <summary> The login password for the container registry. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPassword" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ContainerRegistryPatch">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPatch ContainerRegistryPatch (Azure.ResourceManager.Models.ManagedServiceIdentity identity = default, System.Collections.Generic.IDictionary&lt;string,string&gt; tags = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku = default, bool? isAdminUserEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption = default, bool? isDataEndpointEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus? regionalEndpoints = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol? endpointProtocol = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess? publicNetworkAccess = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption? networkRuleBypassOptions = default, bool? isNetworkRuleBypassAllowedForTasks = default, bool? isAnonymousPullEnabled = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode? roleAssignmentMode = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPatch ContainerRegistryPatch(class Azure.ResourceManager.Models.ManagedServiceIdentity identity, class System.Collections.Generic.IDictionary`2&lt;string, string&gt; tags, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku sku, valuetype System.Nullable`1&lt;bool&gt; isAdminUserEnabled, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet networkRuleSet, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies policies, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption encryption, valuetype System.Nullable`1&lt;bool&gt; isDataEndpointEnabled, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus&gt; regionalEndpoints, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol&gt; endpointProtocol, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt; publicNetworkAccess, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt; networkRuleBypassOptions, valuetype System.Nullable`1&lt;bool&gt; isNetworkRuleBypassAllowedForTasks, valuetype System.Nullable`1&lt;bool&gt; isAnonymousPullEnabled, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt; roleAssignmentMode) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryPatch(Azure.ResourceManager.Models.ManagedServiceIdentity,System.Collections.Generic.IDictionary{System.String,System.String},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku,System.Nullable{System.Boolean},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption,System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryPatch (Optional identity As ManagedServiceIdentity = Nothing, Optional tags As IDictionary(Of String, String) = Nothing, Optional sku As ContainerRegistrySku = Nothing, Optional isAdminUserEnabled As Nullable(Of Boolean) = Nothing, Optional networkRuleSet As ContainerRegistryNetworkRuleSet = Nothing, Optional policies As ContainerRegistryPolicies = Nothing, Optional encryption As ContainerRegistryEncryption = Nothing, Optional isDataEndpointEnabled As Nullable(Of Boolean) = Nothing, Optional regionalEndpoints As Nullable(Of ContainerRegistryRegionalEndpointStatus) = Nothing, Optional endpointProtocol As Nullable(Of ContainerRegistryEndpointProtocol) = Nothing, Optional publicNetworkAccess As Nullable(Of ContainerRegistryPublicNetworkAccess) = Nothing, Optional networkRuleBypassOptions As Nullable(Of ContainerRegistryNetworkRuleBypassOption) = Nothing, Optional isNetworkRuleBypassAllowedForTasks As Nullable(Of Boolean) = Nothing, Optional isAnonymousPullEnabled As Nullable(Of Boolean) = Nothing, Optional roleAssignmentMode As Nullable(Of ContainerRegistryRoleAssignmentMode) = Nothing) As ContainerRegistryPatch" />
+      <MemberSignature Language="F#" Value="static member ContainerRegistryPatch : Azure.ResourceManager.Models.ManagedServiceIdentity * System.Collections.Generic.IDictionary&lt;string, string&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku * Nullable&lt;bool&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption * Nullable&lt;bool&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt; * Nullable&lt;bool&gt; * Nullable&lt;bool&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt; -&gt; Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPatch" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryPatch (identity, tags, sku, isAdminUserEnabled, networkRuleSet, policies, encryption, isDataEndpointEnabled, regionalEndpoints, endpointProtocol, publicNetworkAccess, networkRuleBypassOptions, isNetworkRuleBypassAllowedForTasks, isAnonymousPullEnabled, roleAssignmentMode)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPatch</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="identity" Type="Azure.ResourceManager.Models.ManagedServiceIdentity" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="sku" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySku" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isAdminUserEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="networkRuleSet" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleSet" Index="4" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="policies" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies" Index="5" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="encryption" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEncryption" Index="6" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isDataEndpointEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="7" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="regionalEndpoints" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRegionalEndpointStatus&gt;" Index="8" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="endpointProtocol" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryEndpointProtocol&gt;" Index="9" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="publicNetworkAccess" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPublicNetworkAccess&gt;" Index="10" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="networkRuleBypassOptions" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryNetworkRuleBypassOption&gt;" Index="11" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isNetworkRuleBypassAllowedForTasks" Type="System.Nullable&lt;System.Boolean&gt;" Index="12" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="isAnonymousPullEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="13" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="roleAssignmentMode" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRoleAssignmentMode&gt;" Index="14" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="identity"> The identity of the container registry. </param>
+        <param name="tags"> The tags for the container registry. </param>
+        <param name="sku"> The SKU of the container registry. </param>
+        <param name="isAdminUserEnabled"> The value that indicates whether the admin user is enabled. </param>
+        <param name="networkRuleSet"> The network rule set for a container registry. </param>
+        <param name="policies"> The policies for a container registry. </param>
+        <param name="encryption"> The encryption settings of container registry. </param>
+        <param name="isDataEndpointEnabled"> Enable a single data endpoint per region for serving data. </param>
+        <param name="regionalEndpoints"> Enable per-region endpoints for accessing registry. </param>
+        <param name="endpointProtocol"> The connectivity protocol for the registry, such as IPv4 or dual stack (IPv4 and IPv6). </param>
+        <param name="publicNetworkAccess"> Whether or not public network access is allowed for the container registry. </param>
+        <param name="networkRuleBypassOptions"> Whether to allow trusted Azure services to access a network restricted registry. </param>
+        <param name="isNetworkRuleBypassAllowedForTasks"> Whether to allow ACR Tasks service to access a network restricted registry. </param>
+        <param name="isAnonymousPullEnabled"> Enables registry-wide pull from unauthenticated clients. </param>
+        <param name="roleAssignmentMode"> Determines registry role assignment mode. </param>
+        <summary>To be added.</summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPatch" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
@@ -2570,6 +2758,38 @@
       </Docs>
     </Member>
     <Member MemberName="ContainerRegistryPolicies">
+      <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies ContainerRegistryPolicies (Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus? quarantineStatus = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy trustPolicy = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy retentionPolicy = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus? exportStatus = default, Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus? azureADAuthenticationAsArmStatus = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies ContainerRegistryPolicies(valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus&gt; quarantineStatus, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy trustPolicy, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy retentionPolicy, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus&gt; exportStatus, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus&gt; azureADAuthenticationAsArmStatus) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryPolicies(System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy,System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ContainerRegistryPolicies (Optional quarantineStatus As Nullable(Of ContainerRegistryPolicyStatus) = Nothing, Optional trustPolicy As ContainerRegistryTrustPolicy = Nothing, Optional retentionPolicy As ContainerRegistryRetentionPolicy = Nothing, Optional exportStatus As Nullable(Of ContainerRegistryExportPolicyStatus) = Nothing, Optional azureADAuthenticationAsArmStatus As Nullable(Of AadAuthenticationAsArmPolicyStatus) = Nothing) As ContainerRegistryPolicies" />
+      <MemberSignature Language="F#" Value="static member ContainerRegistryPolicies : Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus&gt; * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy * Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus&gt; * Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus&gt; -&gt; Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies" Usage="Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryPolicies (quarantineStatus, trustPolicy, retentionPolicy, exportStatus, azureADAuthenticationAsArmStatus)" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
+        <AssemblyVersion>1.5.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="quarantineStatus" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus&gt;" Index="0" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="trustPolicy" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy" Index="1" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="retentionPolicy" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy" Index="2" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="exportStatus" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus&gt;" Index="3" FrameworkAlternate="azure-dotnet" />
+        <Parameter Name="azureADAuthenticationAsArmStatus" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus&gt;" Index="4" FrameworkAlternate="azure-dotnet" />
+      </Parameters>
+      <Docs>
+        <param name="quarantineStatus"> The value that indicates whether the policy is enabled or not. </param>
+        <param name="trustPolicy"> The content trust policy for a container registry. </param>
+        <param name="retentionPolicy"> The retention policy for a container registry. </param>
+        <param name="exportStatus"> The value that indicates whether the policy is enabled or not. </param>
+        <param name="azureADAuthenticationAsArmStatus"> The value that indicates whether the policy is enabled or not. </param>
+        <summary>To be added.</summary>
+        <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies" /> instance for mocking. </returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ContainerRegistryPolicies">
       <MemberSignature Language="C#" Value="public static Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies ContainerRegistryPolicies (Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus? quarantineStatus = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy trustPolicy = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy retentionPolicy = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus? exportStatus = default, Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus? azureADAuthenticationAsArmStatus = default, Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySoftDeletePolicy softDeletePolicy = default);" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicies ContainerRegistryPolicies(valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus&gt; quarantineStatus, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy trustPolicy, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy retentionPolicy, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus&gt; exportStatus, valuetype System.Nullable`1&lt;valuetype Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus&gt; azureADAuthenticationAsArmStatus, class Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySoftDeletePolicy softDeletePolicy) cil managed" />
       <MemberSignature Language="DocId" Value="M:Azure.ResourceManager.ContainerRegistry.Models.ArmContainerRegistryModelFactory.ContainerRegistryPolicies(System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy,Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryRetentionPolicy,System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryExportPolicyStatus},System.Nullable{Azure.ResourceManager.ContainerRegistry.Models.AadAuthenticationAsArmPolicyStatus},Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistrySoftDeletePolicy)" />
@@ -2614,7 +2834,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -2643,7 +2862,7 @@
         <param name="privateEndpointId"> This is private endpoint resource created with Microsoft.Network resource provider. </param>
         <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         <param name="provisioningState"> The provisioning state of private endpoint connection resource. </param>
-        <summary> An object that represents a private endpoint connection for a container registry. </summary>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -2693,7 +2912,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2736,9 +2954,9 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPrivateLinkServiceConnectionState</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPrivateLinkServiceConnectionStatus&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="description" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="actionsRequired" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ActionsRequiredForPrivateLinkServiceConsumer&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPrivateLinkServiceConnectionStatus&gt;" />
+        <Parameter Name="description" Type="System.String" />
+        <Parameter Name="actionsRequired" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ActionsRequiredForPrivateLinkServiceConsumer&gt;" />
       </Parameters>
       <Docs>
         <param name="status"> The private link service connection status. </param>
@@ -2758,7 +2976,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2807,8 +3024,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryReplicationPatch</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="isRegionEndpointEnabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" />
+        <Parameter Name="isRegionEndpointEnabled" Type="System.Nullable&lt;System.Boolean&gt;" />
       </Parameters>
       <Docs>
         <param name="tags"> The tags for the replication. </param>
@@ -2827,7 +3044,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2856,7 +3072,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -2885,15 +3100,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -2970,15 +3184,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -3007,7 +3220,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3062,15 +3274,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -3135,15 +3346,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -3206,15 +3416,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -3259,15 +3468,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -3303,15 +3511,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>
@@ -3342,7 +3549,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3369,7 +3575,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3402,10 +3607,10 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCertificate</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="name" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCertificateName&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="expireOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="thumbprint" Type="System.String" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="encodedPemCertificate" Type="System.String" Index="3" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="name" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCertificateName&gt;" />
+        <Parameter Name="expireOn" Type="System.Nullable&lt;System.DateTimeOffset&gt;" />
+        <Parameter Name="thumbprint" Type="System.String" />
+        <Parameter Name="encodedPemCertificate" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="name" />
@@ -3432,8 +3637,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCredentials</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="certificates" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCertificate&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="passwords" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenPassword&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="certificates" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCertificate&gt;" />
+        <Parameter Name="passwords" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenPassword&gt;" />
       </Parameters>
       <Docs>
         <param name="certificates" />
@@ -3452,7 +3657,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3493,7 +3697,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3530,9 +3733,9 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenPatch</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="scopeMapId" Type="Azure.Core.ResourceIdentifier" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenStatus&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="credentials" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCredentials" Index="2" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="scopeMapId" Type="Azure.Core.ResourceIdentifier" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenStatus&gt;" />
+        <Parameter Name="credentials" Type="Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTokenCredentials" />
       </Parameters>
       <Docs>
         <param name="scopeMapId"> The resource ID of the scope map to which the token will be associated with. </param>
@@ -3558,8 +3761,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicy</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="policyType" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicyType&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="policyType" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryTrustPolicyType&gt;" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryPolicyStatus&gt;" />
       </Parameters>
       <Docs>
         <param name="policyType"> The type of trust policy. </param>
@@ -3578,7 +3781,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3615,8 +3817,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryVirtualNetworkRule</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="action" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRuleAction&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="virtualNetworkSubnetResourceId" Type="Azure.Core.ResourceIdentifier" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="action" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryIPRuleAction&gt;" />
+        <Parameter Name="virtualNetworkSubnetResourceId" Type="Azure.Core.ResourceIdentifier" />
       </Parameters>
       <Docs>
         <param name="action"> The action of virtual network rule. </param>
@@ -3635,7 +3837,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3664,7 +3865,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
@@ -3687,13 +3887,13 @@
       </Parameters>
       <Docs>
         <param name="tags"> The tags for the webhook. </param>
-        <param name="location"> The location of the webhook. This cannot be changed after the resource is created. </param>
-        <param name="serviceUri"> The service URI for the webhook to post notifications. </param>
-        <param name="customHeaders"> Custom headers that will be added to the webhook notifications. </param>
-        <param name="status"> The status of the webhook at the time the operation was called. </param>
-        <param name="scope"> The scope of repositories where the event can be triggered. For example, 'foo:*' means events for all tags under repository 'foo'. 'foo:bar' means events for 'foo:bar' only. 'foo' is equivalent to 'foo:latest'. Empty means all events. </param>
-        <param name="actions"> The list of actions that trigger the webhook to post notifications. </param>
-        <summary> The parameters for creating a webhook. </summary>
+        <param name="location"> The location of the webhook. </param>
+        <param name="serviceUri"> The service URI for webhook notifications. </param>
+        <param name="customHeaders"> Custom headers added to webhook notifications. </param>
+        <param name="status"> The webhook status. </param>
+        <param name="scope"> The repository scope that triggers webhook notifications. </param>
+        <param name="actions"> The actions that trigger webhook notifications. </param>
+        <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookCreateOrUpdateContent" />. </summary>
         <returns> A new <see cref="T:Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookCreateOrUpdateContent" /> instance for mocking. </returns>
         <remarks>To be added.</remarks>
       </Docs>
@@ -3707,7 +3907,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3750,7 +3949,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3779,7 +3977,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3816,7 +4013,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3841,7 +4037,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3874,7 +4069,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3907,7 +4101,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3940,7 +4133,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -3967,7 +4159,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -4014,12 +4205,12 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookPatch</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="serviceUri" Type="System.Uri" Index="1" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="customHeaders" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" Index="2" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookStatus&gt;" Index="3" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="scope" Type="System.String" Index="4" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="actions" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookAction&gt;" Index="5" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="tags" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" />
+        <Parameter Name="serviceUri" Type="System.Uri" />
+        <Parameter Name="customHeaders" Type="System.Collections.Generic.IDictionary&lt;System.String,System.String&gt;" />
+        <Parameter Name="status" Type="System.Nullable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookStatus&gt;" />
+        <Parameter Name="scope" Type="System.String" />
+        <Parameter Name="actions" Type="System.Collections.Generic.IEnumerable&lt;Azure.ResourceManager.ContainerRegistry.Models.ContainerRegistryWebhookAction&gt;" />
       </Parameters>
       <Docs>
         <param name="tags"> The tags for the webhook. </param>
@@ -4120,8 +4311,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.GarbageCollectionProperties</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="enabled" Type="System.Nullable&lt;System.Boolean&gt;" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="schedule" Type="System.String" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="enabled" Type="System.Nullable&lt;System.Boolean&gt;" />
+        <Parameter Name="schedule" Type="System.String" />
       </Parameters>
       <Docs>
         <param name="enabled"> Indicates whether garbage collection is enabled for the connected registry. </param>
@@ -4206,7 +4397,6 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
@@ -4257,8 +4447,8 @@
         <ReturnType>Azure.ResourceManager.ContainerRegistry.Models.ScopeMapPatch</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="description" Type="System.String" Index="0" FrameworkAlternate="azure-dotnet-preview" />
-        <Parameter Name="actions" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" Index="1" FrameworkAlternate="azure-dotnet-preview" />
+        <Parameter Name="description" Type="System.String" />
+        <Parameter Name="actions" Type="System.Collections.Generic.IEnumerable&lt;System.String&gt;" />
       </Parameters>
       <Docs>
         <param name="description"> The user friendly description of the scope map. </param>
@@ -4281,15 +4471,14 @@
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyName>Azure.ResourceManager.ContainerRegistry</AssemblyName>
-        <AssemblyVersion>1.4.0.0</AssemblyVersion>
         <AssemblyVersion>1.5.0.0</AssemblyVersion>
       </AssemblyInfo>
       <Attributes>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]</AttributeName>
           <AttributeName Language="F#">[&lt;System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)&gt;]</AttributeName>
         </Attribute>
-        <Attribute FrameworkAlternate="azure-dotnet-preview">
+        <Attribute>
           <AttributeName Language="C#">[System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")]</AttributeName>
           <AttributeName Language="F#">[&lt;System.Obsolete("This method has been moved to Azure.ResourceManager.ContainerRegistry.Tasks and will be removed in a future version.")&gt;]</AttributeName>
         </Attribute>

@@ -254,7 +254,7 @@
     <Assembly Name="Azure.ResourceManager.DataProtectionBackup" Version="1.11.0.0" />
     <Assembly Name="Azure.ResourceManager.DataShare" Version="1.1.0.0" />
     <Assembly Name="Azure.ResourceManager.DefenderEasm" Version="1.0.0.0" />
-    <Assembly Name="Azure.ResourceManager.Dell.Storage" Version="1.0.0.0" />
+    <Assembly Name="Azure.ResourceManager.Dell.Storage" Version="1.1.0.0" />
     <Assembly Name="Azure.ResourceManager.DependencyMap" Version="1.0.0.0" />
     <Assembly Name="Azure.ResourceManager.DeploymentManager" Version="1.0.0.0" />
     <Assembly Name="Azure.ResourceManager.DesktopVirtualization" Version="1.4.0.0" />
@@ -249982,7 +249982,7 @@
       <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentNetworkGatewayData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,Azure.ResourceManager.Confluent.Models.ConfluentNetworkGatewayProperties)" />
       <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentNetworkGatewayProperties(System.String,System.String,Azure.ResourceManager.Confluent.Models.SCMetadataEntity,System.Nullable{Azure.ResourceManager.Confluent.Models.ConfluentProvisionState},System.Collections.Generic.IEnumerable{Azure.ResourceManager.Confluent.Models.ConfluentKeyValuePair})" />
       <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentOfferDetail(System.String,System.String,System.String,System.String,System.String,System.Nullable{Azure.ResourceManager.Confluent.Models.ConfluentSaaSOfferStatus})" />
-      <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentOfferDetail(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{System.String},System.Nullable{Azure.ResourceManager.Confluent.Models.ConfluentSaaSOfferStatus})" />
+      <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentOfferDetail(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IEnumerable{System.String},System.Nullable{Azure.ResourceManager.Confluent.Models.ConfluentSaaSOfferStatus},Azure.Core.ResourceIdentifier)" />
       <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentOrganizationData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Confluent.Models.ConfluentProvisionState},System.Nullable{System.Guid},System.Uri,Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail,Azure.ResourceManager.Confluent.Models.ConfluentUserDetail)" />
       <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentOrganizationData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,System.Nullable{System.DateTimeOffset},System.Nullable{Azure.ResourceManager.Confluent.Models.ConfluentProvisionState},System.Nullable{System.Guid},System.Uri,Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail,Azure.ResourceManager.Confluent.Models.ConfluentUserDetail,System.String)" />
       <Member Id="M:Azure.ResourceManager.Confluent.Models.ArmConfluentModelFactory.ConfluentOrganizationPatch(System.Collections.Generic.IDictionary{System.String,System.String})" />
@@ -250521,6 +250521,7 @@
       <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.PrivateOfferId" />
       <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.PrivateOfferIds" />
       <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.PublisherId" />
+      <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.SaasResourceId" />
       <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.Status" />
       <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.TermId" />
       <Member Id="P:Azure.ResourceManager.Confluent.Models.ConfluentOfferDetail.TermUnit" />
@@ -304733,7 +304734,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.DellFileSystemData" Id="T:Azure.ResourceManager.Dell.Storage.DellFileSystemData">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.#ctor(Azure.Core.AzureLocation)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#DellFileSystemData&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#DellFileSystemData&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemData.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#DellFileSystemData&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304752,6 +304756,8 @@
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.DeleteAsync(Azure.WaitUntil,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.Get(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.GetAsync(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.GetLatestLinkedSaas(System.Threading.CancellationToken)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.GetLatestLinkedSaasAsync(System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.RemoveTag(System.String,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.RemoveTagAsync(System.String,System.Threading.CancellationToken)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.DellFileSystemResource.SetTags(System.Collections.Generic.IDictionary{System.String,System.String},System.Threading.CancellationToken)" />
@@ -304794,13 +304800,26 @@
   </Namespace>
   <Namespace Name="Azure.ResourceManager.Dell.Storage.Models">
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory" Id="T:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory">
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemCapacity(System.String,System.String,System.String,System.String)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemData(Azure.Core.ResourceIdentifier,System.String,Azure.Core.ResourceType,Azure.ResourceManager.Models.SystemData,System.Collections.Generic.IDictionary{System.String,System.String},Azure.Core.AzureLocation,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties,Azure.ResourceManager.Models.ManagedServiceIdentity)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemEncryptionIdentityPatchProperties(System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType},Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemEncryptionIdentityProperties(System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType},Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemEncryptionPatchProperties(System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType},System.String,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemEncryptionProperties(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType,System.String,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemLatestLinkedSaasResult(Azure.Core.ResourceIdentifier,System.Nullable{System.Boolean})" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemMarketplaceDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus},System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemMarketplaceDetails(System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus},System.String,System.String,Azure.Core.ResourceIdentifier)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemPatch(Azure.ResourceManager.Models.ManagedServiceIdentity,System.Collections.Generic.IDictionary{System.String,System.String},Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemPatchProperties(Azure.Core.ResourceIdentifier,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemProperties(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails,System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState},Azure.Core.ResourceIdentifier,System.String,System.String,System.String,System.String,System.Uri,System.String,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.ArmDellStorageModelFactory.DellFileSystemUserDetails(System.String)" />
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemCapacity&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemCapacity&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemCapacity.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemCapacity&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304813,7 +304832,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionIdentityPatchProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionIdentityPatchProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityPatchProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionIdentityPatchProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304824,7 +304846,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionIdentityProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionIdentityProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionIdentityProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304840,6 +304865,7 @@
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.op_Equality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.op_Implicit(System.String)~Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType}" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.op_Inequality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.ToString" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionIdentityType.SystemAssigned" />
@@ -304847,7 +304873,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionPatchProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionPatchProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionPatchProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionPatchProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304859,7 +304888,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.#ctor(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemEncryptionProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304876,14 +304908,32 @@
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.op_Equality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.op_Implicit(System.String)~Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType}" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.op_Inequality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.ToString" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.CustomerManagedKeysCmk" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionType.MicrosoftManagedKeysMmk" />
     </Type>
+    <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult">
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemLatestLinkedSaasResult&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemLatestLinkedSaasResult&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemLatestLinkedSaasResult&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemLatestLinkedSaasResult&gt;#GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemLatestLinkedSaasResult&gt;#Write(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.IsHiddenSaas" />
+      <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemLatestLinkedSaasResult.SaasResourceId" />
+    </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails">
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.#ctor" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.#ctor(System.String,System.String,System.String)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemMarketplaceDetails&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemMarketplaceDetails&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemMarketplaceDetails&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304897,6 +304947,7 @@
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.PlanName" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.PrivateOfferId" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.PublisherId" />
+      <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.SaasResourceId" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails.TermUnit" />
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus">
@@ -304906,6 +304957,7 @@
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.op_Equality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.op_Implicit(System.String)~Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus}" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.op_Inequality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.ToString" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceSubscriptionStatus.PendingFulfillmentStart" />
@@ -304915,7 +304967,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemPatch&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemPatch&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatch.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemPatch&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304927,7 +304982,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.#ctor" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemPatchProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemPatchProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemPatchProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemPatchProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304939,7 +304997,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.#ctor(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemMarketplaceDetails,Azure.Core.ResourceIdentifier,System.String,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails,System.String,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemEncryptionProperties)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemProperties&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemProperties&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProperties.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemProperties&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
@@ -304964,6 +305025,7 @@
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.GetHashCode" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.op_Equality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.op_Implicit(System.String)~Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.op_Implicit(System.String)~System.Nullable{Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState}" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.op_Inequality(Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState,Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.ToString" />
       <Member Id="P:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemProvisioningState.Accepted" />
@@ -304978,7 +305040,10 @@
     </Type>
     <Type Name="Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails" Id="T:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails">
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.#ctor(System.String)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.JsonModelCreateCore(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.JsonModelWriteCore(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.PersistableModelCreateCore(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
+      <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemUserDetails&gt;#Create(System.Text.Json.Utf8JsonReader@,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.System#ClientModel#Primitives#IJsonModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemUserDetails&gt;#Write(System.Text.Json.Utf8JsonWriter,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
       <Member Id="M:Azure.ResourceManager.Dell.Storage.Models.DellFileSystemUserDetails.System#ClientModel#Primitives#IPersistableModel&lt;Azure#ResourceManager#Dell#Storage#Models#DellFileSystemUserDetails&gt;#Create(System.BinaryData,System.ClientModel.Primitives.ModelReaderWriterOptions)" />
