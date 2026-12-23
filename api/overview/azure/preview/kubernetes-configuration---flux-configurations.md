@@ -1,7 +1,7 @@
 ---
 title: Azure Kubernetes Configuration - Flux Configurations SDK for .NET
 description: Reference for Azure Kubernetes Configuration - Flux Configurations SDK for .NET
-ms.date: 12/22/2026
+ms.date: 12/23/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: kubernetesconfiguration-fluxconfigurations
