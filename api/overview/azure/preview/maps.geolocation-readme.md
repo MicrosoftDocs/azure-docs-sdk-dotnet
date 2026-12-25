@@ -1,17 +1,17 @@
 ---
 title: Azure Maps Geolocation client library for .NET
 keywords: Azure, dotnet, SDK, API, Azure.Maps.Geolocation, maps
-ms.date: 11/11/2024
+ms.date: 12/25/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: maps
 ---
-# Azure Maps Geolocation client library for .NET - version 1.0.0-beta.3 
+# Azure Maps Geolocation client library for .NET - version 1.0.0-alpha.20261224.1 
 
 
-Azure Maps Geolocation is a library that can find geolocation to a location or points of interest.
+Azure Maps Geolocation looks up the country or region associated with an IPv4 or IPv6 address.
 
-[Source code](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/maps/Azure.Maps.Geolocation/src) | [API reference documentation](/rest/api/maps/) | [REST API reference documentation](/rest/api/maps/geolocation) | [Product documentation](/azure/azure-maps/)
+[Source code](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/maps/Azure.Maps.Geolocation/src) | [API reference documentation](https://learn.microsoft.com/rest/api/maps/) | [REST API reference documentation](https://learn.microsoft.com/rest/api/maps/geolocation) | [Product documentation](https://learn.microsoft.com/azure/azure-maps/)
 
 ## Getting started
 
@@ -25,7 +25,7 @@ dotnet add package Azure.Maps.Geolocation --prerelease
 
 ### Prerequisites
 
-> You must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/) and [Azure Maps account](/azure/azure-maps/quick-demo-map-app#create-an-azure-maps-account).
+> You must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/) and [Azure Maps account](https://learn.microsoft.com/azure/azure-maps/quick-demo-map-app#create-an-azure-maps-account).
 
 To create a new Azure Maps account, you can use the Azure Portal, Azure PowerShell, or the Azure CLI. Here's an example using the Azure CLI:
 
@@ -35,7 +35,7 @@ az maps account create --kind "Gen2" --account-name "myMapAccountName" --resourc
 
 ### Authenticate the client
 
-There are 2 ways to authenticate the client: Shared key authentication and Azure AD.
+`MapsGeolocationClient` supports a shared key, Microsoft Entra ID, or a shared access signature (SAS).
 
 #### Shared Key authentication
 
@@ -48,16 +48,14 @@ AzureKeyCredential credential = new AzureKeyCredential("<My Subscription Key>");
 MapsGeolocationClient client = new MapsGeolocationClient(credential);
 ```
 
-#### Azure AD authentication
+#### Microsoft Entra ID authentication
 
-In order to interact with the Azure Maps service, you'll need to create an instance of the `MapsGeolocationClient` class. The [Azure Identity library](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/identity/Azure.Identity/README.md) makes it easy to add Azure Active Directory support for authenticating Azure SDK clients with their corresponding Azure services.
+Use the [Azure Identity library](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/identity/Azure.Identity/README.md) to create a `DefaultAzureCredential` for `MapsGeolocationClient`.
 
-To use AAD authentication, set the environment variables as described in the [Azure Identity README](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/identity/Azure.Identity/README.md) and create a `DefaultAzureCredential` instance to use with the `MapsRouteClient`.
-
-We also need **Azure Maps Client ID** which can get from Azure Maps page > Authentication tab > "Client ID" in Azure Active Directory Authentication section.
+Pass the **Client ID** shown on the **Authentication** page of your Azure Maps account in the Azure portal. This is the Maps account ID, not your Microsoft Entra application's client ID.
 
 ```C# Snippet:InstantiateGeolocationClientViaAAD
-// Create a MapsGeolocationClient that will authenticate through Active Directory
+// Authenticate with Microsoft Entra ID and the Azure Maps account's client ID.
 TokenCredential credential = new DefaultAzureCredential();
 string clientId = "<Your Map ClientId>";
 MapsGeolocationClient client = new MapsGeolocationClient(credential, clientId);
@@ -113,18 +111,16 @@ string expiry = now.AddDays(1).ToString("O");
 MapsAccountSasContent sasContent = new MapsAccountSasContent(MapsSigningKey.PrimaryKey, principalId, maxRatePerSecond, start, expiry);
 Response<MapsAccountSasToken> sas = mapsAccount.GetSas(sasContent);
 
-// Create a SearchClient that will authenticate via SAS token
+// Authenticate the geolocation client with the SAS token.
 AzureSasCredential sasCredential = new AzureSasCredential(sas.Value.AccountSasToken);
 MapsGeolocationClient client = new MapsGeolocationClient(sasCredential);
 ```
 
 ## Key concepts
 
-`MapsGeolocationClient` is designed for:
+`MapsGeolocationClient.GetCountryCode` and `GetCountryCodeAsync` accept a `System.Net.IPAddress` and return a `CountryRegionResult` wrapped in an Azure response. `IpAddress` is the address returned by the service. `IsoCode` is the two-letter ISO 3166-1 country or region code, or `null` when Azure Maps has no country or region for the address, such as for a reserved IP address.
 
-* Communicate with Azure Maps Geolocation SDK endpoint to get location from given IP address
-
-Learn more about examples in [samples](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/maps/Azure.Maps.Geolocation/samples)
+Learn more about examples in [samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/maps/Azure.Maps.Geolocation/samples)
 
 ### Thread safety
 
@@ -132,50 +128,42 @@ We guarantee that all client instance methods are thread-safe and independent of
 
 ### Additional concepts
 <!-- CLIENT COMMON BAR -->
-[Client options](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
-[Accessing the response](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/core/Azure.Core/README.md#accessing-http-response-details-using-responset) |
-[Long-running operations](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/core/Azure.Core/README.md#consuming-long-running-operations-using-operationt) |
-[Handling failures](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/core/Azure.Core/README.md#reporting-errors-requestfailedexception) |
-[Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/core/Azure.Core/samples/Diagnostics.md) |
+[Client options](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
+[Accessing the response](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#accessing-http-response-details-using-responset) |
+[Long-running operations](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#consuming-long-running-operations-using-operationt) |
+[Handling failures](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#reporting-errors-requestfailedexception) |
+[Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/Diagnostics.md) |
 [Mocking](https://learn.microsoft.com/dotnet/azure/sdk/unit-testing-mocking) |
 [Client lifetime](https://devblogs.microsoft.com/azure-sdk/lifetime-management-and-thread-safety-guarantees-of-azure-sdk-net-clients/)
 <!-- CLIENT COMMON BAR -->
 
 ## Examples
 
-You can familiarize yourself with different APIs using our [Samples](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/maps/Azure.Maps.Geolocation/samples).
-
-Before calling geolocation APIs, instantiate a `MapsGeolocationClient` first. Below example uses AAD to create the client instance:
+Create a `MapsGeolocationClient` using Microsoft Entra ID:
 
 ```C# Snippet:InstantiateGeolocationClientViaAAD
-// Create a MapsGeolocationClient that will authenticate through Active Directory
+// Authenticate with Microsoft Entra ID and the Azure Maps account's client ID.
 TokenCredential credential = new DefaultAzureCredential();
 string clientId = "<Your Map ClientId>";
 MapsGeolocationClient client = new MapsGeolocationClient(credential, clientId);
 ```
 
-### Get Location
-
-This service will return the ISO country code for the provided IP address. Developers can use this information to block or alter certain content based on geographical locations where the application is being viewed from.
+### Get the country or region code for an IP address
 
 ```C# Snippet:GetCountryCode
-//Get location by given IP address
 IPAddress ipAddress = IPAddress.Parse("2001:4898:80e8:b::189");
 Response<CountryRegionResult> result = client.GetCountryCode(ipAddress);
 
-//Get location result country code
-Console.WriteLine($"Country code results by given IP Address: {result.Value.IsoCode}");
+Console.WriteLine(result.Value.IsoCode ?? "No country or region was found.");
 ```
 
-For more detailed examples, please see [geolocation samples](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/maps/Azure.Maps.Geolocation/samples/GetCountryCodeSamples.md) page.
+For more detailed examples, please see [geolocation samples](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/maps/Azure.Maps.Geolocation/samples/GetCountryCodeSamples.md) page.
 
 ## Troubleshooting
 
 ### General
 
-When you interact with the Azure Maps services, errors returned by the Language service correspond to the same HTTP status codes returned for [REST API requests](/rest/api/maps/geolocation).
-
-For example, if you pass wrong IP address, an error is returned, indicating "Bad Request" (HTTP Status code: 400).
+If Azure Maps rejects a request, the client throws a `RequestFailedException` with the [HTTP status code](https://learn.microsoft.com/rest/api/maps/geolocation). In contrast, `IPAddress.Parse` throws a `FormatException` for an invalid address before the client sends a request.
 
 ```C# Snippet:CatchGeolocationException
 try
@@ -194,17 +182,15 @@ catch (FormatException e)
 
 ## Next steps
 
-* For more context and additional scenarios, please see: [More detailed samples](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Maps.Geolocation_1.0.0-beta.3/sdk/maps/Azure.Maps.Geolocation/samples)
+* For more context and additional scenarios, please see: [More detailed samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/maps/Azure.Maps.Geolocation/samples)
 
 ## Contributing
 
-See the [CONTRIBUTING.md](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Maps.Geolocation_1.0.0-beta.3/CONTRIBUTING.md) for details on building, testing, and contributing to this library.
+See the [CONTRIBUTING.md](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) for details on building, testing, and contributing to this library.
 
 This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit <cla.microsoft.com>.
 
 When you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.
 
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact <opencode@microsoft.com> with any additional questions or comments.
-
-
 
