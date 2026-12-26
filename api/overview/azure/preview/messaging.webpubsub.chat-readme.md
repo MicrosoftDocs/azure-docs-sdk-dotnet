@@ -1,12 +1,12 @@
 ---
 title: Azure Web PubSub Chat client library for .NET
 keywords: Azure, dotnet, SDK, API, Azure.Messaging.WebPubSub.Chat, webpubsub
-ms.date: 11/26/2026
+ms.date: 12/26/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: webpubsub
 ---
-# Azure Web PubSub Chat client library for .NET - version 1.0.0-beta.2 
+# Azure Web PubSub Chat client library for .NET - version 1.0.0-alpha.20261225.1 
 
 
 Azure Web PubSub Chat provides rooms, membership, roles, topics, and persistent
@@ -20,12 +20,12 @@ Use the client library for Azure Web PubSub Chat to:
 - Read message history and update or delete messages.
 - Generate access URIs for real-time chat clients.
 
-[Source code](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat) |
+[Source code](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat) |
 [Package (NuGet)](https://www.nuget.org/packages/Azure.Messaging.WebPubSub.Chat) |
 [API reference documentation](https://learn.microsoft.com/dotnet/api/azure.messaging.webpubsub.chat) |
 [Product documentation](https://learn.microsoft.com/azure/azure-web-pubsub/) |
-[Samples](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples) |
-[Changelog](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/CHANGELOG.md)
+[Samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples) |
+[Changelog](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/CHANGELOG.md)
 
 ## Getting started
 
@@ -40,8 +40,8 @@ dotnet add package Azure.Messaging.WebPubSub.Chat --prerelease
 ### Prerequisites
 
 - An [Azure subscription](https://azure.microsoft.com/free/).
-- An Azure Web PubSub resource with Chat enabled and support for the preview
-  APIs. Follow the [service documentation](https://learn.microsoft.com/azure/azure-web-pubsub/)
+- An Azure Web PubSub resource with Chat enabled. Follow the
+  [service documentation](https://learn.microsoft.com/azure/azure-web-pubsub/)
   to provision a resource.
 - A .NET project compatible with .NET Standard 2.0 or later.
 - The resource endpoint, a hub name, and credentials authorized to use Chat.
@@ -159,10 +159,10 @@ Create or replace a room with a caller-specified ID:
 ```C# Snippet:WebPubSubChatCreateRoom
 WebPubSubChatRoom room = client.CreateOrReplaceRoom("room1", new WebPubSubChatRoom("General")).Value;
 
-Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversation}");
+Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversationId}");
 ```
 
-See [Manage rooms and members](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample1_ManageRoomsAndMembers.md)
+See [Manage rooms and members](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample1_ManageRoomsAndMembers.md)
 for separate examples of creating users and adding members.
 
 ### Discover rooms
@@ -189,11 +189,10 @@ await foreach (WebPubSubChatUser user in client.GetUsersAsync(maxPageSize: 20))
 
 ### Discover a user's rooms
 
-Create `user1` and add it to a room before running this example.
-`ChatUserRoom` is a read-only projection of a room, not a separate resource:
+Create `user1` and add it to a room before running this example:
 
 ```C# Snippet:WebPubSubChatDiscoverUserRooms
-await foreach (ChatUserRoom room in client.GetRoomsForUserAsync("user1"))
+await foreach (WebPubSubChatRoom room in client.GetRoomsForUserAsync("user1"))
 {
     Console.WriteLine($"User belongs to {room.Title} ({room.Id})");
 }
@@ -205,13 +204,13 @@ Create `room1` first. This example creates `planning` only if it does not exist.
 Use a different topic ID when rerunning it:
 
 ```C# Snippet:WebPubSubChatCreateTopic
-ChatTopic topic = await client.CreateOrReplaceTopicAsync(
-    "room1", "planning", new ChatTopic("Planning"),
+WebPubSubChatTopic topic = await client.CreateOrReplaceTopicAsync(
+    "room1", "planning", new WebPubSubChatTopic("Planning"),
     new MatchConditions { IfNoneMatch = ETag.All });
 Console.WriteLine($"{topic.Id}: {topic.ConversationId}");
 ```
 
-See [Topics and discovery](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample4_TopicsAndDiscovery.md)
+See [Topics and discovery](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample4_TopicsAndDiscovery.md)
 for separate examples of listing, retrieving, archiving, and soft deleting
 topics, as well as resuming pagination.
 
@@ -224,14 +223,14 @@ conversation's history:
 // <ChatDotNet_ReadMessageHistory>
 WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
-foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversation))
+foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))
 {
     Console.WriteLine($"{message.CreatedBy}: {message.Content.Text}");
 }
 // </ChatDotNet_ReadMessageHistory>
 ```
 
-See [Read and manage messages](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample3_Messages.md)
+See [Read and manage messages](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample3_Messages.md)
 for querying a conversation and updating or deleting messages.
 
 ### Generate a client access URI
@@ -250,7 +249,7 @@ Uri clientAccessUri = client.GetClientAccessUri(new ClientAccessUriOptions
 // </ChatDotNet_GenerateClientAccessUri>
 ```
 
-See [Roles and permissions](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample2_RolesAndPermissions.md)
+See [Roles and permissions](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample2_RolesAndPermissions.md)
 to define custom permissions and inspect built-in roles.
 
 ## Troubleshooting
@@ -269,7 +268,7 @@ Avoid enabling content logging for sensitive chat messages in production.
 
 ## Next steps
 
-- Browse the [compiled samples](https://github.com/Azure/azure-sdk-for-net/tree/Azure.Messaging.WebPubSub.Chat_1.0.0-beta.2/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples)
+- Browse the [compiled samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples)
   for membership, roles, message history, topics, and pagination.
 - Read the [Azure Web PubSub documentation](https://learn.microsoft.com/azure/azure-web-pubsub/)
   for resource provisioning, authentication, and real-time application design.
