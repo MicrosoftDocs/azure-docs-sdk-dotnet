@@ -1,12 +1,12 @@
 ---
 title: Azure Cost Management Price Estimation management client library for .NET
 keywords: Azure, dotnet, SDK, API, Azure.ResourceManager.CostManagement.PriceEstimation, costmanagement
-ms.date: 12/17/2026
+ms.date: 12/28/2026
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: costmanagement
 ---
-# Azure Cost Management Price Estimation management client library for .NET - version 1.0.0-beta.1 
+# Azure Cost Management Price Estimation management client library for .NET - version 1.0.0-alpha.20261228.1 
 
 
 This library estimates recurring monthly costs and separate upfront charges for proposed resource configurations using prices applicable to an Azure subscription. It supports service API version `2026-10-01-preview` and does not deploy or purchase resources.
@@ -35,7 +35,7 @@ dotnet add package Azure.ResourceManager.CostManagement.PriceEstimation --prerel
 
 ### Authenticate the Client
 
-To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.CostManagement.PriceEstimation_1.0.0-beta.1/doc/dev/mgmt_quickstart.md).
+To create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).
 
 ## Key concepts
 
@@ -49,9 +49,9 @@ Key concepts of the Microsoft Azure SDK for .NET can be found [here](https://azu
 
 Documentation is available to help you learn how to use this package:
 
-- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.CostManagement.PriceEstimation_1.0.0-beta.1/doc/dev/mgmt_quickstart.md).
+- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).
 - [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).
-- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.CostManagement.PriceEstimation_1.0.0-beta.1/sdk/identity/Azure.Identity/README.md).
+- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).
 
 ## Examples
 
@@ -88,7 +88,7 @@ more information, see the [Code of Conduct FAQ][coc_faq] or contact
 <opencode@microsoft.com> with any other questions or comments.
 
 <!-- LINKS -->
-[cg]: https://github.com/Azure/azure-sdk-for-net/blob/Azure.ResourceManager.CostManagement.PriceEstimation_1.0.0-beta.1/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
+[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md
 [coc]: https://opensource.microsoft.com/codeofconduct/
 [coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/
 
