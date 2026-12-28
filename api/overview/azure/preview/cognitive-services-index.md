@@ -22,6 +22,7 @@
 |[AI Foundry](ai.projects-readme.md)|[Azure.AI.Projects](https://www.nuget.org/packages/Azure.AI.Projects)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects)|
 |[AI Projects - Agents](ai.projects.agents-readme.md)|[Azure.AI.Projects.Agents](https://www.nuget.org/packages/Azure.AI.Projects.Agents)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects.Agents)|
 |[AI Projects - OpenAI](ai.projects.openai-readme.md)|[Azure.AI.Projects.OpenAI](https://www.nuget.org/packages/Azure.AI.Projects.OpenAI)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/ai/Azure.AI.Projects.OpenAI)|
+|[Text Analytics](ai.textanalytics-readme.md)|[Azure.AI.TextAnalytics](https://www.nuget.org/packages/Azure.AI.TextAnalytics)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/textanalytics/Azure.AI.TextAnalytics)|
 |[Document Translation](ai.translation.document-readme.md)|[Azure.AI.Translation.Document](https://www.nuget.org/packages/Azure.AI.Translation.Document)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/translation/Azure.AI.Translation.Document)|
 |[Text Translation](ai.translation.text-readme.md)|[Azure.AI.Translation.Text](https://www.nuget.org/packages/Azure.AI.Translation.Text)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/translation/Azure.AI.Translation.Text)|
 |Vision Common|[Azure.AI.Vision.Common](https://www.nuget.org/packages/Azure.AI.Vision.Common)|[GitHub](https://github.com/Azure/azure-sdk-for-net/blob/main/)|
