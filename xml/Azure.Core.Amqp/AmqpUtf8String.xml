@@ -1,0 +1,102 @@
+<Type Name="AmqpUtf8String" FullName="Azure.Core.Amqp.AmqpUtf8String">
+  <TypeSignature Language="C#" Value="public class AmqpUtf8String" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit AmqpUtf8String extends System.Object" />
+  <TypeSignature Language="DocId" Value="T:Azure.Core.Amqp.AmqpUtf8String" />
+  <TypeSignature Language="VB.NET" Value="Public Class AmqpUtf8String" />
+  <TypeSignature Language="F#" Value="type AmqpUtf8String = class" />
+  <AssemblyInfo>
+    <AssemblyName>Azure.Core.Amqp</AssemblyName>
+    <AssemblyVersion>1.4.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>System.Object</BaseTypeName>
+  </Base>
+  <Interfaces />
+  <Docs>
+    <summary>
+            Represents borrowed UTF-8 bytes that are encoded as an AMQP string.
+            </summary>
+    <remarks>
+            The bytes are not copied. When using <see cref="M:Azure.Core.Amqp.AmqpAnnotatedMessage.ToBytes" />,
+            keep them valid and unchanged until the call returns. Retain the memory for
+            every later serialization that uses this value.
+            <para>
+            Serialization throws <see cref="T:System.InvalidOperationException" /> if the borrowed
+            bytes have become invalid UTF-8 since creation.
+            </para><para>
+            Support in other client libraries requires their explicit adoption of this
+            type and a documented lifetime for sends, retries, buffering, and batches.
+            </para></remarks>
+  </Docs>
+  <Members>
+    <Member MemberName="Bytes">
+      <MemberSignature Language="C#" Value="public ReadOnlyMemory&lt;byte&gt; Bytes { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance valuetype System.ReadOnlyMemory`1&lt;unsigned int8&gt; Bytes" />
+      <MemberSignature Language="DocId" Value="P:Azure.Core.Amqp.AmqpUtf8String.Bytes" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property Bytes As ReadOnlyMemory(Of Byte)" />
+      <MemberSignature Language="F#" Value="member this.Bytes : ReadOnlyMemory&lt;byte&gt;" Usage="Azure.Core.Amqp.AmqpUtf8String.Bytes" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Core.Amqp</AssemblyName>
+        <AssemblyVersion>1.4.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.ReadOnlyMemory&lt;System.Byte&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>Gets the borrowed UTF-8 bytes.</summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="FromBytes">
+      <MemberSignature Language="C#" Value="public static Azure.Core.Amqp.AmqpUtf8String FromBytes (ReadOnlyMemory&lt;byte&gt; bytes);" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class Azure.Core.Amqp.AmqpUtf8String FromBytes(valuetype System.ReadOnlyMemory`1&lt;unsigned int8&gt; bytes) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Core.Amqp.AmqpUtf8String.FromBytes(System.ReadOnlyMemory{System.Byte})" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function FromBytes (bytes As ReadOnlyMemory(Of Byte)) As AmqpUtf8String" />
+      <MemberSignature Language="F#" Value="static member FromBytes : ReadOnlyMemory&lt;byte&gt; -&gt; Azure.Core.Amqp.AmqpUtf8String" Usage="Azure.Core.Amqp.AmqpUtf8String.FromBytes bytes" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Core.Amqp</AssemblyName>
+        <AssemblyVersion>1.4.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>Azure.Core.Amqp.AmqpUtf8String</ReturnType>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="bytes" Type="System.ReadOnlyMemory&lt;System.Byte&gt;" />
+      </Parameters>
+      <Docs>
+        <param name="bytes">The UTF-8 bytes to borrow.</param>
+        <summary>
+            Creates an AMQP string from UTF-8 bytes without copying or decoding them
+            into a managed string.
+            </summary>
+        <returns>A validated AMQP string value containing the borrowed UTF-8 bytes.</returns>
+        <remarks>To be added.</remarks>
+        <exception cref="T:System.ArgumentException">The bytes are not valid UTF-8.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="ToString">
+      <MemberSignature Language="C#" Value="public override string ToString ();" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance string ToString() cil managed" />
+      <MemberSignature Language="DocId" Value="M:Azure.Core.Amqp.AmqpUtf8String.ToString" />
+      <MemberSignature Language="VB.NET" Value="Public Overrides Function ToString () As String" />
+      <MemberSignature Language="F#" Value="override this.ToString : unit -&gt; string" Usage="amqpUtf8String.ToString " />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Azure.Core.Amqp</AssemblyName>
+        <AssemblyVersion>1.4.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.String</ReturnType>
+      </ReturnValue>
+      <Parameters />
+      <Docs>
+        <summary>Returns the string represented by the borrowed UTF-8 bytes.</summary>
+        <returns>The decoded string, with replacement characters for invalid UTF-8.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>
