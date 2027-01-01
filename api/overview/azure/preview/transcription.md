@@ -1,7 +1,7 @@
 ---
 title: Azure Transcription SDK for .NET
 description: Reference for Azure Transcription SDK for .NET
-ms.date: 12/31/2026
+ms.date: 01/01/2027
 ms.topic: reference
 ms.devlang: dotnet
 ms.service: transcription
